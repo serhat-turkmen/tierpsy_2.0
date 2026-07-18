@@ -46,3 +46,13 @@ these post-hoc (`merge_coil_flag`, stitching, CNN filter, coverage/size filters)
 DeepTangle may solve them **at detection time** — the cleaner path for a density study.
 
 See `notes/TIERPSY_2.0_OVERVIEW.md` for the full technical summary + next steps.
+
+## Raw data (DeepTangle input) — see `notes/RAW_DATA_LOCATIONS.md`
+DeepTangle wants **raw `.mp4`** (it does its own mean-background subtraction), NOT the
+1.5 masked hdf5. Where the raw lives:
+- **NAS = complete raw for all preps:** `/mnt/nas/Serhat Turkmen/MAT_analysis/Prep{1,2,3}/`
+  (`fullFOV/` = 35mm+6-well, `wells/` = cropped 24/96-well, `multiwell_src/` = uncropped plates).
+- **Local:** only **Prep3** has raw mp4 (`/data/recordings/MAT_validation/Prep3/raw/{fullFOV,multiwell}/`,
+  853 GB). **Prep1/Prep2 local raw were deleted** — pull those from the NAS.
+- Matched-subset comparison vs 1.5+CNN: arena list at
+  `~/projects/tierpsy-tracker-1.5/experiments/mat_validation/analysis/cnn_subset_arenas.csv`.
