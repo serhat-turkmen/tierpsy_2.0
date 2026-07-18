@@ -1,0 +1,11 @@
+# large / regenerable artifacts (keep out of git; on disk / NAS)
+data/
+*.hdf5
+*.mp4
+*.avi
+*.pth
+*.pt
+*.h5
+__pycache__/
+*.py[cod]
+.claude/settings.local.json
