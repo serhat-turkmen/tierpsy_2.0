@@ -41,6 +41,39 @@ expects raw. Use only if raw is unavailable and after checking DeepTangle handle
   `~/projects/tierpsy-tracker-1.5/experiments/mat_validation/analysis/cnn_subset_arenas.csv`
   — map each well_unit to its raw mp4 (NAS wells/ or Prep3 raw) for a matched DeepTangle-vs-1.5 run.
 
+## Can we use the COMPRESS hdf5 (the masked hdf5) as DeepTangle input?
+**Short answer: yes, it will run — but raw mp4 is preferred; validate quality first.**
+
+There is **no "raw hdf5"** — the raw recordings are `.mp4`. The only hdf5 are the
+**masked hdf5 from Tierpsy 1.5's COMPRESS** step. Their structure:
+- `/mask` — (nframes, H, W) uint8, **all** frames but with **background removed/masked**
+  (the 1.5 masking output).
+- `/full_data` — (~38, H, W) uint8, **full UNMASKED frames**, saved every `save_interval`
+  (=200) frames only — i.e. sparse, ~1 every 8 s.
+- `/mean_intensity`, `/timestamp`, `/provenance_tracking`.
+- attrs: `microns_per_pixel=11.12`, `is_light_background=1`, `save_interval=200`, `expected_fps=25`.
+
+How DeepTangle reads hdf5 (`tierpsynn/helper/Readers/readVideoHDF5.py`,
+`helper/pre_processing.py`):
+- `readVideoHDF5(file, dataset="/mask")` — **reads the `/mask` dataset by default** (pytables,
+  lz4). So a COMPRESS hdf5 is directly loadable.
+
+**The catch:** `/mask` is already background-subtracted, but DeepTangle's own pipeline
+subtracts the **mean of all frames** (brightfield) — so feeding masked hdf5 = **double
+background processing**. Worms are still visible, so it may work, but it's off the
+training distribution (DeepTangle trained on raw + its own bg subtraction). Risks:
+foreshortened/altered contrast at worm edges → possibly worse skeletons.
+
+**Recommendation / decision rule:**
+- **Prefer raw mp4** (Prep3 local; NAS for all preps) — matches DeepTangle's expected input.
+- **Masked hdf5 is a viable fallback** (available locally for ALL preps, incl. the deleted
+  Prep1/2 raw) — but **test on a few arenas first**: run DeepTangle on the masked hdf5 vs the
+  same arena's raw mp4 (NAS) and compare skeleton quality / worm count. If comparable, we can
+  use masked hdf5 broadly and skip pulling ~1 TB of raw from the NAS.
+- `/full_data` (38 real unmasked frames) is too sparse to feed as video, but could in
+  principle seed a proper background estimate if we wanted a custom reader — not needed unless
+  the masked-hdf5 route proves inadequate.
+
 ## NAS access note
 Mount = full read/write on the current account; keep git local, backups live on NAS.
 See the 1.5 project's memory `nas-cifs-readonly` for account-dependent caveats.
