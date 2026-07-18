@@ -51,6 +51,44 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-07-18 (c) — CNN-subset comparison launched; Cheaha HPC; **Cheaha features-env bug**; omega WIN
+- **Goal:** run DT_C on the SAME 167 arenas as the 1.5+CNN comparison subset
+  (`~/projects/tierpsy-tracker-1.5/.../analysis/cnn_subset_arenas.csv`; 60 wells 24/96w +
+  107 full-FOV 35mm/6w). Mapping in `hpc/subset_mapping.csv` (all 167 → masked hdf5).
+- **Local well batch** (60) started, then MOVED to Cheaha for speed (parallel vs ~17h sequential).
+- **Full-FOV (12.2 MP) OOMs the local 16 GB A4000 while the 1.5 job runs** → run on Cheaha.
+  GPU *can* do 12 MP with `XLA_PYTHON_CLIENT_PREALLOCATE=false`; the local blocker is host RAM
+  (1.5 CNN run uses ~23 GB of 32, no swap).
+- **Cheaha setup:** env `DT_C` at `/home/turkmen/miniforge3/envs/DT_C`, code `/home/turkmen/
+  tierpsy_tracker_2.0`, model checkpoint present. Data in `/scratch/turkmen/DT_C_cnn_subset/`.
+  **JAX needs `module load CUDA/12.1.1` + `cuDNN/8.9.2.26-CUDA-12.1.1`** (local-CUDA jaxlib) or
+  detection dies with "DNN library initialization failed". Partitions: amperenodes (A100) /
+  pascalnodes (P100). **QOS caps ~4 concurrent GPU jobs** (`QOSMaxGRESPerUser`). SSH: Cheaha
+  needs Duo (interactive) + load-balancer host-key quirk → `~/.ssh/config` has
+  `UpdateHostKeys no` + ControlMaster (auth once, tools reuse socket). `run_dtc.sh` on Cheaha
+  is STALE (dead /data/user paths); the miniforge env above is the working one.
+- **★ ROOT-CAUSE BUG:** **the Cheaha DT_C env produces EMPTY features** (0 worms) for every
+  arena — detection+tracking are fine (skeletonNN has all tracks), but `_process_skeletons`
+  yields nothing. Cause = **dependency skew**: Cheaha has numba 0.65.1 / scipy 1.10.1 /
+  pandas 1.5.0 vs the WORKING local env numba 0.64.0 / scipy 1.11.2 / pandas 1.5.3. Confirmed:
+  running features LOCALLY on a Cheaha-detected skeleton → real worms (6). This also explains
+  why Serhat's PREVIOUS Cheaha DT_C runs looked empty (he saw detections in the viewer).
+- **★ WORKAROUND (in use): detect on Cheaha (GPU, parallel), extract features LOCALLY** (CPU-only:
+  `CUDA_VISIBLE_DEVICES="" ... main_process_local.py --track_detect False --get_features True`).
+  Ongoing loop `/tmp/feat_loop.sh` (log `/data/recordings/DT_C_local_feat/feat_loop.log`) rsyncs
+  each skeletonNN back and runs features (-P5). Working tree `/data/recordings/DT_C_local_feat/`.
+  FIX-LATER option: pin numba 0.64.0 / scipy 1.11.2 / pandas 1.5.3 in the Cheaha env.
+- **★ OMEGA RESULT (the win):** on masked-hdf5 wells DT_C detects & **skeletonizes through omega
+  coils** (head-tail/length down to 0.07, ~118-161 coiled frames on single worms) — the exact case
+  1.5 fails. Proves the **masked/COMPRESS hdf5 does NOT skip omega bends** for individual coilers.
+  Figures/GIF in `~/Desktop/DT_C_HPC_results/` (fig_omega_coil_check.png, omega_coil.gif,
+  fig_skeletons_on_worms.png, fig_DTC_hpc_preliminary.png). Preliminary counts: wells give 2-3
+  substantial worms, median length ~952 µm (matches 1.5 ~979). One caveat seen: DT_C sometimes
+  MISSES a clear worm on masked input (low-contrast/edge). Overlap case (crowded D10/D30) still
+  detecting — that's where masking might merge worms (open question).
+- **NEXT:** let the feat loop finish all 107 → then (a) coil check on crowded D10/D30 (overlap +
+  masking test), (b) full 1.5-vs-DT_C comparison on the shared arenas, (c) investigate missed-worm.
+
 ### 2026-07-18 (b) — DT_C validated end-to-end; masked-vs-raw; decision to use masked hdf5
 - **Read the whole 1.5 project + the DT_C code/env/GitHub** (repo `WeheliyeHashi/tierpsy_tracker_2.0`;
   core model = Alonso & Kirkegaard DeepTangle, `deeptangle/`; wrapper = `tierpsynn/`). Confirmed
