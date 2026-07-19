@@ -51,6 +51,25 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-07-19 (b) — Sending ALL raw (fullFOV+wells) to Cheaha for raw-vs-masked test
+- **Decision (Serhat):** run the full DT_C analysis on RAW mp4, not just the 167-subset — send
+  ALL raw fullFOV + wells for Prep1/2/3 to Cheaha, **excluding the starved Prep1 6-well D30**.
+  Motivation: masked hdf5 inherits Tierpsy's under-detection; raw is the independent input (esp.
+  for crowded/overlap cases). NOTE the frame-846 coil recovery was proven ON masked, so masked
+  isn't disqualified for isolated coils — raw matters mainly at high density/overlap.
+- **Scope:** fullFOV + wells only (the analysis videos; NOT multiwell_src). **886 mp4, ~1.6 TB.**
+  Sources: NAS for Prep1/2 (+ Prep3 wells), LOCAL for Prep3 fullFOV (faster). Dest:
+  `cheaha:/scratch/turkmen/RawVideos_all/Prep<N>/<fullFOV|wells>/`.
+- **★ Starved exclusion — naming gotcha:** the starved files are named `P1-6wD30_...` (underscore,
+  no plate no.) inside session dir `S15_P1-6wD30-01`. A `P1-6wD30-*` (dash) pattern MISSES them.
+  Correct rsync exclude = `*P1-6wD30*` (prep-specific → Prep2/3 fed 6wD30 kept). Verified: 6 starved
+  mp4 excluded, P1-35D30 (fed) + Prep2/3 6wD30 (fed) preserved.
+- **Transfer script:** `hpc/send_raw_to_cheaha.sh` — rsync, resumable, skips masked/results dirs.
+  PREREQ: `ssh cheaha.rc.uab.edu true` (Duo) to seat the ControlMaster socket (currently EXPIRED),
+  then run under tmux: `bash hpc/send_raw_to_cheaha.sh 2>&1 | tee ~/xfer_raw_cheaha.log`.
+- **Next (on Cheaha):** detect DT_C on the raw; run the raw-vs-masked crowded (D10/D30) sanity
+  test — if masked==raw detections, keep masked (convenient); else use raw for high density.
+
 ### 2026-07-19 — DT_C exported into 1.5 comparison format; results across 100 arenas
 - **Full 107-arena masked batch done** on Cheaha (detect) + local features (60 wells + 47 D10/D30).
   **100 arenas** with features (~6 wells empty). Then submitted the **60 D1/D3 full-FOV** (masked,
