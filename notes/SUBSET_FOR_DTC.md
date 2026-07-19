@@ -30,10 +30,16 @@ Use the **masked hdf5** column (decision: masked is fine / cleaner on sparse wel
 Session Log 2026-07-18 b), single-arena no-bg params (`MAT_NN_singlearena.json`).
 Keep the `well_unit` in the folder name so results map back to the 1.5 arenas for comparison.
 
-## After running
-DT_C emits per-frame HDF5 only (no summary CSV). Aggregate to a per-arena features_summary
-(the NEXT item in PROGRESS), then compare vs the 1.5 methods on these same 60 well_units —
-worm count, length/merge-coil behavior, fragmentation, Tierpsy-16.
+## After running — export into the 1.5 comparison format
+DT_C emits per-frame HDF5 only (no summary CSV). To join the comparison, its output must land
+in the exact `CMP__<tag>__{features,filenames}.csv` format the 1.5 builder consumes.
+**→ Full recipe: [`DTC_TO_TIERPSY_FORMAT.md`](DTC_TO_TIERPSY_FORMAT.md).**
+Short version: write DT_C skeletons into a Tierpsy `_featuresN.hdf5` (px skeletons + attrs
+`microns_per_pixel=11.12, fps=25`), run the **exact** `calculate_summaries` (trajectory + plate,
+eLife size filter, `select_feat='all'`, `is_manual_index=False`) → rename to `CMP__dtc_filt__*` /
+`CMP__dtc_plate_filt__*` → drop in `/data/recordings/MAT_validation_cnn/`. Then compare vs the
+1.5 methods on these same well_units — worm count, length/merge-coil behavior, fragmentation,
+Tierpsy-16.
 
 ## The full 167 subset (for reference / later)
 `cnn_subset_arenas.csv` also contains the 35mm/6-well full-FOV arenas (D1/D3/D10/D30). Those

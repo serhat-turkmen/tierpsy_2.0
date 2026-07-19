@@ -113,6 +113,12 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   `~/Desktop/DT_C_first_test/` (figures, per-worm CSVs, result hdf5).
 - **Next:** see NEXT above (check for missed real 3rd worm; crowded/coiling test; features_summary
   aggregation → compare vs 1.5+CNN subset).
+- **HOW to export DT_C into the 1.5 comparison format** is now fully specified:
+  `notes/DTC_TO_TIERPSY_FORMAT.md` (skeleton→Tierpsy `_featuresN.hdf5` → exact
+  `calculate_summaries` → `CMP__dtc_filt__*` / `CMP__dtc_plate_filt__*` in
+  `/data/recordings/MAT_validation_cnn/`). This makes DeepTangle the 7th method in the
+  1.5 `build_cnn_comparison3.py` comparison. Caveat flagged: skeleton-only DT_C fills the
+  motion/curvature/length tierpsy-16 features but not the width ones (need widths/contour).
 
 ### 2026-07-18 — project created
 - Spun off Tierpsy 2.0 work into its own project after establishing (in the 1.5 project)
