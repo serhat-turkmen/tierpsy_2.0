@@ -51,6 +51,35 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-07-19 — DT_C exported into 1.5 comparison format; results across 100 arenas
+- **Full 107-arena masked batch done** on Cheaha (detect) + local features (60 wells + 47 D10/D30).
+  **100 arenas** with features (~6 wells empty). Then submitted the **60 D1/D3 full-FOV** (masked,
+  24 GB upload) to complete the 167 — detecting now. Also uploaded ALL **167 raw mp4 (508 GB)** to
+  Cheaha `RawVideos_rawmp4/` for a future raw-vs-masked crowded test.
+- **★ Exported DT_C → the 1.5 CMP format** per `notes/DTC_TO_TIERPSY_FORMAT.md`. Route: feed DT_C's
+  `metadata_featuresN.hdf5` straight into Tierpsy `calculate_summaries` (tierpsynn vendors Tierpsy's
+  feature code → identical defs). **Two fixes:** (1) DT_C writes `expected_fps` but not `fps` → add
+  `fps=25` attr to `/trajectories_data` or the summary bails (0 worms). (2) eLife size filter is
+  hardcoded to `['length','width_midbody']` (`parsers.py:243`); DT_C `width_midbody` is all-NaN
+  (skeleton-only) → width filter drops everything → run **UNFILTERED** (§4 route b; width feats n/a).
+- **Data files (100 arenas):** `/data/recordings/MAT_validation_cnn/CMP__dtc_filt__{features,filenames}.csv`
+  (traj: 4933 worms × 3019 feats) + `CMP__dtc_plate_filt__*` (101 plate rows). Staging tree
+  `/data/recordings/DTC_results/` (copies + fps attr). Format verified == CNN's.
+- **★ Decision (Serhat): NO filters at all for DT_C** in the comparison. Edited 1.5
+  `tools/build_cnn_comparison3.py`: added `traj_dtc`(clean=False)/`plate_dtc` as the 7th method,
+  `load(clean=False)` skips merge/coil + coverage. Effect: merge/coil drops **0%** (DT_C coilers
+  don't spike length — validates coil handling); coverage<375 would've dropped 72% (short tracks);
+  we keep **all 4933**. → DT_C column will show more/shorter worms than coverage-filtered methods.
+- **RESULTS (100 arenas, `~/Desktop/DT_C_HPC_results/`):** detection accurate through D10 (maxConc
+  9–11 vs 10; 6-well ≥ 35mm), **D30 under-counts** (21–26 vs 30). **Coiling in 85/100** arenas —
+  DT_C skeletonizes omega coils (the 1.5-fail case), incl. from masked hdf5. **Genuine 2-worm
+  touches handled** (both skeletons kept distinct). Crowded-case artifacts seen: under-detection,
+  duplicate (2 IDs/1 worm), split (1 worm/2 IDs). medLen ~1008 µm (matches 1.5). Figures/GIFs:
+  fig_DTC_summary_100arenas, fig_touching_real, omega_coil GIFs, crossing/split examples.
+- **NEXT:** finish D1/D3 detection → refresh CMP files to full ~160 → run `build_cnn_comparison3.py`
+  (DT_C is 7th method). Optional: raw-vs-masked crowded test (raw already on Cheaha); investigate
+  D30 under-detection + split/duplicate cleanup.
+
 ### 2026-07-18 (c) — CNN-subset comparison launched; Cheaha HPC; **Cheaha features-env bug**; omega WIN
 - **Goal:** run DT_C on the SAME 167 arenas as the 1.5+CNN comparison subset
   (`~/projects/tierpsy-tracker-1.5/.../analysis/cnn_subset_arenas.csv`; 60 wells 24/96w +
