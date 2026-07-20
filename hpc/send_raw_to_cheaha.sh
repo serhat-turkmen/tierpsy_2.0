@@ -17,7 +17,7 @@ set -uo pipefail
 
 NAS="/mnt/nas/Serhat Turkmen/MAT_analysis"
 LOCAL="/data/recordings/MAT_validation"
-HOST="cheaha.rc.uab.edu"
+HOST="turkmen@cheaha.rc.uab.edu"   # user 'turkmen' (config lacks a User line -> must be explicit)
 DEST="/scratch/turkmen/RawVideos_all"
 
 # rsync rules: exclude starved Prep1 6wD30 FIRST (first match wins). NOTE the real names are
