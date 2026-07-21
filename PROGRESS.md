@@ -51,6 +51,59 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-07-21 — INSTRUCTION (from 1.5 side): export landing OK; finish D10/D30 next
+**Status seen from the 1.5 project:** the scale-fixed DT_C plate export is landing correctly at
+`/data/recordings/MAT_validation_cnn/CMP__dtc_plate_filt__{features,filenames}.csv` (updated 08:03).
+**461 arenas, `length_50th=1021µm` (scale_factor=0.9 confirmed working), unfiltered, D1(316)+D3(145)**
+(24w 172, 96w 240, 35mm 25, 6w 24). Source `DT_C_cnn_subset/dtc_scale09_d13/`.
+- **1.5 comparison already ran** on the available overlap: 235 matched D1/D3 arenas (∩ manual/auto/cnn).
+  DT_C ≈ **9% median |%dev| from the manual gold** on the 2315 skeleton features it can compute
+  (auto ~2%, CNN ~1.2%) — expected for a different detector; DT_C can't compute 701 (width/blob/area).
+  This is NOT DT_C underperforming — its edge is coils + **D10/D30**, which aren't exported yet.
+- **★ INSTRUCTIONS for the tierpsy_2.0 / Cheaha session:**
+  1. **Finish D10/D30** (the crowded cases) — that's where DT_C is supposed to win and where the 1.5
+     comparison most needs it. D1/D3 (sparse) is the least-interesting regime for DT_C.
+  2. Keep exporting to the SAME `CMP__dtc_plate_filt` / `CMP__dtc_filt` names (the 1.5 tools read those);
+     it will re-fold automatically. Note the run is **scale_factor=0.9** in this log (already done).
+  3. Also emit the **per-worm `CMP__dtc_filt`** (trajectory) alongside plate, for the fragmentation /
+     per-worm-count comparison (it updated too — 461-ish; good).
+  4. Optional: a raw-vs-masked spot check on 1–2 crowded wells once D10/D30 lands (raw is on Cheaha).
+- **NEXT (1.5 will do when D10/D30 arrives):** re-run `compare_plate_auto_cnn_vs_manual.py`-style 4-way
+  incl. DT_C on the full density range; then the DT_C-specific coil/turn richness view.
+
+### 2026-07-20 — ★★ SCALE FIX: `scale_factor: 0.9` fixes duplicates + length + fragmentation
+- **Root cause found (Serhat's hypothesis, confirmed):** the model trained at **12.4 µm/px**; our
+  rig is **11.12 µm/px** (finer) → worms appear **~12% bigger** to the net (measured 88 px vs the
+  ~79 px it trained on). Our configs had `scale_factor: null` (no correction). The author's own
+  debugging script hardcodes `scale_factor = 0.9 ≈ 11.12/12.4` for finer-than-Hydra data.
+- **The oversize caused THREE problems at once** (diagnosed from the video Serhat watched —
+  "double skeletons + colors changing"):
+  1. **Duplicates** — net over-fires on one worm; NMS can't merge (double skeletons).
+  2. **Length under-trace** — splines ~10% short.
+  3. **Fragmentation** — flickery/duplicated detections break the tracker's identity.
+- **Test (raw D30 arena `prep2_35mm_D30_02_TL`, Cheaha A100, job 39417028):** rerun with
+  `scale_factor: 0.9`, all else identical. **Result vs baseline vs manual truth (27 worms, 24 max-conc):**
+  | metric | manual | baseline(null) | **scale=0.9** |
+  |---|---|---|---|
+  | duplicate rate | — | 7.1% | **1.2%** |
+  | max-concurrent (dedup) | 24 | 26 | **26** |
+  | worm length | 1.08 mm | 0.97 mm | **1.06 mm** |
+  | distinct track IDs | 27 | 268 | **54** |
+- **Fragmentation is fixed at the SOURCE, not by relinking.** A custom dedup+Hungarian relink got
+  baseline 268→168, but **scale=0.9 alone → 54** (native tracking). Relink on the *clean* scale-fixed
+  output **hurt** (54→68): the native tierpsynn tracker (memory=15, merge window=50) already handles
+  clean detections; my relink over-splits them. → **Recommendation: just set `scale_factor: 0.9`,
+  keep native tracking.** (To close 54→27 further, tune native memory/merge, not bolt-on relink.)
+- **Density study (163 arenas):** duplicates scale with crowding (D1 0% → D30 1.7%) — but that was
+  all at scale=null. Fragmentation (ID-inflation) was high even at D1 (~6.8×) → NOT mainly crowding;
+  it was the scale mismatch feeding the tracker bad detections. Expect the scale fix to help all densities.
+- **DONE:** set `scale_factor: 0.9` in `params/MAT_NN_singlearena.json` + `MAT_NN_96well_nobg.json`.
+  Validated on RAW; masked worms are the same px size so it should apply — **spot-check masked before
+  committing the whole study.** Manual ground truth for a plate = `/trajectories_data.worm_label==1`
+  in the 1.5 `Prep*/results/fullFOV|wells/S*/*_featuresN.hdf5`.
+- **NEXT:** re-run the study arenas with `scale_factor: 0.9` (at least crowded/full-FOV); refresh CMP
+  vs 1.5; masked spot-check. Figures/GIFs in `~/Desktop/DT_C_HPC_results/` (`DTC_D30_scalefix_compare.gif`).
+
 ### 2026-07-19 (b) — Sending ALL raw (fullFOV+wells) to Cheaha for raw-vs-masked test
 - **Decision (Serhat):** run the full DT_C analysis on RAW mp4, not just the 167-subset — send
   ALL raw fullFOV + wells for Prep1/2/3 to Cheaha, **excluding the starved Prep1 6-well D30**.
