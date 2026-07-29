@@ -8,9 +8,10 @@ Rebuild as more densities finish detection (currently D1/D3).
 """
 import pandas as pd, numpy as np, re, os, glob, math
 
-D   = '/data/recordings/DT_C_cnn_subset/dtc_scale09_d13/featuresN'
+D   = '/data/recordings/DT_C_cnn_subset/dtc_scale09_all/featuresN'
 OUT = os.path.expanduser('~/Desktop/DTC_scale09_summary.xlsx')
 REPO= '/home/serhat/projects/tierpsy_2.0/results'; os.makedirs(REPO, exist_ok=True)
+WORMS_ALL_CSV = os.path.expanduser('~/Desktop/DTC_scale09_worms_all.csv')  # full 3016-feat table (too big for a fast xlsx sheet)
 
 FMT ={'35':'35mm','6w':'6-well','24w':'24-well','96w':'96-well'}
 AREA={'35mm':855.0,'6-well':1546.0,'24-well':371.0,'96-well':82.0}
@@ -112,7 +113,7 @@ readme=[
  ('  Counts','video & worm counts by format x density, coverage>=67%, merge/coil flags'),
  ('  Videos','one row per analysed arena: worm count + frame-weighted plate medians (this is the fragmentation-robust view)'),
  ('  Worms (key)','per DT_C track: metadata + quality (coverage/merge_coil) + ~20 interpretable skeleton features'),
- ('  Worms (all)','per DT_C track: full 3016-feature table'),
+ ('  Worms (all)','per DT_C track: full 3016-feature table -> companion CSV DTC_scale09_worms_all.csv (too big for a fast sheet)'),
  ('KEY COLUMNS',''),
  ('  coverage','n_skeletons / 2480 detection frames (fraction of the video the track spans)'),
  ('  merge_coil_flag','TRUE = length outlier (per-format median+5*MAD, or >1600um) — likely merge/coil'),
@@ -132,8 +133,10 @@ for path in (OUT, f"{REPO}/DTC_scale09_summary.xlsx"):
         CNT.to_excel(xw,'Counts',index=False)
         V[VID_COLS].sort_values(['format','density','plate_id']).to_excel(xw,'Videos',index=False)
         W[META+[c for c in KEY_FEATS if c in W.columns]].to_excel(xw,'Worms (key)',index=False)
-        W[META+featcols].to_excel(xw,'Worms (all)',index=False)
+# full per-worm feature table -> companion CSV (keeps the workbook fast to open)
+W[META+featcols].to_csv(WORMS_ALL_CSV,index=False)
 print(f"WROTE {OUT}")
+print(f"WROTE {WORMS_ALL_CSV}  (full per-worm 3016-feature table)")
 print(f"  videos={V['plate_id'].nunique()}  worms={len(W)}  features={len(featcols)}")
 print("Counts by format x density:")
 print(CNT.to_string(index=False))
