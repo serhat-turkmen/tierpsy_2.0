@@ -9,3 +9,6 @@ data/
 __pycache__/
 *.py[cod]
 .claude/settings.local.json
+
+# generated summary workbooks (regenerate via tools/build_dtc_summary_xlsx.py)
+results/*.xlsx

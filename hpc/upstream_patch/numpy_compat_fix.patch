@@ -1,0 +1,237 @@
+diff --git a/deeptangle/tracking.py b/deeptangle/tracking.py
+index 47267c0..6fef9b7 100755
+--- a/deeptangle/tracking.py
++++ b/deeptangle/tracking.py
+@@ -185,7 +185,10 @@ def identity_assignment(
+         memory=memory,
+         neighbor_strategy=Query,
+     )
+-    particles = [p for (_, p) in links]
++    try:
++        particles = list(p for (_, p) in links)
++    except (StopIteration, RuntimeError):
++        particles = []
+     if training == True:
+         splines = predictions
+     else:
+diff --git a/tierpsy/analysis/ske_orient/checkHeadOrientation.py b/tierpsy/analysis/ske_orient/checkHeadOrientation.py
+index 6c4e18d..b710766 100755
+--- a/tierpsy/analysis/ske_orient/checkHeadOrientation.py
++++ b/tierpsy/analysis/ske_orient/checkHeadOrientation.py
+@@ -87,7 +87,7 @@ def getBlocksIDs(invalid, max_gap_allowed):
+             block_ind[ii + 1] = block_ind[ii]
+         else:
+             block_ind[ii + 1] = block_ind[ii] + 1
+-    block_ids = np.zeros(invalid.size, dtype=np.int)
++    block_ids = np.zeros(invalid.size, dtype=int)
+ 
+     tot_blocks = block_ind[-1]
+     block_ids[good_ind] = block_ind
+diff --git a/tierpsy/analysis/split_fov/FOVMultiWellsSplitter.py b/tierpsy/analysis/split_fov/FOVMultiWellsSplitter.py
+index 8ccf4d0..145c9df 100644
+--- a/tierpsy/analysis/split_fov/FOVMultiWellsSplitter.py
++++ b/tierpsy/analysis/split_fov/FOVMultiWellsSplitter.py
+@@ -559,8 +559,8 @@ class FOVMultiWellsSplitter(object):
+                         np.mean(coords[labels==ii]),
+                         np.mean(coords[labels==ii+1])]));
+             # store into self.wells for return
+-            self.wells[d+'_min'] = lines_coords.copy().astype(np.int)[labels]
+-            self.wells[d+'_max'] = lines_coords.copy().astype(np.int)[labels+1]
++            self.wells[d+'_min'] = lines_coords.copy().astype(int)[labels]
++            self.wells[d+'_max'] = lines_coords.copy().astype(int)[labels+1]
+ 
+         return
+ 
+diff --git a/tierpsy/features/open_worm_analysis_toolbox/prefeatures/skeleton_calculator1.py b/tierpsy/features/open_worm_analysis_toolbox/prefeatures/skeleton_calculator1.py
+index bc0591f..95d1347 100755
+--- a/tierpsy/features/open_worm_analysis_toolbox/prefeatures/skeleton_calculator1.py
++++ b/tierpsy/features/open_worm_analysis_toolbox/prefeatures/skeleton_calculator1.py
+@@ -386,7 +386,7 @@ class SkeletonCalculatorType1(object):
+         start_indices[start_indices < 0] = 0
+         stop_indices[stop_indices >= n2] = n2 - 1
+ 
+-        return start_indices.astype(np.int), stop_indices.astype(np.int)
++        return start_indices.astype(int), stop_indices.astype(int)
+ 
+     #%%
+     @staticmethod
+@@ -558,7 +558,7 @@ class SkeletonCalculatorType1(object):
+         n_s2 = s2.shape[1]
+ 
+         end_s1_walk_I = np.ceil(n_s1 * END_S1_WALK_PCT)
+-        end_s1_walk_I = end_s1_walk_I.astype(np.int)
++        end_s1_walk_I = end_s1_walk_I.astype(int)
+         end_s2_walk_I = 2 * end_s1_walk_I
+         
+         p1_I, p2_I = SkeletonCalculatorType1.h__getPartnersViaWalk(
+@@ -573,7 +573,7 @@ class SkeletonCalculatorType1(object):
+         match_I1[p1_I] = p2_I
+ 
+         # Keep all our alterations
+-        keep_mask = np.zeros(len(match_I1), dtype=np.bool)
++        keep_mask = np.zeros(len(match_I1), dtype=bool)
+         keep_mask[p1_I] = True
+ 
+         # Add
+@@ -674,8 +674,8 @@ class SkeletonCalculatorType1(object):
+         """
+ 
+         # TODO: remove hardcode, base on max of e1-s1+1
+-        p1_I = np.zeros(200, dtype=np.int)
+-        p2_I = np.zeros(200, dtype=np.int)
++        p1_I = np.zeros(200, dtype=int)
++        p2_I = np.zeros(200, dtype=int)
+ 
+         c1 = s1  # Current 1 index
+         c2 = s2  # Current 2 index
+diff --git a/tierpsy/features/open_worm_analysis_toolbox/utils.py b/tierpsy/features/open_worm_analysis_toolbox/utils.py
+index e48cf09..f760c94 100755
+--- a/tierpsy/features/open_worm_analysis_toolbox/utils.py
++++ b/tierpsy/features/open_worm_analysis_toolbox/utils.py
+@@ -157,7 +157,7 @@ def separated_peaks(x, dist, use_max, value_cutoff):
+     # the fft ..., a point can't be a peak if it is smaller than either of its
+     # neighbors
+ 
+-    np_true = np.ones(1, dtype=np.bool)
++    np_true = np.ones(1, dtype=bool)
+     if use_max:
+         #                                           %> left                     > right
+         # Matlab version:
+@@ -171,7 +171,7 @@ def separated_peaks(x, dist, use_max, value_cutoff):
+                 1:] > x[
+                 0:-1]))
+         # could_be_a_peak = np.logical_and(
+-        # x > value_cutoff, np.concatenate((np.ones(1, dtype=np.bool), x[1:] >
++        # x > value_cutoff, np.concatenate((np.ones(1, dtype=bool), x[1:] >
+         # x[0:-1])))
+ 
+         # greater than values to the right
+@@ -180,7 +180,7 @@ def separated_peaks(x, dist, use_max, value_cutoff):
+ 
+         # could_be_a_peak = np.logical_and(
+         # could_be_a_peak, np.concatenate((x[0:-1] > x[1:], np.ones(1,
+-        # dtype=np.bool))))
++        # dtype=bool))))
+ 
+         I1 = could_be_a_peak.nonzero()[0]
+         I2 = np.argsort(-1 * x[I1])  # -1 => we want largest first
+@@ -1064,7 +1064,7 @@ def compute_q_values(pvalues,
+         raise ValueError("p-values out of range")
+ 
+     m = len(pvalues)
+-    pvalues = np.array(pvalues, dtype=np.float)
++    pvalues = np.array(pvalues, dtype=float)
+ 
+     if vlambda is None:
+         vlambda = np.arange(0, 0.95, 0.05)
+@@ -1091,7 +1091,7 @@ def compute_q_values(pvalues,
+             pi0 = min(pi0, 1.0)
+         else:
+ 
+-            pi0 = np.zeros(len(vlambda), np.float)
++            pi0 = np.zeros(len(vlambda), float)
+ 
+             for i in range(len(vlambda)):
+                 pi0[i] = (np.mean([x >= vlambda[i] for x in pvalues])
+@@ -1110,8 +1110,8 @@ def compute_q_values(pvalues,
+             elif pi0_method == "bootstrap":
+                 minpi0 = min(pi0)
+ 
+-                mse = np.zeros(len(vlambda), np.float)
+-                pi0_boot = np.zeros(len(vlambda), np.float)
++                mse = np.zeros(len(vlambda), float)
++                pi0_boot = np.zeros(len(vlambda), float)
+ 
+                 for i in range(100):
+                     # sample pvalues
+@@ -1143,7 +1143,7 @@ def compute_q_values(pvalues,
+     # v[i] = number of observations less than or equal to pvalue[i]
+     # Could this be done more elegantly?
+     val2bin = len(bins) - np.digitize(pvalues, bins)
+-    v = np.zeros(m, dtype=np.int)
++    v = np.zeros(m, dtype=int)
+     lastbin = None
+     for x in range(m - 1, -1, -1):
+         bin = val2bin[idx[x]]
+diff --git a/tierpsy/features/tierpsy_features/events.py b/tierpsy/features/tierpsy_features/events.py
+index 71048b1..dced468 100755
+--- a/tierpsy/features/tierpsy_features/events.py
++++ b/tierpsy/features/tierpsy_features/events.py
+@@ -30,7 +30,7 @@ def _get_pulses_indexes(light_on, min_window_size=0, is_pad = True):
+ 
+         light_on = np.pad(light_on, (1,1), 'constant', constant_values = False)
+ 
+-    switches = np.diff(light_on.astype(np.int))
++    switches = np.diff(light_on.astype(int))
+     turn_on, = np.where(switches==1)
+     turn_off, = np.where(switches==-1)
+ 
+diff --git a/tierpsy/features/tierpsy_features/helper.py b/tierpsy/features/tierpsy_features/helper.py
+index 8fa15cf..e078869 100755
+--- a/tierpsy/features/tierpsy_features/helper.py
++++ b/tierpsy/features/tierpsy_features/helper.py
+@@ -61,7 +61,7 @@ def fillbnan(arr):
+ 
+ def nanunwrap(x):
+     """correct for phase change for a vector with nan values"""
+-    x = x.astype(np.float)
++    x = x.astype(float)
+ 
+     bad = np.isnan(x)
+     x = fillfnan(x)
+diff --git a/tierpsy/features/tierpsy_features/path.py b/tierpsy/features/tierpsy_features/path.py
+index 16814bf..054b987 100755
+--- a/tierpsy/features/tierpsy_features/path.py
++++ b/tierpsy/features/tierpsy_features/path.py
+@@ -214,7 +214,7 @@ def _test_plot_cnts_maps(ventral_contour, dorsal_contour):
+             if np.any(np.isnan(cnt)):
+                 continue
+             cc = np.zeros(size_counts, np.float32)
+-            cc = cv2.drawContours(cc, [cnt[:, None, :].astype(np.int)], contourIdx=-1, thickness=-1, color=1)
++            cc = cv2.drawContours(cc, [cnt[:, None, :].astype(int)], contourIdx=-1, thickness=-1, color=1)
+             counts += cc
+         
+         plt.figure()
+@@ -237,7 +237,7 @@ def _get_path_coverage_feats(timeseries_data, bin_size_microns):
+ 
+     bin_vals = ((path_coords_df - path_coords_df.mean())/bin_size_microns).round()
+     try:
+-        bin_vals = bin_vals.fillna(method='ffill').fillna(method='bfill').astype(np.int)
++        bin_vals = bin_vals.fillna(method='ffill').fillna(method='bfill').astype(int)
+     except ValueError:
+         #likely full of nan's return empty
+         return {}
+diff --git a/tierpsy/features/tierpsy_features/smooth.py b/tierpsy/features/tierpsy_features/smooth.py
+index c0b1f22..bb882f3 100755
+--- a/tierpsy/features/tierpsy_features/smooth.py
++++ b/tierpsy/features/tierpsy_features/smooth.py
+@@ -73,7 +73,7 @@ def get_group_borders(index_o, pad_val = False):
+     
+     #add zeros at the edge to consider any block in the edges
+     index = np.hstack([pad_val, index_o , pad_val])
+-    switches = np.diff(index.astype(np.int))
++    switches = np.diff(index.astype(int))
+     turn_on, = np.where(switches==1)
+     turn_off, = np.where(switches==-1)
+     assert turn_off.size == turn_on.size
+@@ -265,7 +265,7 @@ class SmoothedWorm():
+         #get indexes of nan's after removing small gaps and interpolating
+         bad_filled = _h_fill_small_gaps(bad, self.gap_to_interp)
+         f = interp1d(np.arange(bad_filled.size), bad_filled)
+-        frames_to_nan = np.ceil(f(frames_to_interpolate)).astype(np.bool)
++        frames_to_nan = np.ceil(f(frames_to_interpolate)).astype(bool)
+         assert frames_to_interpolate.size == frames_to_nan.size
+         
+         #interpolate all the fields
+diff --git a/tierpsynn/analysis/features_spline.py b/tierpsynn/analysis/features_spline.py
+index 500e44c..1603c07 100644
+--- a/tierpsynn/analysis/features_spline.py
++++ b/tierpsynn/analysis/features_spline.py
+@@ -380,6 +380,7 @@ def _process_skeletons(
+                 if params_input.MW_mapping:
+                     fovsplitter.write_fov_wells_to_file(skeleton_folder)
+             except Exception as e:
++                print(f"Worm {worm_index_joined} failed: {type(e).__name__}: {e}")
+                 continue
+ 
+ 

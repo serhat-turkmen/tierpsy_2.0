@@ -24,5 +24,5 @@
     "Maximum_spline_segment_gaps": null,
     "Time_param": 6,
     "expected_fps": 25,
-    "scale_factor": null
+    "scale_factor": 0.9
 }
