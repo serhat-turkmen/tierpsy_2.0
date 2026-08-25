@@ -51,6 +51,75 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-08-20 — Pipeline scripts recovered from Cheaha; confirmed production run = RAW, not masked
+- **Reconstructed the full recording→comparison pipeline** by pulling the actual slurm scripts
+  off Cheaha (none of this was previously committed to either repo — see
+  `notes/END_TO_END_PIPELINE.md` for the full writeup):
+  - `hpc/dtc_all_fullfov.q` / `dtc_all_wells.q` / `dtc_features.q` + `params/
+    MAT_NN_raw_bg_sf09.json` — the scripts that actually produced the current 880-arena
+    `dtc_scale09_all` export (from `/scratch/turkmen/RawVideos_all/`). These supersede the
+    old `hpc/detect_skeletons.q`/`feature_calculations.q`/`HPC_RUNBOOK.md`, which were the
+    first-pass 107-arena-subset plan (now marked superseded at the top of `HPC_RUNBOOK.md`).
+  - Tierpsy 1.5's own separate Cheaha pipeline (`tierpsy_MAT.q` + `generate_tierpsy_list.sh`,
+    raw mp4 → `tierpsy_process` → masked hdf5 + classical results) was also never committed —
+    pulled into `tierpsy-tracker-1.5/hpc/`.
+- **★ Resolved: the production `dtc_scale09_all` run (all 880 arenas, all densities) used
+  RAW mp4 input, not masked hdf5** (`remove_background:true` in `MAT_NN_raw_bg_sf09.json`).
+  Masked hdf5 was only ever used for the earlier/smaller batches (167-arena subset, omega-coil
+  validation, first ~100-107 arena CNN-comparison batch). This closes the open question from
+  the 2026-07-20 entry ("spot-check masked before committing the whole study") — moot, since
+  the study committed to raw, not masked; the `scale_factor:0.9` fix is confirmed working on
+  raw, which is what's actually used everywhere downstream.
+- **Two real gaps flagged (not scripted anywhere), for Serhat to fill in if this pipeline runs
+  again:** (1) how raw mp4 gets from the rig onto Cheaha (`~/Desktop/MAT Validation/
+  3worms_per_plate/...`) in the first place; (2) how Tierpsy 1.5's masked/classical results
+  get pulled back from Cheaha to the local box's canonical `/data/recordings/MAT_validation/`.
+  Also flagged: `dtc_features.q` runs features directly on Cheaha and produced correct
+  non-empty output for the full run, seemingly contradicting the 2026-07-18(c) finding that
+  the Cheaha `DT_C` env produces empty features (numba/scipy/pandas skew) — unresolved whether
+  that env got fixed or this run got lucky; verify env pins before relying on it again.
+- **Also corrected a mistake this session:** built a physical copy-based "3-way comparison
+  bundle" (masked+skeletons+features for manual/cnn/DT_C, 88 GB across 166 arenas) before
+  realizing `tierpsy-tracker-1.5/ORGANIZATION.md` §7 mandates single-canonical-copy-per-method
+  (no duplicate index folder, to avoid drift — likely the cause of the `.premislabelfix` files
+  seen next to the CMP filenames CSVs). Deleted the bundle; the correct approach is a
+  manifest/index (extend `experiments/mat_validation/analysis/method_comparison_manifest.csv`
+  with DT_C paths) — not yet built, still open.
+- **NEXT:** decide whether to commit the recovered scripts (`hpc/dtc_all_*.q`, `dtc_features.q`,
+  `params/MAT_NN_raw_bg_sf09.json` here; `tierpsy_MAT.q`/`generate_tierpsy_list.sh` in 1.5) —
+  currently untracked in both repos. Build the DT_C-inclusive manifest/index. Script the two
+  gap steps above if this pipeline will run again for future preps.
+
+### 2026-08-02 — 1.5-vs-2.0 methods & feature-coverage comparison written up
+- **`notes/TIERPSY_1.5_vs_2.0_METHODS_FEATURES.md`** (+ `results/feature_inventory_1.5_vs_2.0.csv`,
+  all 3016 features flagged per pipeline): formalizes why the two detectors differ and what that
+  costs feature-wise. **1.5** = segment → contour → skeletonise (blobs, scale-tolerant, needs the
+  80×80 CNN filter for debris, breaks on coils/overlap). **DT_C** = NN predicts an 8-dim eigenworm
+  latent per worm directly → decoded to a 49-pt skeleton, no contour/segmentation step at all —
+  natively survives coils and overlapping worms, intrinsic debris rejection, but scale-sensitive
+  (`scale_factor:0.9`) and produces no width/area/contour.
+- **Coverage result: DT_C fills 2315/3016 Tierpsy features (77%).** Everything skeleton-derived —
+  posture/eigenworms (1016), locomotion (1133), length/path (86) — is populated identically by
+  both pipelines (same feature code, `calculate_summaries`, run on each one's skeleton) and is
+  directly comparable. The 701 NaN for DT_C are exactly the contour/segmentation-only features:
+  448 blob, 120 width, 40 area, 93 food-edge/contour-path.
+- **Practical takeaway for the density study:** behaviour readouts (posture, locomotion, length)
+  are valid head-to-head; morphology (width/area) is 1.5-only — use skeleton `length` as the DT_C
+  size proxy and exclude width-based features from any DT_C-vs-1.5 contrast. Reconfirms the
+  eLife-filter asymmetry (needs `width_midbody`, NaN for DT_C → compare DT_C unfiltered).
+
+### 2026-07-29 — DT_C summary builder extended to the full 880-arena, all-density export
+- **`tools/build_dtc_summary_xlsx.py`** repointed at `dtc_scale09_all/featuresN` — the complete
+  scale-fixed export, **all 880 arenas across all 4 densities (D1/D3/D10/D30)**, closing the gap
+  flagged in the 2026-07-21 instructions (D10/D30 hadn't landed yet at that point).
+  Full per-worm 3016-feature table split out to a companion CSV, `DTC_scale09_worms_all.csv`,
+  so the main xlsx (`results/DTC_scale09_summary.xlsx`: README/Design/Counts/Videos/Worms-key)
+  stays small and fast to open.
+- **NEXT:** confirm on the 1.5 side that the full-density comparison
+  (`compare_plate_auto_cnn_vs_manual.py`-style, DT_C as 7th method) has been re-run against this
+  complete 880-arena set; chase the D30 under-detection / duplicate-split cleanup flagged
+  2026-07-20; optional raw-vs-masked crowded spot-check.
+
 ### 2026-07-21 — INSTRUCTION (from 1.5 side): export landing OK; finish D10/D30 next
 **Status seen from the 1.5 project:** the scale-fixed DT_C plate export is landing correctly at
 `/data/recordings/MAT_validation_cnn/CMP__dtc_plate_filt__{features,filenames}.csv` (updated 08:03).

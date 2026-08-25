@@ -1,3 +1,9 @@
+> **SUPERSEDED (2026-08-20):** this was the first-pass 107-arena-subset plan. The scripts
+> that actually ran the full 880-arena, all-density production job are
+> `dtc_all_fullfov.q` / `dtc_all_wells.q` / `dtc_features.q` (this dir) + `params/
+> MAT_NN_raw_bg_sf09.json` (raw-video input, not masked) — see `notes/END_TO_END_PIPELINE.md`
+> for the current full pipeline. Kept below for history / the HPC-basics explanation.
+
 # DT_C on UAB Cheaha — full-FOV (35mm + 6-well) runbook
 
 Goal: run DeepTangle (DT_C) on the **107 full-FOV arenas** (35mm + 6-well, 12.2 MP each)
