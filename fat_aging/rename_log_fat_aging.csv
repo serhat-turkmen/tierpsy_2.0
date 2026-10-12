@@ -1,0 +1,43 @@
+old_path,new_path
+/data/recordings/20261010_120416_fat strains D1/20261010_1204_44_TL_N2_1.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/20261010_1204_44_TL_N2_D01_r1.mp4
+/data/recordings/20261010_120416_fat strains D1/20261010_1204_80_TM_fat-1_1.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/20261010_1204_80_TM_FAT-1_D01_r1.mp4
+/data/recordings/20261010_120416_fat strains D1/20261010_1204_83_BM_fat-4_1.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/20261010_1204_83_BM_FAT-4_D01_r1.mp4
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_44_TL_N2_1_cropbox.csv,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_44_TL_N2_D01_r1_cropbox.csv
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_44_TL_N2_1_cropped.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_44_TL_N2_D01_r1_cropped.mp4
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_80_TM_fat-1_1_cropbox.csv,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_80_TM_FAT-1_D01_r1_cropbox.csv
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_80_TM_fat-1_1_cropped.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_80_TM_FAT-1_D01_r1_cropped.mp4
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_83_BM_fat-4_1_cropbox.csv,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_83_BM_FAT-4_D01_r1_cropbox.csv
+/data/recordings/20261010_120416_fat strains D1/cropped/20261010_1204_83_BM_fat-4_1_cropped.mp4,/data/recordings/20261010_1204_FATaging_D01_r1/cropped/20261010_1204_83_BM_FAT-4_D01_r1_cropped.mp4
+/data/recordings/20261010_120416_fat strains D1,/data/recordings/20261010_1204_FATaging_D01_r1
+/data/recordings/20261010_121709_fat strains D1/20261010_1217_44_TL_Fat-1_2.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/20261010_1217_44_TL_FAT-1_D01_r2.mp4
+/data/recordings/20261010_121709_fat strains D1/20261010_1217_80_TM_Fat-4_2.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/20261010_1217_80_TM_FAT-4_D01_r2.mp4
+/data/recordings/20261010_121709_fat strains D1/20261010_1217_83_BM_N2_2.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/20261010_1217_83_BM_N2_D01_r2.mp4
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_44_TL_Fat-1_2_cropbox.csv,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_44_TL_FAT-1_D01_r2_cropbox.csv
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_44_TL_Fat-1_2_cropped.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_44_TL_FAT-1_D01_r2_cropped.mp4
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_80_TM_Fat-4_2_cropbox.csv,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_80_TM_FAT-4_D01_r2_cropbox.csv
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_80_TM_Fat-4_2_cropped.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_80_TM_FAT-4_D01_r2_cropped.mp4
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_83_BM_N2_2_cropbox.csv,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_83_BM_N2_D01_r2_cropbox.csv
+/data/recordings/20261010_121709_fat strains D1/cropped/20261010_1217_83_BM_N2_2_cropped.mp4,/data/recordings/20261010_1217_FATaging_D01_r2/cropped/20261010_1217_83_BM_N2_D01_r2_cropped.mp4
+/data/recordings/20261010_121709_fat strains D1,/data/recordings/20261010_1217_FATaging_D01_r2
+/data/recordings/20261010_122341_fat strains D1/20261010_1223_44_TL_FAT-4_3.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/20261010_1223_44_TL_FAT-4_D01_r3.mp4
+/data/recordings/20261010_122341_fat strains D1/20261010_1223_80_TM_N2_3.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/20261010_1223_80_TM_N2_D01_r3.mp4
+/data/recordings/20261010_122341_fat strains D1/20261010_1223_83_BM_FAT-1_3.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/20261010_1223_83_BM_FAT-1_D01_r3.mp4
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_44_TL_FAT-4_3_cropbox.csv,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_44_TL_FAT-4_D01_r3_cropbox.csv
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_44_TL_FAT-4_3_cropped.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_44_TL_FAT-4_D01_r3_cropped.mp4
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_80_TM_N2_3_cropbox.csv,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_80_TM_N2_D01_r3_cropbox.csv
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_80_TM_N2_3_cropped.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_80_TM_N2_D01_r3_cropped.mp4
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_83_BM_FAT-1_3_cropbox.csv,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_83_BM_FAT-1_D01_r3_cropbox.csv
+/data/recordings/20261010_122341_fat strains D1/cropped/20261010_1223_83_BM_FAT-1_3_cropped.mp4,/data/recordings/20261010_1223_FATaging_D01_r3/cropped/20261010_1223_83_BM_FAT-1_D01_r3_cropped.mp4
+/data/recordings/20261010_122341_fat strains D1,/data/recordings/20261010_1223_FATaging_D01_r3
+/data/recordings/20261011_102158_fat strains day 2/20261011_1021_44_TL_FAT-1_1.mp4,/data/recordings/20261011_1021_FATaging_D02_r1/20261011_1021_44_TL_FAT-1_D02_r1.mp4
+/data/recordings/20261011_102158_fat strains day 2/20261011_1021_80_TM_N2_1.mp4,/data/recordings/20261011_1021_FATaging_D02_r1/20261011_1021_80_TM_N2_D02_r1.mp4
+/data/recordings/20261011_102158_fat strains day 2/20261011_1021_83_BM_FAT-4_1.mp4,/data/recordings/20261011_1021_FATaging_D02_r1/20261011_1021_83_BM_FAT-4_D02_r1.mp4
+/data/recordings/20261011_102158_fat strains day 2,/data/recordings/20261011_1021_FATaging_D02_r1
+/data/recordings/20261011_102847_fat strains day 2 r2/20261011_1028_44_TL_N2_2.mp4,/data/recordings/20261011_1028_FATaging_D02_r2/20261011_1028_44_TL_N2_D02_r2.mp4
+/data/recordings/20261011_102847_fat strains day 2 r2/20261011_1028_80_TM_FAT-4_2.mp4,/data/recordings/20261011_1028_FATaging_D02_r2/20261011_1028_80_TM_FAT-4_D02_r2.mp4
+/data/recordings/20261011_102847_fat strains day 2 r2/20261011_1028_83_BM_FAT-1_2.mp4,/data/recordings/20261011_1028_FATaging_D02_r2/20261011_1028_83_BM_FAT-1_D02_r2.mp4
+/data/recordings/20261011_102847_fat strains day 2 r2,/data/recordings/20261011_1028_FATaging_D02_r2
+/data/recordings/20261011_103459_fat strains day 2 r3/20261011_1034_44_TL.mp4,/data/recordings/20261011_1034_FATaging_D02_r3/20261011_1034_44_TL_FAT-4_D02_r3.mp4
+/data/recordings/20261011_103459_fat strains day 2 r3/20261011_1034_80_TM.mp4,/data/recordings/20261011_1034_FATaging_D02_r3/20261011_1034_80_TM_FAT-1_D02_r3.mp4
+/data/recordings/20261011_103459_fat strains day 2 r3/20261011_1034_83_BM.mp4,/data/recordings/20261011_1034_FATaging_D02_r3/20261011_1034_83_BM_N2_D02_r3.mp4
+/data/recordings/20261011_103459_fat strains day 2 r3,/data/recordings/20261011_1034_FATaging_D02_r3

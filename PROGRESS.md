@@ -51,6 +51,186 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-10-11 — Fat-strain aging study: recordings organised + naming scheme
+- **New sub-project folder `fat_aging/`** (README with scheme + camera→strain table, rename
+  script, rename log). Multi-week aging time course, N2 vs FAT-1 vs FAT-4, 3-camera rig.
+- **Naming scheme** (long project, so sortable + unambiguous): session folder
+  `<date>_<HHMM>_FATaging_D<age>_r<round>`, video `<rig prefix>_<strain>_D<age>_r<round>.mp4`,
+  strains `N2`/`FAT-1`/`FAT-4`, age zero-padded (`D01`…`D10`). `metadata.csv` now has
+  `strain` + `stage`; `session_metadata.json` carries the new name. Rig sidecars untouched.
+- **Renamed** D01 (3 sessions, Oct 10) + D02 (3 sessions, Oct 11) = 18 videos, incl. D01
+  `cropped/` files. Old→new paths in `fat_aging/rename_log_fat_aging.csv`. Strain capitalisation
+  was inconsistent before (`fat-1`/`Fat-1`/`FAT-1`) → standardised.
+- **D02 r3 strains were inferred** (rotation forces TL FAT-4 / TM FAT-1 / BM N2); Serhat confirmed.
+- **Deleted** `20261010_124010_Serhat_Washed fat strains 1` (61 s, 6-camera, `_Serhat` tags) —
+  incomplete test recording, Serhat's call.
+- **`20261010_113019_FS day 2` is a separate project** — not renamed, not in `fat_aging/`.
+  (Its DT_C results already exist as `DT_C_new/FS_day2_20261010`.)
+- **Gotcha:** the rotation of strains over cameras differs between D01 and D02 — always read
+  strain from filename/`metadata.csv`, never from camera position.
+- **Not yet done:** fat-aging sessions have NOT been sent to Cheaha / DT_C. Next: run
+  `/dtc-new-recording` on the 6 sessions (suggested session name per age-day, e.g.
+  `FATaging_D01`, `FATaging_D02`). Operator field still blank in metadata.
+
+### 2026-10-10 — First live `submit_new_recording.sh` run; viewer fix; food-contour tool
+- **First real end-to-end test of the recording→Cheaha→DT_C scripts** (flagged untested since
+  2026-09-03): session `sidney_fat4_20260928` (`/data/recordings/20260928_114420_sidney_fat4/`,
+  2 fullFOV cameras TM/BM, flat dir, no `fullFOV/`/`wells/` split). Ran
+  `submit_new_recording.sh` → detect job 40585602 + chained features job 40585604 on Cheaha →
+  both COMPLETED (detect ~1h9m/video, features ~5min/video) → pulled back with
+  `sync_dtc_results.sh` to `/data/recordings/DT_C_new/sidney_fat4_20260928/Results_NN/`.
+- **★ Bug found + fixed in `submit_new_recording.sh`:** a session that's purely fullFOV (or
+  purely wells) crashes step 3 — `grep -iE '_well[0-9]+\.mp4$'` finds zero matches, exits 1,
+  and `set -euo pipefail` kills the whole script before `video_list_fullfov.txt` is written
+  (confirmed: this is exactly what happened on the first run — had to resume step 3+ manually).
+  **Fixed** by wrapping both grep pipelines in `{ grep ... || true; }`.
+- **New: `tools/food_contour_from_raw.py`** — one-off food-patch contour detection directly on
+  raw mp4 (no masked hdf5 required), reusing Tierpsy 1.5's actual
+  `get_patch_mask`/`mask_to_food_contour` (`tierpsy/analysis/food_cnt/getFoodContourMorph.py`)
+  instead of re-deriving the algorithm. Feeds it a max-projection of the first 2 raw frames
+  (mirrors what `get_food_contour_morph` does from a masked hdf5's `/full_data`).
+  **Had to add an arena-interior crop step first** — on fullFOV frames the dish/arena rim is a
+  stronger circular edge than the food patch itself and hijacks the Hough-circle fit (confirmed
+  by eyeballing the first attempt: the "contour" was the whole dish, not the food patch).
+  After cropping: TM camera traces the food patch correctly; BM's fit is still off-center
+  (Hough fit grabbing a secondary peak) — needs param tuning if this becomes more than a
+  one-off check. Scope note: this is a standalone tool for occasional use, not wired into the
+  DT_C sbatch pipeline (Serhat's call — this request was explicitly session-scoped).
+- **★ Diagnosed + fixed "DT_C skeletons not viewable in Tierpsy viewer":**
+  - The `metadata_featuresN.hdf5` data itself is NOT broken — replayed the viewer's own read
+    path (`TrackerViewerAux.py:updateSkelFile`) against it directly: `/skeleton` top-level
+    layout is a supported fallback, `skeleton_id`/`worm_index_joined` are present, and a
+    missing `fps` attr (DT_C only writes `expected_fps`) never crashes — `AttrReader.get_fps()`
+    silently falls back. All of this parses fine.
+  - **Real cause:** the Tierpsy 1.5 viewer (`HDF5VideoPlayer.py:updateVideoFile`) can only open
+    a masked `.hdf5` (pytables) or a LoopBio "imgstore" directory — never a plain `.mp4`. Since
+    DT_C runs directly on raw mp4 by design, there's no video the viewer's auto-lookup
+    (`results2maskedvideo`) can ever find for a DT_C-only session.
+  - **Fix (not a hack — the real 1.5 COMPRESS step):** ran `tierpsy_process --end_point
+    COMPRESS` (env `tierpsy`, preset `tierpsy-tracker-1.5/recommended/
+    tierpsy_MAT_35mm_RECOMMENDED.json`: 11.12 µm/px, 25 fps, matches our rig) on the two raw
+    mp4s to produce real masked hdf5 purely so the viewer has something to open — classical
+    tracking/features were NOT run, just COMPRESS. Landed at
+    `/data/recordings/20260928_114420_sidney_fat4/MaskedVideos/*.hdf5`.
+  - **Staged for viewing using a convention from a prior (undocumented) session**, found at
+    `~/Desktop/DTC_viewer/<arena>/`: a per-arena folder with a real copy of
+    `metadata_featuresN.hdf5` + a symlink literally named `metadata.hdf5` → the masked video.
+    This works because `results2maskedvideo()` just strips `_featuresN` → `.hdf5` in the SAME
+    folder when there's no `/Results.../` path segment to trigger directory substitution.
+    Replicated at `~/Desktop/DTC_viewer/sidney_fat4_20260928_{TM,BM}/`. Verified by replaying
+    the full open-sequence (both `updateVideoFile` and `updateSkelFile` logic) in a script —
+    no exceptions, resolves correctly.
+  - **This pattern is now the reusable recipe** for visually checking any future DT_C-only
+    (raw-mp4) session: COMPRESS-only run of Tierpsy 1.5 on the raw mp4 → masked hdf5 (view-only,
+    discard/ignore any classical tracking output) → `metadata_featuresN.hdf5` copy +
+    `metadata.hdf5` symlink in one folder → open in Tierpsy viewer.
+- **RIA_FoodSources session (`20261009_124727_RIA_FoodSources`, 3 cameras TL/TM/BM, NA22/OP50/
+  HB101 D1 FUDR) — submitted, found a real camera-overlap bug, redone correctly:**
+  - Found a **prior, more careful submission already on Cheaha** for the same videos:
+    `FoodSources_20261009_{TL,TM,BM}` (uncropped raw, **per-camera ruler-calibrated µm/px**:
+    TL=11.0327, TM=11.0231, BM=10.9745 — params at `tierpsy-tracker-1.5/experiments/
+    food_sources_aging/params/MAT_NN_raw_bg_sf09_{cam}_ruler20261009.json`) — detect+features
+    **COMPLETED**. Also a `_sfruler` refinement in progress (same per-camera µm/px, further
+    tuned `scale_factor=0.8897` vs the standard `0.9`).
+  - My first submission (`RIA_FoodSources_20261009`) used the **cropped** mp4s but the
+    **generic** `params/MAT_NN_raw_bg_sf09.json` (µm/px=11.12 for all 3 cameras, not
+    per-camera calibrated) — worse than the existing work on scale, so **cancelled**
+    (40903859/40903862).
+  - **★ Serhat flagged heavy track fragmentation vs. sidney_fat4's clean tracks → investigated
+    and confirmed a real camera-FOV-overlap bug specific to this rig setup.** Pulled a raw frame
+    from each of TL/TM/BM: **all three show partial slivers of neighboring dishes at the frame
+    edges** (confirmed visually). Checked sidney_fat4's TM/BM frames the same way — **clean,
+    single dish, full black border, no overlap** — so this is a property of this particular
+    multi-camera rig arrangement, not a general DT_C/pipeline issue.
+  - **Quantified how much overlap explains the fragmentation**, using the completed
+    `FoodSources_20261009_{TL,TM,BM}` results against each camera's known crop box
+    (from `cropped/crop.log`): tracks whose centroid falls **outside** the dish crop box are
+    consistently shorter than tracks inside (TL: 111 vs 189 frames median; TM: 177 vs 351) —
+    confirms contamination tracks are real and junkier. **But they're only ~15% of all tracks**
+    (TL 79/517, TM 115/778) — most of the fragmentation is happening to tracks genuinely
+    **inside** the dish too (median 189–351 frames out of a ~14,650-frame/10-min video is still
+    heavy fragmentation). **Conclusion: overlap is a real, confirmed, partial cause — cropping
+    will remove that ~15% of junk tracks — but it is NOT the dominant driver of the fragmentation
+    Serhat noticed.** Scale calibration (this run used flat `0.9`, not the further-refined
+    `0.8897`) or genuine worm density/touching in this assay are the more likely remaining
+    cause — revisit once the cropped+calibrated redo below lands. (BM was an outlier: only 42
+    tracks total, 0% outside the dish, median 3918 frames — much cleaner than TL/TM for reasons
+    not yet investigated.)
+  - **Action taken:** cancelled the `_sfruler` jobs (same uncropped-overlap problem) and my own
+    wrong-scale cropped job, then resubmitted **3 corrected per-camera sessions** —
+    `RIA_FoodSources_20261009_{TL,TM,BM}_cropped` — combining the cropped mp4 (fixes overlap)
+    with each camera's correct ruler-calibrated µm/px (fixes scale): detect+features jobs
+    TL 40904139→40904140, TM 40904171→40904174, BM 40904206→40904207.
+  - Also built (then abandoned) a `~/Desktop/DTC_viewer/` setup for the old uncropped
+    `FoodSources_20261009_*` results, using the same COMPRESS-for-viewing recipe as sidney_fat4
+    — **killed partway through** once the cropped redo was decided, since it was for the
+    run being superseded. Redo this (viewer for the new cropped+calibrated results) once
+    those jobs finish.
+  - **NEXT:** once the 3 cropped+calibrated jobs finish, pull results, check whether
+    fragmentation actually improved, and build the viewer for the new results.
+- A separate new session `FS_day2_20261010` (3 cameras TL/TM/BM, 601s, full `session_metadata.
+  json`) was also submitted via `submit_new_recording.sh` (detect 40903928 → features 40903930)
+  — an earlier aborted take of the same session (`20261010_112605_FS day 2`, no metadata, ~4 min
+  shorter) was deleted at Serhat's request. **This session likely has the same camera-overlap
+  risk as RIA_FoodSources** (same rig) — check its raw frames for neighbor-dish bleed before
+  trusting its detections; not yet checked.
+
+### 2026-10-09 — Codec / resolution / crop benchmark launched on Cheaha (raw-video size reduction)
+- **Goal:** shrink the 4.4 GB/5-min raw mp4s without hurting DT_C tracking; also find what could be
+  compressed on the fly at recording. **Full plan, job IDs, paths, metrics, pass criteria and a
+  RESUME CHECKLIST: `notes/CODEC_BENCHMARK_PLAN.md`** (read it first if continuing).
+- **Setup:** 3 test videos (A = D30 35mm TL, B = D10 35mm TR, C = sparse 24-well) x up to 33 variants
+  (H.264/H.265/AV1/MJPEG/all-intra/NVENC x resolution 100/75/50/35% x CRF; Stage-1 network-scale
+  `e`; Stage-2 arena crop/mask). Scripts in `hpc/codec_test/`; ffmpeg env `ffenc` on Cheaha;
+  results land in `/scratch/turkmen/codec_test{,_B,_C}/Results_NN/`.
+- **Key finding (mechanics, not a result):** downsampling the file does NOT lower GPU memory because
+  `scale_factor` (=0.9/s) re-upscales to the net's trained scale (~14 GB on the A4000 either way).
+  Memory only drops via lower effective net scale `e` (Stage 1) or cropping (Stage 2).
+- **Measured:** file sizes (e.g. H.264 50% crf23 = 9.9 MB vs 4.4 GB original); NVENC (A4000) ~125 fps
+  at 50% (A100s have no NVENC); a 10 MB NVENC-H.265 50% file runs locally end-to-end (500-frame test:
+  28 tracks, max-conc 22, median length 1054 um). Full-length local run in progress.
+- **NEXT:** monitor jobs, write `compare_variants.py`, apply the criteria, then Stage 3-5.
+
+### 2026-09-03 — Scripted the "recording → Cheaha" gap for future sessions
+- **Closed the Stage 0 gap flagged in `notes/END_TO_END_PIPELINE.md`** ("how raw mp4 gets from
+  the rig to Cheaha... if this pipeline runs again, script it") — for the DT_C slice only (the
+  Tierpsy 1.5 raw→masked side is still manual, out of scope here).
+- **New:** `hpc/submit_new_recording.sh` — one command, run from the local box, that: rsyncs a
+  new session's raw mp4 to `cheaha:/scratch/turkmen/RawVideos_new/<session>/`, classifies
+  fullFOV vs wells (subdirs if present, else `_well<NN>.mp4` filename match), builds the video
+  lists, and submits `dtc_all_fullfov.q`/`dtc_all_wells.q` (GPU detect) then `dtc_features.q`
+  (CPU, chained via `--dependency=afterany`). `hpc/sync_dtc_results.sh --session <name>` pulls
+  results back to `/data/recordings/DT_C_new/<session>/Results_NN/`.
+- **Generalized the 3 `.q` job scripts** (previously hardcoded to the one-off 880-arena
+  `RawVideos_all` batch): `LIST`/`PARAMS` now come from `sbatch --export=...` (old defaults
+  kept for backward compat), and `dtc_features.q`'s path substitution is now the same literal
+  `RawVideos`→`Results_NN` replace tierpsynn itself does (`pre_processing.py:225`), not a
+  hardcoded `_all` suffix — works for any session name, not just the old batch.
+- **New:** `.claude/commands/dtc-new-recording.md` slash command wrapping the same flow
+  interactively (checks Cheaha/Duo auth first, confirms params file, reports job IDs).
+- **New:** `notes/dtc_pipeline_slide.png` — a lab-meeting slide graphic of the standalone
+  Tierpsy 2.0 (DT_C) pipeline (recording → local landing → Cheaha transfer/detect/features →
+  sync back → Tierpsy-compatible output). **Framed as the DT_C production pipeline in its own
+  right, not as a 1.5-comparison tool** (Serhat's correction); styled with the 1.5 project's
+  Nature figure palette/typography (`tierpsy-tracker-1.5/tools/nature.mplstyle`) for visual
+  consistency with other lab figures.
+- **Bug caught before first use:** `submit_new_recording.sh` originally dumped all mp4 for a
+  session into shared `fullFOV/`/`wells/` folders — but tierpsynn's output filename is fixed
+  per parent folder (`skeletonNN.hdf5`, not video-named; `pre_processing.py:225`), and a real
+  raw session packs multiple cameras/wells in one folder (confirmed on Prep3:
+  `S22_P3-6wD1-06/session_.../` has 6 mp4 — BL/BR/TL/TR/TM/BM). Parallel array jobs would have
+  clobbered each other's output — exactly the gotcha already documented in
+  `notes/HOW_TO_RUN_DTC.md` §9. **Fixed:** step 3 now reorganizes every mp4 into its own
+  `<stem>/<stem>.mp4` subfolder on Cheaha before building lists (idempotent).
+- **New:** `notes/dtc_compute_timing_slide.png` — compute/turnaround slide (per-video GPU/CPU/
+  RAM/time-cap table + measured runtimes: full-FOV ~65 min/video, wells ~7-15 min/video on
+  Cheaha A100; features stage not yet benchmarked). Sourced only from measured numbers already
+  in `notes/HOW_TO_RUN_DTC.md` §9 — no invented figures.
+- **Not done yet:** nobody has run `submit_new_recording.sh` against a real new session — next
+  actual recording should be the first live test (verify fullFOV/wells classification, the
+  per-video-folder reorg, GPU partition fit, and that the chained features job waits correctly).
+  **Done 2026-10-10** — see that Session Log entry (also found + fixed a pure-fullFOV crash bug).
+
 ### 2026-08-20 — Pipeline scripts recovered from Cheaha; confirmed production run = RAW, not masked
 - **Reconstructed the full recording→comparison pipeline** by pulling the actual slurm scripts
   off Cheaha (none of this was previously committed to either repo — see
