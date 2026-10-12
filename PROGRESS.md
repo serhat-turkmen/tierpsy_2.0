@@ -68,9 +68,17 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   (Its DT_C results already exist as `DT_C_new/FS_day2_20261010`.)
 - **Gotcha:** the rotation of strains over cameras differs between D01 and D02 — always read
   strain from filename/`metadata.csv`, never from camera position.
-- **Not yet done:** fat-aging sessions have NOT been sent to Cheaha / DT_C. Next: run
-  `/dtc-new-recording` on the 6 sessions (suggested session name per age-day, e.g.
-  `FATaging_D01`, `FATaging_D02`). Operator field still blank in metadata.
+- **Cropped D02 + submitted all fat-aging to Cheaha (2026-10-11).** Raw frames of D01+D02 showed
+  neighbour-dish slivers at frame edges (same rig overlap issue as RIA_FoodSources) → cropped.
+  D01 crops already existed; D02 cropped with `tierpsy-tracker-1.5/tools/crop_dish.py` (previews
+  checked, GPU 1 nvenc) → `<session>/cropped/*_cropped.mp4` + `_cropbox.csv` (18/18, ~3 GB each,
+  7500 frames). Sent via `submit_new_recording.sh` (hard-linked staging dirs
+  `/data/recordings/hpc_stage_FATaging_D0{1,2}`), default params `MAT_NN_raw_bg_sf09.json`
+  (11.12 µm/px; NOT per-camera ruler-calibrated). Sessions `FATaging_D01` detect 40917899 →
+  features 40917900; `FATaging_D02` detect 40917905 → features 40917906 (9 videos each).
+  Results → `/scratch/turkmen/Results_NN_new/FATaging_D0{1,2}`; pull with
+  `bash hpc/sync_dtc_results.sh --session FATaging_D01` (and D02).
+- Operator field still blank in metadata.
 
 ### 2026-10-10 — First live `submit_new_recording.sh` run; viewer fix; food-contour tool
 - **First real end-to-end test of the recording→Cheaha→DT_C scripts** (flagged untested since
