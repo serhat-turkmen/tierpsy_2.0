@@ -51,6 +51,25 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-10-13 — Fat-aging: D01-D03 strain comparison; D04 recorded; disk full; recorder metadata bug
+- **Strain x age comparison (D01-D03, 27 videos, per-camera calibrated pipeline)** in `fat_aging/`
+  (table `features_per_video.csv`, summary `strain_by_day_summary.csv`, figure `figures/strain_by_day.pdf`).
+  Speed (um/s, N2/FAT-1/FAT-4): D1 78/50/27, D2 126/136/45, D3 124/149/53. FAT-4 is the slowest every day (~35-43% of N2),
+  FAT-4 shorter on D1-D2 (-12%) but longer on D3 (1105 vs 1018 um). FAT-1 slower than N2 on D1, ~N2 on D2, faster on D3.
+  **D3 oddity:** N2 and FAT-1 jump from ~70 to 240-350 tracks/video and get shorter/less moving (length 1134->1018, moving 0.90->0.69);
+  FAT-4 stays ~45 tracks. Likely progeny/small worms or fragmentation -> check before interpreting D3. No stats yet; n=3 are technical repeats.
+- **Scale check:** recalibrated features = old x (cal um/px / 11.12), tracks identical. Another session had already rerun D01/D02 per camera
+  (`FATaging_D0x_{cam}_cropped`) -> those are the analysis set; combined `FATaging_D01/D02` folders are superseded (my features rerun was redundant).
+- **Disk went 100% full** (0 free on / incl. /data) mid-session; recorder writes there. Freed by deleting (Serhat's call): `Sharrell/` (48 GB LIN28 copy),
+  incomplete `20261013_102811_Fatging_Day4` (4630 frames, truncated), discarded `20261013_103501` take (strains uncertain).
+  /tmp scratchpads of other sessions hold hard links only (deleting frees nothing). Still ~99% used: free more before long recordings.
+- **MAT recorder bug:** the regular launcher (`/opt/MAT/launch_mat.sh`, hand-picked config) drops operator/strain/food/stage/per-camera metadata -
+  files come out blank (D01-D04). The dev version (`mat_recorder_dev`) passes the full config (untested). Workaround used: put strains in the
+  session NAME (saved), e.g. `FATaging D04 r3 TL-FAT4 TM-FAT1 BM-N2`.
+- **D04 recorded:** r1 (TL FAT-4, TM N2, BM FAT-1) and r2 (TL N2, TM FAT-4, BM FAT-1) renamed; r3 (TL FAT-4, TM FAT-1, BM N2) recording at time of writing
+  (queued in `rename_fat_aging.py`). D04 NOT yet cropped/submitted. Camera-strain balance: r3 chosen to even out cumulative strain-per-camera counts.
+- **Next:** rename D04 r3, crop (`tierpsy-tracker-1.5/tools/crop_dish.py`) + submit D04 (per-camera sessions), investigate D3 track surge, add D04.
+
 ### 2026-10-11 — Fat-strain aging study: recordings organised + naming scheme
 - **New sub-project folder `fat_aging/`** (README with scheme + camera→strain table, rename
   script, rename log). Multi-week aging time course, N2 vs FAT-1 vs FAT-4, 3-camera rig.

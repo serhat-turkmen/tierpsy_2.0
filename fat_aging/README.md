@@ -28,6 +28,15 @@ analysed with DT_C. Raw recordings live in `/data/recordings/`.
 Note the rotation differs between D01 and D02 (D01 r1 ≠ D02 r1), so always read the strain from
 the filename / `metadata.csv`, never infer it from the camera.
 
+## Analysis (2026-10-13)
+- Use the **per-camera sessions** `DT_C_new/FATaging_D0x_{TL,TM,BM}_cropped` (cropped, ruler-calibrated µm/px 11.0327/11.0231/10.9745,
+  scale_factor 0.9) for every day. The combined `FATaging_D01/D02` folders are the first generic-11.12 run (features rescaled afterwards);
+  do not mix them in.
+- `build_features_table.py` -> `features_per_video.csv` (tracks >=250 frames, per-worm median then per-video median).
+- `plot_strains_by_day.py` -> `figures/strain_by_day.{pdf,png}`, `strain_by_day_summary.csv`.
+- `check_scale_change.py` -> `scale_change_check.csv` (new/old features differ exactly by the µm/px ratio; tracks identical).
+- Rounds re-film the same plates under rotating cameras: the 3 videos per strain/day are technical repeats, not independent plates.
+
 ## Files here
 - `rename_fat_aging.py` — one-off rename of D01/D02 to this scheme (dry-run default). Already applied;
   for later age-days, add the new sessions to its `SESSIONS` table or copy the pattern.

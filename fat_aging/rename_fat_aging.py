@@ -35,6 +35,15 @@ SESSIONS = {
     "20261011_102847_fat strains day 2 r2": (2, 2, {"TL": "N2", "TM": "FAT-4", "BM": "FAT-1"}),
     # r3 strains inferred (Latin square) -- confirm before --apply
     "20261011_103459_fat strains day 2 r3": (2, 3, {"TL": "FAT-4", "TM": "FAT-1", "BM": "N2"}),
+    # D3 strains read directly from the (messy D3/DAY3/R1-3) original filenames
+    "20261012_065549_Fat_aging_D3": (3, 1, {"TL": "N2", "TM": "FAT-4", "BM": "FAT-1"}),
+    "20261012_070425_Fat_aging_DAY3_R2": (3, 2, {"TL": "FAT-1", "TM": "N2", "BM": "FAT-4"}),
+    "20261012_071933_Fat_aging_DAY3_R3": (3, 3, {"TL": "FAT-1", "TM": "FAT-4", "BM": "N2"}),
+    # D4: the MAT app did not save the strains (see PROGRESS.md 2026-10-13); given by Serhat
+    "20261013_104342_Fatging_Day4": (4, 2, {"TL": "N2", "TM": "FAT-4", "BM": "FAT-1"}),
+    # D4 r1 re-recorded (the 10:35 take was discarded: strains uncertain)
+    "20261013_105433_Fatging_Day4": (4, 1, {"TL": "FAT-4", "TM": "N2", "BM": "FAT-1"}),
+    "20261013_110331_Fatging_Day4": (4, 3, {"TL": "FAT-4", "TM": "FAT-1", "BM": "N2"}),   # applied once recording finished
 }
 
 # rig prefix: 20261011_1028_44_TL
@@ -72,7 +81,11 @@ def main():
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
-    plans = [plan_session(n, *v) for n, v in SESSIONS.items()]
+    pending = {n: v for n, v in SESSIONS.items() if (ROOT / n).is_dir()}
+    skipped = set(SESSIONS) - set(pending)
+    if skipped:
+        print(f"[skip] already renamed previously: {sorted(skipped)}")
+    plans = [plan_session(n, *v) for n, v in pending.items()]
 
     # collision / sanity checks
     dests = [d for _, d, *_ in plans]
