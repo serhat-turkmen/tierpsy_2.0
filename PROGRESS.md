@@ -51,6 +51,19 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
   DT_C is GPU-bound so no compute conflict, but watch host RAM).
 
 ## Session Log
+### 2026-10-22 — Codec benchmark: rounds 2-3, feature fidelity, 11-video panel, control reruns
+- **Done (10-10 to 10-22):** round 3 (x264 CRF 29-32, NVENC full-res), per-feature fidelity, collision figures + 10 s clips, and the **11-video validation panel**
+  (5 candidates: x264 CRF 23/28/30, NVENC cq28/cq33; 55 runs; criteria fixed beforehand; `results/codec_panel_scores.csv`). Control reruns of the original on 4 videos done.
+- **Results:** space gain per 7500-frame video: NVENC cq33 ~14 MB from 4.4 GB (~300x), x264 CRF 23 ~120-140 MB (30-40x); panel totals 35.3 GB -> cq33 129 MB (273x), CRF 23 1.5 GB (24x).
+  A, B, C: cq33 and CRF 23 pass everything. Panel (11): passes-all cq28 8, CRF 23 7, CRF 28 6, cq33 6, CRF 30 5 -> **no candidate reaches the 10/11 rule**. Misses mostly small; 24-well D1/D3 and
+  96-well D3 fail for every candidate. Controls (original rerun) differ <1% on speed/curvature, <=1 track -> the misses are real, not noise.
+  96-well D3: the production run itself draws false skeletons along the plate wall (overlay clip); interior tracks agree (6 tracks, 98.5-99% recall).
+- **Decision logic / corrections:** body speed must be compared as ABSOLUTE speed (codecs flip head/tail sign; signed median looked 50-115% off). A/B/C not redone with abs speed. x264 CRF 23 cannot run live on the recorder
+  PC (~6 fps/camera vs 150 needed). Current proposal: record NVENC cq33 live, archive x264 CRF 23; drop CRF 30.
+- **HTML:** `results/share/codec_results.html` republished (Version 6) at https://claude.ai/artifact/9uw8m5Ky2T4J4xUNvPQanm (private). Built by `hpc/codec_test/build_report.py`.
+- **Next:** decide if 10/11 is the right bar (or judge on crowded plates); inspect the 24-well/6-well misses like the 96-well one; recorder pilot (dual-write raw + cq33); density-study group summaries from compressed input; optionally NVENC cq30.
+- Uncommitted: results/, notes/, hpc/codec_test/ (new scripts: score_panel.py, make_panel_figure.py, make_well_diff_figure.py, make_overlay_clip.py).
+
 ### 2026-10-13 — Fat-aging: D01-D03 strain comparison; D04 recorded; disk full; recorder metadata bug
 - **Strain x age comparison (D01-D03, 27 videos, per-camera calibrated pipeline)** in `fat_aging/`
   (table `features_per_video.csv`, summary `strain_by_day_summary.csv`, figure `figures/strain_by_day.pdf`).

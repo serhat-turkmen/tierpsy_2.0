@@ -1,0 +1,132 @@
+<main>
+<header><h1>Raw-video compression vs. Tierpsy 2.0 tracking</h1>
+<p class="lede">Can the raw recordings be made hundreds of times smaller without changing what Tierpsy 2.0 (DeepTangle) measures? Three recordings were re-encoded in dozens of ways and run through the same pipeline, then eleven more recordings were used to check the best candidates. Every number compares one compressed video with the original video. Run 8 to 22 October 2026 on Cheaha (A100 GPUs) and the local box.</p>
+<nav><a href="#summary">Summary</a><a href="#panel">Panel of 11 videos</a><a href="#design">Design</a><a href="#variants">Variants</a><a href="#metrics">Metrics</a><a href="#results">Results</a><a href="#features">Features</a><a href="#crops">Worm crops</a><a href="#collision">Colliding worms</a><a href="#other">Other experiments</a><a href="#next">Next steps</a><a href="#repro">Reproduce</a></nav></header>
+
+<section id="summary"><h2>What the results say</h2><ul>
+<li><b>Space saved is large.</b> A 4.4 GB, 5-minute video becomes about 14 MB with NVENC H.264 at cq33 (about 300 times smaller) or about 120 to 140 MB with x264 at CRF 23 (30 to 40 times smaller). Across the 11-video panel (35.3 GB of originals) cq33 needs 129 MB in total, 273 times smaller, and x264 CRF 23 needs 1.5 GB, 24 times smaller.</li>
+<li><b>It holds up on the three test videos but not on every video of the panel.</b> Both settings pass every criterion on A, B and C. On the 11 new videos, cq33 passes every criterion on 6 and CRF 23 on 7. Max concurrent worms, duplicates and length pass nearly everywhere; the misses are mostly small (for example 15 tracks against 13) and cluster in the well plates. See the panel section.</li>
+<li><b>A control re-run of the original shows the misses are real.</b> Re-running the original video through the pipeline gives almost identical results (speed within 1%, at most one track different), so the differences in the compressed runs come from the compression, not from run-to-run noise.</li>
+<li><b>Full resolution with stronger compression holds up.</b> x264 (H.264) at 100% resolution, CRF 28 to 32, kept tracking within the draft criteria on all three videos, except one extra fragment on C at CRF 31. CRF 30 is 7.3 / 5.2 / 3.9 MB for videos A / B / C (originals 4.4 / 4.5 / 0.6 GB), about 600 times smaller.</li>
+<li><b>Speed is the feature that moves first.</b> Compression lowers speed slightly and the bias grows with CRF: body speed on A is 0.9% low at CRF 28 and 3.1% low at CRF 33; tip speeds are 2 to 3% low at CRF 28 and 6 to 7% low at CRF 33. Curvature and length stay within about 2%. On video C, CRF 33 passes the tracking criteria but speed is 8% low, so CRF 33 is not safe for kinematics.</li>
+<li><b>NVENC works at full resolution.</b> Hardware H.264 at cq33 (13.9 / 10.8 / 3.8 MB) tracked as well as x264 and kept body speed within 1.4% of the original on all three videos. The earlier NVENC failures came from downsampling, not the codec. Settings above cq33 are untested.</li>
+<li><b>Downsampling fragments tracks and distorts features.</b> At 50% resolution the same worms are split into many more track IDs, most of all on video B, and speed is 4 to 16% low. Detection time drops by about a quarter to a third, but the cost outweighs it.</li>
+<li><b>Nothing tested lowers GPU memory.</b> Downsampling the file, cropping to the arena and masking all leave peak GPU memory at about 16.9 GB for a full-frame video, because the network input size is set by the worm scale, not the file size.</li>
+<li><b>Two colliding worms are still found as two.</b> At the one collision frame shown for each of A and C, every compression, even the most extreme, returns two skeletons.</li>
+<li><b>Limits.</b> Three videos from two preps, and pass thresholds that I set before looking. Other densities, plate types and camera positions are not tested yet. Area and width are empty in the DeepTangle output, so they could not be checked.</li></ul></section>
+
+<section id="panel"><h2>Panel of 11 more videos</h2>
+<p>After the three test videos, eleven new recordings were run with five candidates: x264 at CRF 23, 28 and 30, and NVENC H.264 at cq28 and cq33, all at full resolution (55 compressed runs). They cover four densities (D1, D3, D10, D30), four plate formats (35 mm, 6-well, 24-well, 96-well), three preps and five camera positions. Each candidate was scored against that video's own production run and the manual annotations with criteria fixed before running: tracks at most 10% above the original's, max concurrent worms within ±1, duplicates at most 2%, recall of manual worms no more than 1 point lower, length within 1%, body speed within 2%, speed rank correlation at least 0.95 and curvature within 3%. A candidate is accepted if it passes on at least 10 of the 11 videos plus A, B and C.</p>
+<p class="note">One correction made along the way: body speed is now compared as absolute speed. Speed is signed, and on some videos a codec flips head and tail, which flips the sign and made the signed median look 50 to 115% off. Absolute speed removes that artefact. The earlier A, B and C comparison used signed speed and has not been redone with absolute speed.</p>
+{{FIG6}}
+<ul>
+<li><b>No candidate reaches 10 of 11.</b> NVENC cq28 passes every criterion on 8 videos, x264 CRF 23 on 7, x264 CRF 28 and NVENC cq33 on 6, x264 CRF 30 on 5. cq28 is not smaller than CRF 23 (164 against 142 MB on video A), so it offers no space gain.</li>
+<li><b>What passes everywhere:</b> max concurrent worms, duplicates and length on all 11 videos, and recall of manual worms on all but one for cq33. Median absolute body speed bias across the panel is 0.0% for cq33, &minus;0.6% for CRF 23, &minus;1.3% for CRF 28 and &minus;1.6% for CRF 30.</li>
+<li><b>Where they fail:</b> three videos fail for every candidate, including x264 CRF 23: 24-well D1, 24-well D3 and 96-well D3. The 6-well D10 video fails for four of five (13 tracks originally, 12 to 18 compressed). The three crowded D30 plates and the 35 mm D1 plate pass for every candidate. NVENC cq33 also misses on one 35 mm D10 plate (curvature &minus;3.75% against a 3% limit).</li>
+<li><b>Head and tail:</b> in the compressed runs the sign of speed (forward or backward) disagrees with the original on mostly 1 to 12% of worm-frames, and on about half of the frames in all x264 runs of the single-worm 96-well D1 video. Forward and backward features need care.</li></ul>
+<h3>NVENC H.264 cq33, video by video</h3>
+<p class="note">Rows with a verdict other than pass are shaded. Tracks are the number of separate track IDs.</p>
+{{T_N33}}
+<h3>x264 CRF 23, video by video</h3>
+{{T_X23}}
+<h3>Control: the original video run through the pipeline again</h3>
+<p class="note">The four videos with the clearest misses were re-run from the original, unencoded video with identical settings. The re-runs are within 1% on speed, within 1% on curvature, and differ by at most one track from the production run, so the misses above are far outside run-to-run noise. The sign column shows that even with identical input, 9.5% of worm-frames on the 96-well D3 video disagree in sign, so part of the head and tail flipping is built into that video.</p>
+{{T_PCTRL}}
+<h3>The worst video, 96-well D3: the differences are at the frame border</h3>
+<p>This video fails for every candidate: the original has 20 tracks and the compressed runs 26 to 34, and body speed and curvature are off by 11% to 30%. About 47% of the production run's skeletons are within 60 px of the frame border. Away from the border all runs find the same 6 tracks, and x264 CRF 23 and NVENC cq33 recover 99.0% and 98.5% of the production run's interior skeletons. The plot shows every detected position; orange is within 60 px of the border, where tracks split and re-form differently between runs.</p>
+{{FIG5}}
+<p>The clip below is the 10 seconds where production and NVENC cq33 disagree most (from t = 156.7 s), drawn on the original video. Green skeletons are found by both runs, red only by that run. The three worms match. The production-only skeletons run along the right-hand edge of the plate, so they look like false detections on the plate wall, not worms. I have only checked a few frames of this window.</p>
+<figure style="max-width:1100px"><video muted loop playsinline preload="metadata" controls src="videos/overlay_96wD3_nvenc33_border.mp4" style="width:100%;height:auto;background:#000;border-radius:4px"></video><figcaption>96-well D3, production run (left) against NVENC cq33 (right), skeletons on the original video, 10 s.</figcaption></figure>
+</section>
+
+<section id="design"><h2>Design</h2>
+<p>The reference for every comparison is the original raw video already analysed and validated with Tierpsy 2.0 at <code>scale_factor</code> 0.9 (the model was trained at 12.4 µm/px and this rig records 11.12 µm/px). Each video was re-encoded, run through detection, tracking and feature extraction with identical settings except those that must change with the video, and compared with the original run and with manual worm positions from Tierpsy 1.5 (<code>worm_label == 1</code>).</p>
+<div class="scroll"><table><thead><tr><th>Video</th><th>What it is</th><th>Frame, length</th><th>Raw size</th><th>Original run</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td style="text-align:left">35 mm plate, density D30, camera TL, prep 2. Crowded; 27 manual worms, 24 at most at once</td><td>4024 × 3036, 7500 frames at 25 fps</td><td>4.4 GB</td><td>53 tracks, 26 max concurrent, length 1082 µm</td></tr>
+<tr><th scope="row">B</th><td style="text-align:left">35 mm plate, density D10, camera TR, same session as A</td><td>4024 × 3036, 7500 frames</td><td>4.5 GB</td><td>20 tracks, 6 max concurrent, length 1117 µm</td></tr>
+<tr><th scope="row">C</th><td style="text-align:left">24-well plate cropped to one well (D3, prep 3). Sparse</td><td>1666 × 1322, 7500 frames</td><td>594 MB</td><td>5 tracks, 3 max concurrent, length 977 µm</td></tr></tbody></table></div>
+<p class="note">Why compensation matters. The network resizes each frame by <code>scale_factor</code> before detection. A video downsampled by a factor s must run with <code>microns_per_pixel = 11.12 / s</code> and <code>scale_factor = e / s</code>, where e is the effective worm scale seen by the network (0.9 for the validated setting). With that rule the network sees the same worm size whatever the file resolution, which is why downsampling the file does not reduce GPU memory.</p></section>
+
+<section id="variants"><h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Variants</th><th>Purpose</th></tr></thead><tbody>
+<tr><th scope="row">Controls</th><td style="text-align:left">Original re-run (v00, v19, v20); repeat of one encode (v21)</td><td style="text-align:left">Noise floor of the pipeline itself</td></tr>
+<tr><th scope="row">1: codec and resolution</th><td style="text-align:left">x264 at 100% CRF 18, 23, 28, 33; 75% CRF 23; 50% CRF 18, 23, 28; 35% CRF 23. x265 100% CRF 28; 50% CRF 28, 33. AV1 50% CRF 35, 45. MJPEG 50%. x264 all-intra 50%. NVENC HEVC 50% cq28 and NVENC H.264 50% cq23 (encoded locally)</td><td style="text-align:left">Which codec and resolution survive</td></tr>
+<tr><th scope="row">Network scale</th><td style="text-align:left">e = 0.7, 0.5, 0.35 on the original and on the 50% video</td><td style="text-align:left">Does a smaller network input save memory?</td></tr>
+<tr><th scope="row">Arena crop</th><td style="text-align:left">Crop to the dish, with and without masking the outside, at 100% and 50% (A and B)</td><td style="text-align:left">Do fewer pixels save memory or space?</td></tr>
+<tr><th scope="row">2: edge of the range</th><td style="text-align:left">x264 100% CRF 36, 40, 45; x265 100% CRF 33, 38; AV1 100% CRF 40, 50; x264 75% CRF 30</td><td style="text-align:left">Push compression until it breaks</td></tr>
+<tr><th scope="row">3: finer steps and NVENC</th><td style="text-align:left">x264 100% CRF 29, 30, 31, 32; NVENC H.264 100% cq28 and cq33; NVENC HEVC 100% cq28</td><td style="text-align:left">Locate the safe CRF limit; test a live-encoding option</td></tr></tbody></table></div>
+<p class="note">NVENC variants were encoded locally on the A4000 GPU, because the Cheaha A100 nodes have no hardware video encoder. CRF is x264's constant-quality setting (higher is smaller); cq is the NVENC equivalent. They are not comparable at equal numbers.</p></section>
+
+<section id="metrics"><h2>How each variant was judged</h2>
+<ul><li><b>Track IDs</b>: separate tracks produced for the same worms. A number above the original means identities were split.</li>
+<li><b>Max concurrent worms</b> and <b>duplicate rate</b> (two detections on one worm).</li>
+<li><b>Recall of manual worms</b>: share of manually marked worm positions that the run also detects.</li>
+<li><b>Median length</b>, <b>body speed</b> and the other features, compared with the original run; for matched worm-frames also rank correlation (Spearman).</li>
+<li><b>Skeleton error</b>: distance of each skeleton point from the original run's skeleton on matched detections.</li>
+<li><b>Peak GPU memory</b> and <b>detection time</b> per run.</li></ul>
+<p><b>Draft pass criteria, fixed before looking at results:</b> tracks at most 10% above the original's own count; max concurrent worms within ±1; duplicates at most 2%; median length within 1%; recall of manual worms no more than 1 point below the original's. Round 3 added a speed criterion for the feature comparison: body speed within 2% of the original.</p></section>
+
+<section id="results"><h2>Results: every compression</h2>
+<p class="note">All codec and resolution variants (rounds 1 to 3). Videos passing counts videos, out of those where the variant was run, that meet the draft tracking criteria and the speed criterion. Highlighted rows are the current recommendations. Dashes mean not run. Round 3 covers x264 CRF 29 to 32 and the NVENC full-resolution runs.</p>
+{{T_ALL}}
+<h3>Metrics against file size (rounds 1 and 2)</h3>
+<p class="note">Columns are the three test videos. The star and dashed line are the original raw video; the grey band is the draft pass range. Hollow arrows mark points beyond the axis. Round 3 is in the table above and in the feature figure below.</p>
+{{FIG1}}
+<ul>
+<li><b>Passes the tracking criteria on all three videos:</b> x264 100% at CRF 23, 28, 29, 30 and 32. CRF 31 passes A and B but has 6 tracks on C against 5 (the limit is 5.5). CRF 33 passes only A: on B recall is 0.9833 against a threshold of 0.9848, and on C it also has 6 tracks. CRF 36 fails all three (on A narrowly, 59 tracks against a limit of 58), and CRF 45 fails everywhere (on A: 166 tracks).</li>
+<li><b>x265 and AV1 at full resolution</b> mostly fail B and C through a length bias of +1 to 3%. AV1 at CRF 40 and 50 tracks A best (52 and 55 tracks) but is not smaller than x264 CRF 33.</li>
+<li><b>Downsampling fails everywhere.</b> On A, 50% at CRF 23 gives 79 tracks and 35% gives 150; on B, 50% gives 51 to 70 tracks and recall 0.89 to 0.95, with duplicates up to 5%. Length shrinks 1 to 4% on A and B and grows 1.5 to 3.6% on C. The sparse well C does not discriminate: every variant finds its 5 worms down to 0.8 MB.</li>
+<li><b>Detection time</b> is about a quarter to a third shorter at 50% resolution (A about 48 to 52 minutes against 67 to 71 at full resolution; B about 50 against 66 to 70; C about 20 minutes).</li></ul></section>
+
+<section id="features"><h2>Features: speed, curvature, length</h2>
+<p>For each feature the page shows the median value of every compression next to the original. Each y-axis is limited to a range around the original, with a note counting points outside it. Ringed points are the current picks.</p>
+{{FIG3}}
+<ul>
+<li>Full-resolution files from about 5 MB up sit close to the original in every row. Curvature and angular velocity barely move. Speed falls first as files get smaller.</li>
+<li>Rank correlation on matched worm-frames: curvature and posture at least 0.97, speed 0.92 to 0.98; <code>path_curvature_body</code> is noisy (0.77 to 0.94, and only 0.97 between two reruns of the original on B).</li>
+<li>NVENC H.264 cq33 keeps body speed within 1.4% of the original on all three videos, better than x264 at a similar size.</li>
+<li><b>Not assessable:</b> area and the three width features are empty in the DeepTangle output. <code>relative_to_body_speed_midbody</code> has a median near zero, so percent changes are meaningless (two reruns of the original differ by up to 35%).</li></ul></section>
+
+<section id="crops"><h2>The same worm in every compression</h2>
+<p class="note">Same frame (t = 150 s) of video A, 240 × 240 recorded-pixel crop, with the skeleton Tierpsy 2.0 found in each version (orange). Each panel gives the size and how much the skeleton length differs from the original's.</p>
+{{FIG2B}}{{FIG2C}}</section>
+
+<section id="collision"><h2>Two colliding worms</h2>
+<p>Frames where two worms touch were found in the original run as the closest approach between the two skeletons (a few pixels or less), keeping only pairs whose tracks persist 12 frames either side. For each event the same frame was cropped from every compression and the skeletons from that version's own run drawn on top. Each colour is one skeleton.</p>
+<ul><li><b>Video A</b> (crowded plate): worms 17 and 57 at frame 6700 (t = 268 s), crossing over each other.</li>
+<li><b>Video C</b> (sparse well): worms 0 and 4 at frame 4480 (t = 179 s), touching along part of their bodies.</li>
+<li><b>Video B</b> has no such event: in the original run no two skeletons come within 15 pixels in any frame, so none is shown.</li></ul>
+{{FIG4A}}{{FIG4C}}
+<h3>Ten-second clips of the same collisions</h3>
+<p class="note">The same two events as moving clips from every version. Each clip is a fixed crop of the compressed video, enlarged 2× with nearest-neighbour scaling so the version's own blocking and pixelation stay visible, then saved at high quality (CRF 14) so the clip itself adds nothing visible. Videos load when you press play; "Play all together" starts them from the beginning side by side. Video C's crop touches the bottom edge of its frame, so a worm is clipped there for about a second at the start. Video B is not shown because it has no collision.</p>
+{{CLIPS_A}}
+{{CLIPS_C}}
+<p><b>Reading the figures.</b> At these frames every version returns two skeletons, from the original down to x264 CRF 45, AV1 CRF 50 and 35% resolution. The pictures differ a lot at high CRF (blocking and smearing from CRF 40 upwards, pixelation at 35%), and the skeletons shift slightly at the crossing in the most compressed versions. This is one frame per video, so it shows that the detector copes with the overlap, not that identities survive the whole contact; track-ID counts in the table above cover that.</p></section>
+
+<section id="other"><h2>Other experiments</h2>
+<h3>Noise floor</h3>
+<p class="note">Re-running the original through the pipeline. On A the repeats are byte-identical to the original; on B they differ slightly (recall 0.9948 and 0.9941, skeleton error 0.06 and 0.03 px). The effects above are well outside this.</p>
+{{T_CTRL}}
+<h3>Smaller network scale (e) does not save memory safely</h3>
+<p class="note">Lowering e shrinks the network input. Peak GPU memory is about 16.9 GB at e = 0.9 and 0.7 (it plateaus), 8.7 GB at e = 0.5 and 4.6 GB at e = 0.35, but detection collapses: on A, e = 0.7 gives recall 0.79 and 150 tracks, and e = 0.5 gives recall 0.15. B tolerates e = 0.7 (recall 0.984, 18 tracks, length +1.6%) but collapses at e = 0.5.</p>
+{{T_E}}
+<h3>Arena crops and masking do not help</h3>
+<p class="note">Cropping to the dish leaves tracking unchanged at full resolution (A 50 or 51 tracks, B 19) but does not lower GPU memory (16.9 GB) and makes files only about 5 to 16% smaller. Masking the outside adds nothing, and crop plus 50% still fragments tracks.</p>
+{{T_CROP}}
+<h3>Running locally</h3>
+<p class="note">A 500-frame run of the 50% NVENC video worked on the local A4000 in about 4 minutes, but a full-length run of the same video was killed at 91% by the kernel out-of-memory killer: the Python process reached 19.6 GB of the box's 31 GB of host RAM (not GPU memory; the GPU was at about 14 of 16 GB). A full-frame video at e = 0.9 will not run locally alongside other work without splitting it into segments (<code>min_frame</code> and <code>max_frame</code>) or running on a quiet box.</p></section>
+
+<section id="next"><h2>Recommendation and next steps</h2>
+<ul>
+<li><b>Recommendation for now:</b> do not downsample; keep full resolution; no crop; <code>scale_factor</code> 0.9. Two tiers: x264 at CRF 23 for archive (passes 7 of 11 panel videos plus A, B and C; 24 times smaller on the panel), and NVENC H.264 at cq33 for compressing live at the recorder (passes 6 of 11 plus A, B and C; 273 times smaller on the panel). x264 cannot run live on the recorder PC: timed here, CRF 23 at the medium preset encodes about 6 frames per second per camera against the 150 frames per second needed for 6 cameras. Drop x264 CRF 30, which has the weakest speed correlation. Avoid CRF 32 and above for anything that depends on speed.</li>
+<li><b>Caveats:</b> 14 videos from three preps; thresholds set by me before running; no candidate reached the 10-of-11 rule; the well-plate misses are real but I have only looked at the 96-well D3 video in detail; NVENC settings between cq28 and cq33 and above cq33 untested; compressing at record time is irreversible, so any recorder trial should write the raw and compressed files side by side first.</li>
+<li><b>Next:</b> decide whether the 10-of-11 rule is the right bar or whether to judge on the three crowded 35 mm and 6-well plates that matter most; look at the 24-well and 6-well misses as closely as the 96-well one; recorder pilot; and test that density-study group summaries survive compressed input.</li></ul>
+<p class="note">Not yet started: a recorder pilot (GPU load, dropped frames and CPU use with all cameras running, writing raw and compressed side by side), and a check that density-study conclusions survive compressed input.</p></section>
+
+<section id="repro"><h2>How to reproduce</h2>
+<ul>
+<li><b>Repository:</b> <code>~/projects/tierpsy_2.0</code>. Plan, job IDs and gotchas: <code>notes/CODEC_BENCHMARK_PLAN.md</code>. Panel draft: <code>notes/CODEC_PANEL_DRAFT.md</code>. Results tables: <code>results/codec_benchmark_*.csv</code> (R3 is video A's round 3; the GPU memory and detect-time columns in R3, B3 and C3 are wrong because logs were matched by variant name across videos), <code>results/feature_fidelity.csv</code>. Figures: <code>results/figures/</code>.</li>
+<li><b>Scripts</b> (<code>hpc/codec_test/</code>): <code>make_variants.py</code> and the three Slurm scripts <code>codec_convert.q</code>, <code>codec_detect.q</code>, <code>codec_features.q</code>; <code>compare_variants.py</code> and <code>feature_fidelity.py</code> (scoring); <code>make_figures.py</code>, <code>make_feature_figure.py</code>, <code>make_collision_figure.py</code> with <code>find_collisions.py</code> and <code>extract_collision.sh</code>; <code>build_report.py</code> (this page).</li>
+<li><b>Data:</b> test directories under <code>/scratch/turkmen/codec_test*</code> on Cheaha; pulled results and original videos in <code>/data/recordings/DT_C_codec_test/</code>.</li>
+<li><b>Gotchas hit:</b> a masked-crop encode looped forever without a duration limit and timed out four conversions; dependent Slurm tasks of a failed sibling stay pending and must be resubmitted; partial features files are corrupt until the job completes; detection times must come from Slurm accounting per task.</li></ul></section>
+</main>
