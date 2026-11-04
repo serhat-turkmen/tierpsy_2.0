@@ -16,6 +16,7 @@ fragmentation.
    (what was done, decisions + why, what's next), then remind Serhat to `git add -A && git commit`.
 
 ## Conventions
+- Obsidian pages for work streams → `/obsidian-page` (`.claude/commands/obsidian-page.md`); vault `~/Documents/obsidian`, folder `Tierpsy 2.0/`.
 - Reusable procedures → `.claude/commands/`. Multi-step jobs → `.claude/workflows/`.
 - Design notes, references → `notes/`. Keep everything in this repo so it syncs via git.
 - Cross-reference the 1.5 project for the canonical data, the method comparison, and the

@@ -6,7 +6,9 @@ matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.style.use("/home/serhat/projects/tierpsy-tracker-1.5/tools/nature.mplstyle")
 plt.rcParams.update({"font.size": 9, "figure.dpi": 150, "savefig.dpi": 150})
 BLUE, ORANGE, GREY = "#2a78d6", "#eb6834", "#8a8a86"
-d = pd.read_csv("results/codec_panel_scores.csv")
+import sys
+SC = sys.argv[1] if len(sys.argv) > 1 else "results/codec_panel_scores.csv"; OUT = sys.argv[2] if len(sys.argv) > 2 else "results/figures/fig6_panel_matrix.png"
+d = pd.read_csv(SC)
 CODE = {"c_tracks": "T", "c_conc": "C", "c_dup": "D", "c_rec": "R", "c_len": "L", "c_spd": "S", "c_rho": "ρ", "c_curv": "K"}
 ORDER = ["X23", "X28", "X30", "N28", "N33"]
 LAB = {"X23": "x264\nCRF 23", "X28": "x264\nCRF 28", "X30": "x264\nCRF 30", "N28": "NVENC\ncq28", "N33": "NVENC\ncq33"}
@@ -41,4 +43,4 @@ for j, c in enumerate(ORDER):
     b.text(j, np.median(y) * 0.72, f"{np.median(y):.0f}×", ha="center", fontsize=8)
 b.set_yscale("log"); b.set_xticks(range(5)); b.set_xticklabels([LAB[c] for c in ORDER]); b.set_ylabel("times smaller than the original video"); b.set_ylim(5, 2500)
 b.set_title("Space saved, one dot per video (bar = median)", fontsize=9)
-fig.tight_layout(); fig.savefig("results/figures/fig6_panel_matrix.png", bbox_inches="tight"); print("ok")
+fig.tight_layout(); fig.savefig(OUT, bbox_inches="tight"); print("ok")

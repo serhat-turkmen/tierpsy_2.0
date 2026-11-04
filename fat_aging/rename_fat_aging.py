@@ -44,6 +44,25 @@ SESSIONS = {
     # D4 r1 re-recorded (the 10:35 take was discarded: strains uncertain)
     "20261013_105433_Fatging_Day4": (4, 1, {"TL": "FAT-4", "TM": "N2", "BM": "FAT-1"}),
     "20261013_110331_Fatging_Day4": (4, 3, {"TL": "FAT-4", "TM": "FAT-1", "BM": "N2"}),   # applied once recording finished
+    # D6: rig BL/BR/BM; strains from the (agreeing) metadata.csv + filenames written by the recorder
+    "20261015_140613_Serhat_FATaging_R1_D06": (6, 1, {"BL": "N2", "BR": "FAT-4", "BM": "FAT-1"}),
+    "20261015_141557_Serhat_FATaging_R2_D06": (6, 2, {"BL": "FAT-4", "BR": "FAT-1", "BM": "N2"}),
+    "20261015_142430_Serhat_FATaging_R3_D06": (6, 3, {"BL": "FAT-1", "BR": "N2", "BM": "FAT-4"}),
+    # D7 (2026-10-16): exposure test, same plates filmed twice; label = exposure in us (round slot holds a string).
+    # Strains from the recorder's metadata.csv (lowercase there); its stage said "Fay6"/"day6" (stale), folder + date say D7.
+    "20261016_122813_Serhat_FATaging_D7": (7, "exp12500", {"BL": "FAT-4", "BM": "FAT-1", "BR": "N2"}),
+    # D7 rotation rounds recorded with the new recorder via record_6cameras.py (standard exposure 9000 us)
+    "20261016_133617_Serhat_FATaging_D07_R1": (7, 1, {"BL": "N2", "BM": "FAT-1", "BR": "FAT-4"}),
+    "20261016_140731_Serhat_FATaging_D07_R3": (7, 3, {"BL": "FAT-1", "BM": "FAT-4", "BR": "N2"}),
+    # D8 (2026-10-17): rotation rounds, standard exposure 9000 us, new recorder
+    "20261017_165446_Serhat_FATaging_D08_R1": (8, 1, {"BL": "N2", "BM": "FAT-1", "BR": "FAT-4"}),
+    "20261017_170141_Serhat_FATaging_D08_R2": (8, 2, {"BL": "FAT-4", "BM": "N2", "BR": "FAT-1"}),
+    "20261017_170826_Serhat_FATaging_D08_R3": (8, 3, {"BL": "FAT-1", "BM": "FAT-4", "BR": "N2"}),
+    # D9 (2026-10-18): rotation rounds, standard exposure 9000 us, new recorder (zoom/focus adjusted before r1; scale unchanged)
+    "20261018_121208_Serhat_FATaging_D09_R1": (9, 1, {"BL": "N2", "BM": "FAT-1", "BR": "FAT-4"}),
+    "20261018_121843_Serhat_FATaging_D09_R2": (9, 2, {"BL": "FAT-4", "BM": "N2", "BR": "FAT-1"}),
+    "20261018_123141_Serhat_FATaging_D09_R3": (9, 3, {"BL": "FAT-1", "BM": "FAT-4", "BR": "N2"}),
+    "20261016_123418_Serhat_FATaging_D7": (7, "exp9000", {"BL": "FAT-4", "BM": "FAT-1", "BR": "N2"}),
 }
 
 # rig prefix: 20261011_1028_44_TL
@@ -56,8 +75,9 @@ def plan_session(old_name, age, rnd, strains):
     if not first:
         sys.exit(f"no videos in {old_dir}")
     date, hm = PREFIX.match(first[0].stem).group(1).split("_")[:2]
-    new_name = f"{date}_{hm}_FATaging_D{age:02d}_r{rnd}"
-    tag = lambda s: f"{s}_D{age:02d}_r{rnd}"
+    lab = rnd if isinstance(rnd, str) else f"r{rnd}"
+    new_name = f"{date}_{hm}_FATaging_D{age:02d}_{lab}"
+    tag = lambda s: f"{s}_D{age:02d}_{lab}"
 
     ops = []  # (old_path, new_path) relative to ROOT, files only, folder rename last
     vids = {}  # pos -> (old_stem, new_stem)
@@ -121,7 +141,7 @@ def main():
         by_prefix = {p: (ns, pos) for pos, (os_, ns, p) in vids.items()}
         strain_of = {pos: SESSIONS[old_dir.name][2][pos] for pos in vids}
         for r in rows:
-            prefix = r["filename"][:-4]
+            prefix = PREFIX.match(r["filename"][:-4]).group(1)
             ns, pos = by_prefix[prefix]
             r["filename"] = ns + ".mp4"
             r["strain"] = strain_of[pos]

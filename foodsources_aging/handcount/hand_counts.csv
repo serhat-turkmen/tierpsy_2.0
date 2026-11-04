@@ -1,0 +1,6 @@
+group,video_frame,hand_low,hand_high,note
+OP50,20261031_1614_80_TM_OP50 t=60s,25,28,"touching pairs at #13/14 and #17; #24 small blob excluded"
+NA22,20261031_1614_44_TL_NA22 t=60s,15,16,"#14 may be two worms"
+NA22toOP50,20261031_1614_83_BM_NA22toOP50 t=60s,22,23,"#4 rim streak and #11 debris excluded"
+HB101toOP50,20261031_1614_46_TR_HB101toOP50 t=60s,26,28,"clusters of two at #12 #18 #21; small #10 #20 doubtful"
+HB101,20261031_1624_44_TL_HB101 t=60s,18,21,"2 rim worms missed by the candidate detector; #8 #9 #11 doubtful"

@@ -1,0 +1,16 @@
+# FEATURE SUMMARIES FILE,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/features_summary_tierpsy_256_tierpsy_plate_20261030_133418.csv
+# TIERPSY_VERSION,1.5.3a+8fb3d9d
+# SUMMARY_TYPE,tierpsy_plate
+# SELECTED FEATURES,tierpsy_256
+# MIN TRAJECTORY LENGTH,250.0,frame_numbers
+# MIN/MAX WORM LENGTH,1000.0,3000.0,microns
+file_id,filename,is_good
+0,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1406_21_BL_N2_D06_r1_featuresN.hdf5,True
+1,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1406_42_BR_FAT-4_D06_r1_featuresN.hdf5,True
+2,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1406_83_BM_FAT-1_D06_r1_featuresN.hdf5,True
+4,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1415_42_BR_FAT-1_D06_r2_featuresN.hdf5,True
+3,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1415_21_BL_FAT-4_D06_r2_featuresN.hdf5,True
+6,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1424_21_BL_FAT-1_D06_r3_featuresN.hdf5,True
+5,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1415_83_BM_N2_D06_r2_featuresN.hdf5,True
+7,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1424_42_BR_N2_D06_r3_featuresN.hdf5,True
+8,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256_d06_nobg_clean/links/20261015_1424_83_BM_FAT-4_D06_r3_featuresN.hdf5,True

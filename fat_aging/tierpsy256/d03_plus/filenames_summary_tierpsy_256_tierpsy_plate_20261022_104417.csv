@@ -1,0 +1,64 @@
+# FEATURE SUMMARIES FILE,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/features_summary_tierpsy_256_tierpsy_plate_20261022_104417.csv
+# TIERPSY_VERSION,1.5.3a+a95de81
+# SUMMARY_TYPE,tierpsy_plate
+# SELECTED FEATURES,tierpsy_256
+# MIN TRAJECTORY LENGTH,250.0,frame_numbers
+# MIN/MAX WORM LENGTH,1000.0,3000.0,microns
+file_id,filename,is_good
+2,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0655_83_BM_FAT-1_D03_r1_featuresN.hdf5,True
+1,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0655_80_TM_FAT-4_D03_r1_featuresN.hdf5,True
+5,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0704_83_BM_FAT-4_D03_r2_featuresN.hdf5,True
+7,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0719_80_TM_FAT-4_D03_r3_featuresN.hdf5,True
+6,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0719_44_TL_FAT-1_D03_r3_featuresN.hdf5,True
+0,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0655_44_TL_N2_D03_r1_featuresN.hdf5,True
+3,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0704_44_TL_FAT-1_D03_r2_featuresN.hdf5,True
+4,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0704_80_TM_N2_D03_r2_featuresN.hdf5,True
+8,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261012_0719_83_BM_N2_D03_r3_featuresN.hdf5,True
+9,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1043_44_TL_N2_D04_r2_featuresN.hdf5,True
+14,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1054_83_BM_FAT-1_D04_r1_featuresN.hdf5,True
+13,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1054_80_TM_N2_D04_r1_featuresN.hdf5,True
+12,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1054_44_TL_FAT-4_D04_r1_featuresN.hdf5,True
+11,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1043_83_BM_FAT-1_D04_r2_featuresN.hdf5,True
+10,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1043_80_TM_FAT-4_D04_r2_featuresN.hdf5,True
+15,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1103_44_TL_FAT-4_D04_r3_featuresN.hdf5,True
+20,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1406_83_BM_FAT-1_D06_r1_featuresN.hdf5,True
+16,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1103_80_TM_FAT-1_D04_r3_featuresN.hdf5,True
+22,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1415_42_BR_FAT-1_D06_r2_featuresN.hdf5,True
+18,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1406_21_BL_N2_D06_r1_featuresN.hdf5,True
+17,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261013_1103_83_BM_N2_D04_r3_featuresN.hdf5,True
+19,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1406_42_BR_FAT-4_D06_r1_featuresN.hdf5,True
+23,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1415_83_BM_N2_D06_r2_featuresN.hdf5,True
+21,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1415_21_BL_FAT-4_D06_r2_featuresN.hdf5,True
+24,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1424_21_BL_FAT-1_D06_r3_featuresN.hdf5,True
+25,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1424_42_BR_N2_D06_r3_featuresN.hdf5,True
+27,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1228_21_BL_FAT-4_D07_exp12500_featuresN.hdf5,True
+29,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1228_83_BM_FAT-1_D07_exp12500_featuresN.hdf5,True
+28,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1228_42_BR_N2_D07_exp12500_featuresN.hdf5,True
+26,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261015_1424_83_BM_FAT-4_D06_r3_featuresN.hdf5,True
+32,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1234_83_BM_FAT-1_D07_exp9000_featuresN.hdf5,True
+30,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1234_21_BL_FAT-4_D07_exp9000_featuresN.hdf5,True
+31,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1234_42_BR_N2_D07_exp9000_featuresN.hdf5,True
+35,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1336_83_BM_FAT-1_D07_r1_featuresN.hdf5,True
+33,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1336_21_BL_N2_D07_r1_featuresN.hdf5,True
+37,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1407_42_BR_N2_D07_r3_featuresN.hdf5,True
+36,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1407_21_BL_FAT-1_D07_r3_featuresN.hdf5,True
+34,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1336_42_BR_FAT-4_D07_r1_featuresN.hdf5,True
+39,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1654_21_BL_N2_D08_r1_featuresN.hdf5,True
+38,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261016_1407_83_BM_FAT-4_D07_r3_featuresN.hdf5,True
+40,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1654_42_BR_FAT-4_D08_r1_featuresN.hdf5,True
+41,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1654_83_BM_FAT-1_D08_r1_featuresN.hdf5,True
+42,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1701_21_BL_FAT-4_D08_r2_featuresN.hdf5,True
+46,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1708_42_BR_N2_D08_r3_featuresN.hdf5,True
+45,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1708_21_BL_FAT-1_D08_r3_featuresN.hdf5,True
+43,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1701_42_BR_FAT-1_D08_r2_featuresN.hdf5,True
+44,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1701_83_BM_N2_D08_r2_featuresN.hdf5,True
+48,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1212_21_BL_N2_D09_r1_featuresN.hdf5,True
+47,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261017_1708_83_BM_FAT-4_D08_r3_featuresN.hdf5,True
+50,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1212_83_BM_FAT-1_D09_r1_featuresN.hdf5,True
+49,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1212_42_BR_FAT-4_D09_r1_featuresN.hdf5,True
+55,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1231_42_BR_N2_D09_r3_featuresN.hdf5,True
+52,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1218_42_BR_FAT-1_D09_r2_featuresN.hdf5,True
+51,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1218_21_BL_FAT-4_D09_r2_featuresN.hdf5,True
+53,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1218_83_BM_N2_D09_r2_featuresN.hdf5,True
+54,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1231_21_BL_FAT-1_D09_r3_featuresN.hdf5,True
+56,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d03_plus/links/20261018_1231_83_BM_FAT-4_D09_r3_featuresN.hdf5,True

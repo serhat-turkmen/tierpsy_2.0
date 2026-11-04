@@ -1,0 +1,25 @@
+# FEATURE SUMMARIES FILE,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/features_summary_tierpsy_256_tierpsy_plate_20261022_104118.csv
+# TIERPSY_VERSION,1.5.3a+a95de81
+# SUMMARY_TYPE,tierpsy_plate
+# SELECTED FEATURES,tierpsy_256
+# MIN TRAJECTORY LENGTH,250.0,frame_numbers
+# MIN/MAX WORM LENGTH,700.0,3000.0,microns
+file_id,filename,is_good
+6,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1223_44_TL_FAT-4_D01_r3_featuresN.hdf5,True
+2,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1204_83_BM_FAT-4_D01_r1_featuresN.hdf5,True
+4,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1217_80_TM_FAT-4_D01_r2_featuresN.hdf5,True
+3,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1217_44_TL_FAT-1_D01_r2_featuresN.hdf5,True
+0,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1204_44_TL_N2_D01_r1_featuresN.hdf5,True
+7,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1223_80_TM_N2_D01_r3_featuresN.hdf5,True
+1,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1204_80_TM_FAT-1_D01_r1_featuresN.hdf5,True
+9,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1021_44_TL_FAT-1_D02_r1_featuresN.hdf5,True
+8,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1223_83_BM_FAT-1_D01_r3_featuresN.hdf5,True
+5,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261010_1217_83_BM_N2_D01_r2_featuresN.hdf5,True
+10,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1021_80_TM_N2_D02_r1_featuresN.hdf5,True
+11,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1021_83_BM_FAT-4_D02_r1_featuresN.hdf5,True
+13,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1028_80_TM_FAT-4_D02_r2_featuresN.hdf5,True
+12,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1028_44_TL_N2_D02_r2_featuresN.hdf5,True
+17,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1034_83_BM_N2_D02_r3_featuresN.hdf5,True
+15,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1034_44_TL_FAT-4_D02_r3_featuresN.hdf5,True
+14,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1028_83_BM_FAT-1_D02_r2_featuresN.hdf5,True
+16,/home/serhat/projects/tierpsy_2.0/fat_aging/tierpsy256/d01_d02/links/20261011_1034_80_TM_FAT-1_D02_r3_featuresN.hdf5,True

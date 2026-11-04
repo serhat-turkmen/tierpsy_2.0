@@ -140,8 +140,8 @@ REGN = {"35D1": "35 mm D1", "35D3": "35 mm D3", "35D10": "35 mm D10", "35D30": "
 CODE = {"c_tracks": "tracks", "c_conc": "max concurrent", "c_dup": "duplicates", "c_rec": "recall", "c_len": "length",
         "c_spd": "body speed", "c_rho": "speed correlation", "c_curv": "curvature"}
 def gb(b): return f"{b/1e9:.2f} GB" if b >= 1e9 else f"{b/1e6:.1f} MB"
-def panel_table(cand):
-    d = PS[PS.cand == cand].copy(); d["rg"] = d.stem.str.extract(r"-(\d+w?D\d+)-")[0].map(REGN)
+def panel_table(cand, src=None):
+    d = (PS if src is None else src); d = d[d.cand == cand].copy(); d["rg"] = d.stem.str.extract(r"-(\d+w?D\d+)-")[0].map(REGN)
     d["k"] = d.rg.map({k: i for i, k in enumerate(REGN.values())}); d = d.sort_values(["k", "stem"])
     rows = ""
     for r in d.itertuples():
@@ -155,7 +155,8 @@ def panel_table(cand):
     h = ('<thead><tr><th>Video</th><th>Original</th><th>Compressed</th><th>Smaller</th><th>Tracks (original → compressed)</th>'
          '<th>Max concurrent</th><th>Recall of manual</th><th>Length</th><th>|Body speed|</th><th>Speed rank corr.</th><th>Curvature</th><th>Verdict</th></tr></thead>')
     return f'<div class="scroll"><table class="wide">{h}<tbody>{rows}</tbody></table></div>'
-T_N33 = panel_table("N33"); T_X23 = panel_table("X23")
+PSI = pd.read_csv(R / "codec_panel_scores_interior.csv")
+T_N33 = panel_table("N33"); T_X23 = panel_table("X23"); T_N33I = panel_table("N33", PSI); T_X23I = panel_table("X23", PSI)
 # control re-runs (original video through the pipeline again)
 CT = pd.read_csv(R / "codec_panel_control.csv")
 T_PCTRL = ('<div class="scroll"><table><thead><tr><th>Video</th><th>Tracks (production → rerun)</th><th>Skeletons</th><th>|Body speed|</th><th>Speed rank corr.</th><th>Curvature</th><th>Sign agreement</th></tr></thead><tbody>' +
@@ -176,7 +177,7 @@ for k, v in {"{{T_ALL}}": T_ALL, "{{T_CTRL}}": T_CTRL, "{{T_E}}": T_E, "{{T_CROP
              "{{FIG3}}": img("fig3_features_vs_filesize.png", "Six features against file size for three videos"),
              "{{FIG4A}}": img("fig4_collision_A.png", "Two colliding worms on the crowded plate cropped from 18 versions of the video"),
              "{{CLIPS_A}}": CLIPS_A, "{{CLIPS_C}}": CLIPS_C,
-             "{{T_N33}}": T_N33, "{{T_X23}}": T_X23, "{{T_PCTRL}}": T_PCTRL,
+             "{{T_N33}}": T_N33, "{{T_N33I}}": T_N33I, "{{T_X23I}}": T_X23I, "{{FIG9}}": img("fig9_missed_coiled_cq32.png", "Three coiled worms found by the original run and not by the NVENC cq32 run"), "{{FIG8}}": img("fig8_feature_changes.png", "Heatmap of the percentage change of every Tierpsy feature under each compression setting"), "{{FIG7}}": img("fig7_panel_matrix_interior.png", "Pass or fail matrix for 11 panel videos scored on interior detections only"), "{{T_X23}}": T_X23, "{{T_PCTRL}}": T_PCTRL,
              "{{FIG5}}": img("fig5_well_border_detections.png", "Detection positions in the 96-well D3 video for the production run, x264 CRF 23 and NVENC cq33"),
              "{{FIG6}}": img("fig6_panel_matrix.png", "Pass or fail matrix for 11 panel videos and 5 compression settings, and compression ratios"),
              "{{FIG4C}}": img("fig4_collision_C.png", "Two colliding worms in the sparse well cropped from 17 versions of the video")}.items():
@@ -190,6 +191,6 @@ document.querySelectorAll('.ctl').forEach(function(c){
     else vs.forEach(function(v){v.pause();});});
 });
 </script>"""
-out = f'<title>Codec Benchmark Results</title>\n<style>{CSS}</style>\n{body}\n{JS}'
+out = f'<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Codec Benchmark Results</title>\n<style>{CSS}</style>\n{body}\n{JS}'
 pathlib.Path("results/share/codec_results.html").write_text(out)
 print("wrote", len(out) // 1024, "KB")

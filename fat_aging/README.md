@@ -35,7 +35,11 @@ the filename / `metadata.csv`, never infer it from the camera.
 - `build_features_table.py` -> `features_per_video.csv` (tracks >=250 frames, per-worm median then per-video median).
 - `plot_strains_by_day.py` -> `figures/strain_by_day.{pdf,png}`, `strain_by_day_summary.csv`.
 - `check_scale_change.py` -> `scale_change_check.csv` (new/old features differ exactly by the µm/px ratio; tracks identical).
-- Rounds re-film the same plates under rotating cameras: the 3 videos per strain/day are technical repeats, not independent plates.
+- Rounds r1-r3 are independent plates with independent worms (filmed under rotating cameras): n=3 plates per strain/day.
+
+## Calibration (µm/px, ruler)
+Per-camera values are in `calibration.csv`. D06 (2026-10-15, bottom row BL/BM/BR, ruler on agar, no droplets): BL 10.915, BM 10.890, BR 10.891 (mean 10.898).
+Recorder `metadata.csv` still holds the generic 11.12; use `calibration.csv` for analysis params.
 
 ## Files here
 - `rename_fat_aging.py` — one-off rename of D01/D02 to this scheme (dry-run default). Already applied;
@@ -45,3 +49,9 @@ the filename / `metadata.csv`, never infer it from the camera.
 ## Not part of this study
 - `20261010_113019_FS day 2` — separate project.
 - `20261010_124010_Serhat_Washed fat strains 1` — incomplete 61 s test, deleted 2026-10-11.
+
+## D07 exposure test (2026-10-16)
+Same three plates filmed twice on the new recorder (BL FAT-4, BM FAT-1, BR N2), differing only in exposure.
+Named by exposure instead of round: `20261016_1228_FATaging_D07_exp12500` (recorded FIRST = Serhat's "R2") and
+`20261016_1234_FATaging_D07_exp9000` (recorded second = "R1"). Recorder metadata stage said "Fay6/day6" (stale) -> set to D07.
+Analysis: `FATaging_D07_{BL,BM,BR}_sf072` (scale 0.72, calibration as D06). Raw on NAS, local raw deleted 2026-10-16.

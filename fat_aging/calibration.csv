@@ -1,0 +1,7 @@
+date,rig_cameras,camera,microns_per_pixel,method,note
+2026-10-09,TL/TM/BM,TL,11.0327,ruler,food sources session (used for D01-D04 TL)
+2026-10-09,TL/TM/BM,TM,11.0231,ruler,
+2026-10-09,TL/TM/BM,BM,10.9745,ruler,
+2026-10-15,BL/BR/BM,BL,10.915,ruler on agar no droplets,D06 (bottom row); mean 10.898
+2026-10-15,BL/BR/BM,BM,10.890,ruler on agar no droplets,D06 (bottom row)
+2026-10-15,BL/BR/BM,BR,10.891,ruler on agar no droplets,D06 (bottom row)

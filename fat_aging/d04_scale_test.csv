@@ -1,0 +1,22 @@
+video,setting,track_pieces,individuals,worms_per_frame,individuals_ge50
+44_TL_N2_r2,"0.70, background on (original)",109,80,30.8,29
+44_TL_N2_r2,"0.70, background off",261,220,31.7,29
+44_TL_N2_r2,"0.75, background off",359,276,31.9,29
+44_TL_N2_r2,"0.80, background off",827,585,27.6,11
+83_BM_FAT-1_r2,"0.70, background on (original)",59,53,29.3,30
+83_BM_FAT-1_r2,"0.75, background off",192,166,29.6,31
+83_BM_FAT-1_r2,"0.80, background off",298,256,29.2,27
+80_TM_N2_r1,"0.70, background on (original)",61,57,25.8,23
+80_TM_N2_r1,"0.70, background off",278,233,26.7,24
+80_TM_N2_r1,"0.75, background off",356,290,26.4,24
+80_TM_N2_r1,"0.80, background off",645,489,24.8,14
+83_BM_FAT-1_r1,"0.70, background on (original)",66,49,25.2,25
+83_BM_FAT-1_r1,"0.75, background off",189,153,25.9,24
+83_BM_FAT-1_r1,"0.80, background off",289,222,25.4,20
+80_TM_FAT-1_r3,"0.70, background on (original)",48,41,28.8,28
+80_TM_FAT-1_r3,"0.75, background off",157,129,30.0,30
+80_TM_FAT-1_r3,"0.80, background off",227,178,30.2,30
+83_BM_N2_r3,"0.70, background on (original)",53,46,25.3,25
+83_BM_N2_r3,"0.70, background off",278,229,26.6,26
+83_BM_N2_r3,"0.75, background off",331,251,26.1,23
+83_BM_N2_r3,"0.80, background off",757,532,22.6,11

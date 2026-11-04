@@ -1,0 +1,11 @@
+date,day,event,time,note
+2026-10-07,D00,egg prep / plating,,"Serhat: egg prep 10.07; D01 recording = 70-72 h after plating = first day of adulthood; D labels = days of adulthood"
+2026-10-10,D01,recording,12:04-12:23,r1 r2 r3
+2026-10-11,D02,recording + plate change,10:21-10:34,hand counts in manual_counts.csv
+2026-10-12,D03,recording,06:55-07:19,early morning (~20.5 h after D02)
+2026-10-13,D04,recording,10:43-11:03,round order r2 r1 r3
+2026-10-14,D05,plate change (no recording),,hand counts in manual_counts.csv
+2026-10-15,D06,recording,14:06-14:24,new rig BL/BM/BR full field
+2026-10-16,D07,recording,12:28-14:07,r1 r3 + exposure tests (exp9000 kept; exp12500 excluded); no r2
+2026-10-17,D08,recording,16:54-17:08,late afternoon
+2026-10-18,D09,recording,12:12-12:31,r1 r2 r3

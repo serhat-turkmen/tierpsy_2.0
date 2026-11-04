@@ -1,0 +1,178 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Egg labelling</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f6f6f4;--fg:#1d1d1f;--mut:#6b6b70;--line:#d9d9dc;--card:#fff;--acc:#d6336c}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--fg:#ececee;--mut:#9a9aa2;--line:#333338;--card:#1f1f22;--acc:#ff6b9a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+header b{font-size:16px;margin-right:6px}
+select,button{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+button.on{background:var(--fg);color:var(--bg)}
+main{display:flex;gap:16px;padding:14px 16px;flex-wrap:wrap}
+#wrap{position:relative;line-height:0}
+canvas{border:1px solid var(--line);cursor:crosshair;image-rendering:pixelated;max-width:calc(100vw - 32px)}
+aside{min-width:240px;max-width:340px}
+.stat{font-variant-numeric:tabular-nums}
+.big{font-size:22px;font-weight:600}
+.mut{color:var(--mut);font-size:12.5px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px;background:var(--card)}
+#clump{font-size:28px;font-weight:700;color:var(--acc)}
+#status{min-height:1.4em}
+ul{padding-left:18px;margin:6px 0}
+#sug.on{background:#e0a100;border-color:#e0a100;color:#111}
+</style></head><body>
+<header>
+  <b>Egg labelling</b>
+  <select id="vid"></select>
+  <select id="zoom"><option value="1024">1× full resolution</option><option value="512">2×</option><option value="256" selected>4×</option></select>
+  <button id="prev">◀ tile</button><span id="tilepos" class="stat"></span><button id="next">tile ▶</button>
+  <button id="view">timelapse</button><button id="play" class="on">❚❚ pause</button>
+  <input id="scrub" type="range" min="0" max="59" value="0" style="width:160px"><span id="fno" class="stat mut"></span>
+  <button id="con">contrast off</button>
+  <button id="sug" title="g">suggestions off</button>
+  <span id="sugctl" hidden><input id="thr" type="range" min="0.1" max="0.9" step="0.05" value="0.5" style="width:110px"> <span id="thrv" class="stat mut">0.50</span> <span id="sugn" class="stat mut"></span></span>
+  <span id="status" class="mut"></span>
+</header>
+<main>
+  <div id="wrap"><canvas id="cv" width="1024" height="1024"></canvas></div>
+  <aside>
+    <div class="mut">next click = clump of</div><div id="clump">1</div>
+    <div class="mut">eggs on this tile</div><div id="tileeggs" class="big stat">0</div>
+    <div class="mut">eggs in this video / tiles reviewed</div><div id="tot" class="stat">0</div>
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <ul class="mut">
+      <li>click = egg; <kbd>2</kbd>–<kbd>9</kbd> then click = clump of that many (resets to 1)</li>
+      <li><kbd>shift</kbd>+click a mark = +1 egg in it</li>
+      <li>right-click a mark = delete; <kbd>z</kbd> = undo</li>
+      <li><b>suggestions</b> (<kbd>g</kbd>): yellow dashed circles = U-Net guesses. Click one = accept it as an egg; right-click it = hide it; <kbd>a</kbd> = accept all shown in this window; slider = how confident a guess must be. Guesses you leave alone count as <b>not an egg</b> once you press next. For a held-out test video keep suggestions <b>off</b>.</li>
+      <li>zoom 1× = full resolution (one screen pixel per camera pixel, 1024 px window ≈ 11 mm); 2× / 4× magnify</li>
+      <li><kbd>n</kbd> / <kbd>→</kbd> next tile (marks this one reviewed), <kbd>p</kbd> / <kbd>←</kbd> previous</li>
+      <li><kbd>v</kbd> view: timelapse → real time → median; <kbd>space</kbd> play/pause; <kbd>,</kbd> <kbd>.</kbd> step a frame; <kbd>c</kbd> contrast</li>
+      <li>timelapse = 60 frames over the whole video (worms move, eggs stay); real time = 2 s at 25 fps; median = worm-free still. Eggs are ~4×3 px.</li>
+    </ul>
+  </aside>
+</main>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let sugg=null,suggOn=false,dismissed=new Set(),thr=0.5,suggTimer=null;
+let V=null,info=null,lab=null,ti=0,size=256,kind='tl',contrast=false,clump=1,img=new Image(),hist=[],nF=1,fi=0,playing=true,timer=null;
+const FPS={tl:6,rt:25};
+const S=()=>cv.width/info.tile;
+const st=t=>document.getElementById('status').textContent=t;
+async function j(u,o){const r=await fetch(u,o);return r.json()}
+async function loadVideos(){
+  const vs=await j('/api/videos'),sel=document.getElementById('vid');
+  sel.innerHTML=vs.map(v=>`<option value="${v.name}">${v.name}${v.reviewed?`  (${v.eggs} eggs, ${v.reviewed} tiles)`:''}</option>`).join('');
+  let last=null;try{last=localStorage.getItem('egg_vid')}catch(e){}
+  if(last&&vs.some(v=>v.name===last))sel.value=last;
+  sel.onchange=()=>openVideo(sel.value);openVideo(sel.value);
+}
+async function openVideo(v){
+  V=v;try{localStorage.setItem('egg_vid',v)}catch(e){}
+  sugg=null;dismissed=new Set();clearTimeout(suggTimer);
+  st('loading video frames (~1 min per video)…');
+  info=await j(`/api/prep?v=${encodeURIComponent(v)}&s=${size}`);lab=await j('/api/labels?v='+encodeURIComponent(v));hist=[];
+  lab.reviewed_tiles=lab.reviewed_tiles.map(t=>t.length===2?[t[0],t[1],256]:t);   // old entries were 256-px tiles
+  ti=Math.max(0,info.tiles.findIndex(t=>!isRev(t)));st('');loadTile();
+  if(suggOn)loadSugg();
+}
+async function loadSugg(){
+  if(!suggOn||!V)return;const v=V;let r;
+  try{r=await j('/api/suggest?v='+encodeURIComponent(v))}catch(e){st('suggestions failed: '+e);return}
+  if(v!==V)return;
+  if(r.status==='ready'){sugg=r.peaks;st(`${sugg.length} suggestions loaded`);draw()}
+  else if(r.status==='computing'){st('computing suggestions (about a minute)…');suggTimer=setTimeout(loadSugg,3000)}
+  else st('suggestions: '+r.status);
+}
+function visSugg(){
+  if(!suggOn||!sugg||!info)return[];const [x0,y0]=tile(),T=info.tile;
+  return sugg.filter(p=>p[2]>=thr&&p[0]>=x0&&p[0]<x0+T&&p[1]>=y0&&p[1]<y0+T&&!dismissed.has(p[0]+','+p[1])
+    &&!lab.eggs.some(e=>Math.hypot(e.x-p[0],e.y-p[1])<4));
+}
+function isRev(t){return lab.reviewed_tiles.some(r=>r[0]===t[0]&&r[1]===t[1]&&r[2]===size)}
+async function setZoom(z){
+  const c=info?[tile()[0]+size/2,tile()[1]+size/2]:null; size=z;
+  if(!info)return; info=await j(`/api/prep?v=${encodeURIComponent(V)}&s=${size}`);
+  let best=0,bd=1e9; info.tiles.forEach((t,i)=>{const d=Math.hypot(t[0]+size/2-c[0],t[1]+size/2-c[1]);if(d<bd){bd=d;best=i}});
+  ti=best;loadTile();
+}
+function tile(){return info.tiles[ti]}
+function loadTile(){
+  const [x,y]=tile(),q=`v=${encodeURIComponent(V)}&x=${x}&y=${y}&s=${size}&c=${contrast?1:0}`;img=new Image();
+  img.onload=()=>{nF=Math.round(img.height/info.tile);fi=Math.min(fi,nF-1);document.getElementById('scrub').max=nF-1;draw();animate()};
+  img.src=kind==='median'?`/img?${q}&k=median`:`/sprite?${q}&m=${kind}`;
+  document.getElementById('tilepos').textContent=` ${ti+1} / ${info.tiles.length} `;
+}
+function inTile(e){const [x,y]=tile();return e.x>=x&&e.x<x+info.tile&&e.y>=y&&e.y<y+info.tile}
+function animate(){clearInterval(timer);if(kind!=='median'&&playing)timer=setInterval(()=>{fi=(fi+1)%nF;draw()},1000/FPS[kind])}
+function draw(){
+  const T=info.tile;ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(img,0,(kind==='median'?0:fi)*T,T,T,0,0,cv.width,cv.height);
+  document.getElementById('scrub').value=fi;
+  document.getElementById('fno').textContent=kind==='median'?'':` ${fi+1}/${nF}`;
+  const [x0,y0]=tile(),s=S();let n=0;
+  for(const e of lab.eggs){ if(!inTile(e))continue; n+=e.n;
+    const cx=(e.x-x0+.5)*s,cy=(e.y-y0+.5)*s;
+    ctx.strokeStyle='#ff2d78';ctx.lineWidth=s>=2?2:1.5;ctx.beginPath();ctx.arc(cx,cy,Math.max(7,2.5*s)+3*Math.min(e.n-1,4),0,7);ctx.stroke();
+    if(e.n>1){ctx.fillStyle='#ff2d78';ctx.font='bold 15px system-ui';ctx.fillText(e.n,cx+12,cy-10)}
+  }
+  const sv=visSugg();
+  for(const p of sv){const cx=(p[0]-x0+.5)*s,cy=(p[1]-y0+.5)*s;
+    ctx.strokeStyle='#ffd400';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(cx,cy,Math.max(7,2.5*s)+1,0,7);ctx.stroke();ctx.setLineDash([])}
+  document.getElementById('sugn').textContent=suggOn?(sugg?`${sv.length} here`:'…'):'';
+  const rev=isRev(tile());
+  document.getElementById('tileeggs').textContent=n+(rev?'  ✓':'');
+  document.getElementById('tot').textContent=`${lab.eggs.reduce((a,e)=>a+e.n,0)} eggs / ${lab.reviewed_tiles.filter(r=>r[2]===size).length} of ${info.tiles.length} windows at this zoom`;
+  document.getElementById('clump').textContent=clump;
+}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{
+  try{const r=await j('/api/labels?v='+encodeURIComponent(V),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({eggs:lab.eggs,reviewed_tiles:lab.reviewed_tiles})});
+      st(r.ok?`saved (${r.eggs} eggs)`:'save failed')}catch(e){st('save failed: '+e)}},250)}
+function snap(){hist.push(JSON.stringify(lab));if(hist.length>200)hist.shift()}
+function pos(ev){const r=cv.getBoundingClientRect(),s=S()*r.width/cv.width,[x0,y0]=tile();
+  return {x:Math.floor(x0+(ev.clientX-r.left)/s),y:Math.floor(y0+(ev.clientY-r.top)/s)}}
+function nearest(p){let b=null,bd=4;for(const e of lab.eggs){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;b=e}}return b}
+function nearSugg(p){let b=null,bd=5;for(const q of visSugg()){const d=Math.hypot(q[0]-p.x,q[1]-p.y);if(d<bd){bd=d;b=q}}return b}
+cv.addEventListener('click',ev=>{const p=pos(ev);snap();
+  if(ev.shiftKey){const e=nearest(p);if(e){e.n++;save();draw()}return}
+  const sg=nearSugg(p);if(sg){lab.eggs.push({x:sg[0],y:sg[1],n:clump,src:'unet'});clump=1;save();draw();return}
+  lab.eggs.push({x:p.x,y:p.y,n:clump});clump=1;save();draw()});
+cv.addEventListener('contextmenu',ev=>{ev.preventDefault();const p=pos(ev),e=nearest(p),sg=nearSugg(p);
+  if(sg&&(!e||Math.hypot(sg[0]-p.x,sg[1]-p.y)<Math.hypot(e.x-p.x,e.y-p.y))){dismissed.add(sg[0]+','+sg[1]);draw();return}
+  if(e){snap();lab.eggs.splice(lab.eggs.indexOf(e),1);save();draw()}});
+function markReviewed(){const [x,y]=tile();if(!isRev(tile())){lab.reviewed_tiles.push(suggOn&&sugg?[x,y,size,1]:[x,y,size]);save()}}   // 4th value 1 = reviewed with suggestions shown
+function go(d){if(d>0)markReviewed();ti=Math.min(info.tiles.length-1,Math.max(0,ti+d));loadTile()}
+document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
+const vb=document.getElementById('view'),cb=document.getElementById('con');
+const NAMES={tl:'timelapse',rt:'real time',median:'median'};
+vb.onclick=()=>{kind={tl:'rt',rt:'median',median:'tl'}[kind];vb.textContent=NAMES[kind];fi=0;loadTile()};
+const sb=document.getElementById('sug'),thrE=document.getElementById('thr');
+function setSugg(on){suggOn=on;sb.textContent=on?'suggestions on':'suggestions off';sb.classList.toggle('on',on);
+  document.getElementById('sugctl').hidden=!on;if(on&&!sugg)loadSugg();draw()}
+sb.onclick=()=>setSugg(!suggOn);
+thrE.oninput=()=>{thr=+thrE.value;document.getElementById('thrv').textContent=thr.toFixed(2);draw()};
+const pb=document.getElementById('play');
+function setPlay(p){playing=p;pb.textContent=p?'❚❚ pause':'▶ play';pb.classList.toggle('on',p);animate()}
+pb.onclick=()=>setPlay(!playing);
+document.getElementById('scrub').oninput=e=>{setPlay(false);fi=+e.target.value;draw()};
+cb.onclick=()=>{contrast=!contrast;cb.textContent=contrast?'contrast on':'contrast off';cb.classList.toggle('on',contrast);loadTile()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.key>='1'&&e.key<='9'){clump=+e.key;draw()}
+  else if(e.key==='n'||e.key==='ArrowRight')go(1);
+  else if(e.key==='p'||e.key==='ArrowLeft')go(-1);
+  else if(e.key==='g')sb.click();
+  else if(e.key==='a'&&suggOn){const sv=visSugg();if(sv.length){snap();for(const q of sv)lab.eggs.push({x:q[0],y:q[1],n:1,src:'unet'});save();draw()}}
+  else if(e.key==='v')vb.click(); else if(e.key==='c')cb.click();
+  else if(e.key==='z'&&hist.length){lab=JSON.parse(hist.pop());save();draw()}
+  else if(e.key===' '){e.preventDefault();setPlay(!playing)}
+  else if(e.key===','||e.key==='.'){setPlay(false);fi=(fi+(e.key==='.'?1:nF-1))%nF;draw()}
+});
+document.getElementById('zoom').onchange=e=>setZoom(+e.target.value);
+(function(){const q=new URLSearchParams(location.search);if(q.get('suggest')==='1'){suggOn=true;sb.textContent='suggestions on';sb.classList.add('on');document.getElementById('sugctl').hidden=false}
+  if(q.get('thr')){thr=+q.get('thr');thrE.value=thr;document.getElementById('thrv').textContent=thr.toFixed(2)}
+  if(q.get('v'))try{localStorage.setItem('egg_vid',q.get('v'))}catch(e){}})();
+loadVideos();
+</script></body></html>

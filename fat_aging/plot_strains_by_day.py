@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strain x age comparison from features_per_video.csv (run build_features_table.py first).
-Each dot = one video (round); line = mean of the rounds. Rounds re-film the same plates under
-rotating cameras, so n=3 per strain/day are technical repeats, not independent plates."""
+Each dot = one video (round); line = mean of the rounds. Rounds r1-r3 are independent plates with
+independent worms (Serhat, 2026-10-29), filmed under rotating cameras, so n=3 independent plates per strain/day."""
 import os
 import numpy as np, pandas as pd
 import matplotlib

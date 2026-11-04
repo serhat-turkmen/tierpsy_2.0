@@ -13,11 +13,16 @@ from scipy.stats import spearmanr
 D = pathlib.Path("/data/recordings/DT_C_codec_test"); RES = D / "panel_res"; REF = D / "ref_panel"
 HERE = pathlib.Path(__file__).parent
 PY = sys.executable
+BORDER = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0       # recorded px; 0 = score all detections
+SUFFIX = "" if not BORDER else "_interior"
 FE = ["speed_midbody", "length", "curvature_midbody"]
 
 
-def load(f):
+def load(f, wh):
     t = pd.read_hdf(f, "/timeseries_data")
+    if BORDER:                                   # same border rule as compare_variants --border (rows align with trajectories_data)
+        tr = pd.read_hdf(f, "/trajectories_data"); x, y = tr.coord_x.values, tr.coord_y.values
+        t = t[np.isfinite(x) & np.isfinite(y) & (x >= BORDER) & (x <= wh[0] - BORDER) & (y >= BORDER) & (y <= wh[1] - BORDER)]
     return t[["timestamp", "coord_x_body", "coord_y_body"] + FE].dropna(subset=["coord_x_body", "coord_y_body"]).reset_index(drop=True)
 
 
@@ -32,16 +37,16 @@ for sd in sorted(RES.iterdir()):
     full = (sd / "variants.tsv").read_text().splitlines()
     keep = [l for l in full if l.split("\t")[0] in names]
     tmp.write_text("\n".join(keep) + "\n")
-    csv = sd / "scores.csv"
+    csv = sd / f"scores{SUFFIX}.csv"; wh = tuple(int(q) for q in keep[0].split("\t")[1:3])
     subprocess.run([PY, str(HERE / "compare_variants.py"), "--root", str(sd), "--variants", str(tmp),
                     "--ref", str(REF / stem / "orig_featuresN.hdf5"), "--manual", str(REF / stem / "manual_featuresN.hdf5"),
-                    "--out", str(csv)], check=True, stdout=subprocess.DEVNULL)
+                    "--out", str(csv), "--border", str(BORDER)], check=True, stdout=subprocess.DEVNULL)
     sc = pd.read_csv(csv); sc.insert(0, "stem", stem)
-    ref = load(REF / stem / "orig_featuresN.hdf5")
+    ref = load(REF / stem / "orig_featuresN.hdf5", wh)
     P = lambda t: np.c_[t.coord_x_body, t.coord_y_body, t.timestamp * 1e6]
     tree = cKDTree(P(ref)); rows = []
     for n in names:
-        t = load(sd / "Results_NN" / n / "metadata_featuresN.hdf5")
+        t = load(sd / "Results_NN" / n / "metadata_featuresN.hdf5", wh)
         dist, idx = tree.query(P(t), distance_upper_bound=50.0); ok = np.isfinite(dist)
         r = dict(variant=n)
         for ft in FE:
@@ -59,4 +64,4 @@ for sd in sorted(RES.iterdir()):
 
 d = pd.concat(out, ignore_index=True)
 print(d.columns.tolist())
-d.to_csv("results/codec_panel_scores_raw.csv", index=False)
+d.to_csv(f"results/codec_panel_scores_raw{SUFFIX}.csv", index=False)

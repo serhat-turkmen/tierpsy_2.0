@@ -1,0 +1,289 @@
+feature,parameter,strain,age,mean,sem
+Body length (µm),plate median worm length,N2,1,888.3365173339844,3.886559846040294
+Body length (µm),plate median worm length,N2,2,1122.3631184895833,2.486232368494499
+Body length (µm),plate median worm length,N2,3,1275.186991373698,2.8773901449132935
+Body length (µm),plate median worm length,N2,4,1369.2782185872395,1.8644539917629364
+Body length (µm),plate median worm length,N2,6,1299.088399251302,6.847351458619161
+Body length (µm),plate median worm length,N2,7,1268.5151977539062,18.540312400204787
+Body length (µm),plate median worm length,N2,8,1316.6015014648438,3.8238336275347997
+Body length (µm),plate median worm length,N2,9,1285.6944173177083,29.612042263842625
+Body length (µm),plate median worm length,FAT-1,1,855.8072001139323,4.200557040689435
+Body length (µm),plate median worm length,FAT-1,2,1121.0528157552083,7.068555486292182
+Body length (µm),plate median worm length,FAT-1,3,1235.7789713541667,10.38929166875581
+Body length (µm),plate median worm length,FAT-1,4,1268.9402465820312,6.907979279694082
+Body length (µm),plate median worm length,FAT-1,6,1224.1582845052083,38.259044158722375
+Body length (µm),plate median worm length,FAT-1,7,1124.296651204427,22.794477031513033
+Body length (µm),plate median worm length,FAT-1,8,1194.9180908203125,20.045832847377277
+Body length (µm),plate median worm length,FAT-1,9,1090.1329956054688,21.810814913567054
+Body length (µm),plate median worm length,FAT-4,1,752.8748677571615,2.92732570129171
+Body length (µm),plate median worm length,FAT-4,2,996.6711629231771,3.332846765967478
+Body length (µm),plate median worm length,FAT-4,3,1120.9213256835938,11.244954934704726
+Body length (µm),plate median worm length,FAT-4,4,1182.0739339192708,14.706104427191368
+Body length (µm),plate median worm length,FAT-4,6,1145.3315836588542,14.97922861690384
+Body length (µm),plate median worm length,FAT-4,7,1129.9401448567708,24.42305935834375
+Body length (µm),plate median worm length,FAT-4,8,1131.26708984375,16.74510017118737
+Body length (µm),plate median worm length,FAT-4,9,1142.3207397460938,12.251273077098872
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,1,0.22358013689517972,0.005669134148627812
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,2,0.22118281821409855,0.009315924847158536
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,3,0.18603158493836716,0.002619904262038064
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,4,0.2079699983199437,0.007978776634180961
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,6,0.15316807230313614,0.006483902124187043
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,7,0.15416802962621048,0.002040386482031036
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,8,0.128982995947202,0.007929355201896575
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,N2,9,0.12428426494201021,0.0031540527238679643
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,1,0.2622823069492975,0.008814006177873304
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,2,0.26090744137763977,0.0012027784200727741
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,3,0.2398308416207631,0.00614775970579319
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,4,0.23584935565789536,0.00667437045043052
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,6,0.17831679185231522,0.007756625663665442
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,7,0.17307458321253455,0.007666405082689204
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,8,0.16593975822130833,0.004188485054118786
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-1,9,0.15266451239585874,0.012170982568606206
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,1,0.11929293225208916,0.008786095518923615
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,2,0.1377816299597422,0.007607488943871167
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,3,0.12573080261548356,0.00035364269120611436
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,4,0.13425397376219425,0.0007145340023842086
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,6,0.1196730534235636,0.0060477396299606434
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,7,0.11775700499614077,0.007199347136772092
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,8,0.1001253277063369,0.007547408979161801
+Forward speed (body lengths s$^{-1}$),speed_w_forward_90th,FAT-4,9,0.10476367175579067,0.0031284095863445115
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,1,0.177523598074913,0.001967825252829693
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,2,0.17751495043436682,0.003226112021135398
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,3,0.16866460939248396,0.004290871824487816
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,4,0.20434900621573127,0.010841603425519285
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,6,0.1481898874044418,0.009913032913206677
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,7,0.1473680237929026,0.001959904198398498
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,8,0.12786882619063053,0.005209783291795414
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,N2,9,0.11896621187527968,0.005934025958531786
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,1,0.20529957115650177,0.005809459443547734
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,2,0.2101753999789556,0.006426849634133996
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,3,0.20482249061266578,0.006958500074520123
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,4,0.21204467117786405,0.010513215360624198
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,6,0.17189765473206833,0.013342550087879308
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,7,0.15028679370880124,0.006233485745000052
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,8,0.15384022394816077,0.005987044252363884
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-1,9,0.1271293982863426,0.013140250172404758
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,1,0.11834665636221564,0.0020010094220882946
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,2,0.1314950734376907,0.00532289413591374
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,3,0.13333495954672495,0.004129990937631501
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,4,0.13367569446563712,0.0010865096272837358
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,6,0.127212514479955,0.0019428795857619262
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,7,0.121766818066438,0.0010927822354814952
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,8,0.10137627273797983,0.005720922083481697
+"Head speed, forward (body lengths s$^{-1}$)",speed_head_tip_w_forward_50th,FAT-4,9,0.09985968222220733,0.0017512165685518513
+Time moving forward (fraction),motion_mode_forward_fraction,N2,1,0.6294150019022396,0.012078415517685771
+Time moving forward (fraction),motion_mode_forward_fraction,N2,2,0.7409453690791344,0.009303706302417072
+Time moving forward (fraction),motion_mode_forward_fraction,N2,3,0.7802809867972599,0.01766704556917741
+Time moving forward (fraction),motion_mode_forward_fraction,N2,4,0.7543483937817722,0.008947069733161585
+Time moving forward (fraction),motion_mode_forward_fraction,N2,6,0.6242795395696684,0.043781549125466945
+Time moving forward (fraction),motion_mode_forward_fraction,N2,7,0.5842475011913719,0.023992028355474936
+Time moving forward (fraction),motion_mode_forward_fraction,N2,8,0.7062948530113357,0.046041163232644323
+Time moving forward (fraction),motion_mode_forward_fraction,N2,9,0.6093562872505043,0.06897139603260931
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,1,0.4543059433105034,0.025849262408490125
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,2,0.6882137309400354,0.02593742487153577
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,3,0.7270140977247442,0.01006396858666758
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,4,0.687602053617538,0.03650849246610971
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,6,0.5967315960446661,0.06330067062777964
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,7,0.3620536556643142,0.054637066880819186
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,8,0.6425785247656007,0.053309147572468615
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-1,9,0.3425902632857197,0.0517196637542517
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,1,0.2846327863966069,0.02612985630439894
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,2,0.5137263892554308,0.03036390408286849
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,3,0.6118709315772239,0.03670312328800566
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,4,0.578292197890606,0.009466783492646503
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,6,0.5835480498995662,0.06277260660683494
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,7,0.3686615619891424,0.003246820520460714
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,8,0.4227428566771067,0.0440823304182594
+Time moving forward (fraction),motion_mode_forward_fraction,FAT-4,9,0.3967190679234949,0.03662663251545493
+Time paused (fraction),motion_mode_paused_fraction,N2,1,0.18305340859032615,0.005974947459708233
+Time paused (fraction),motion_mode_paused_fraction,N2,2,0.1166938438048359,0.009258873920653962
+Time paused (fraction),motion_mode_paused_fraction,N2,3,0.11425120280929195,0.01361636352433585
+Time paused (fraction),motion_mode_paused_fraction,N2,4,0.09673418467855556,0.011242181743402932
+Time paused (fraction),motion_mode_paused_fraction,N2,6,0.2354760349294933,0.04255152018241347
+Time paused (fraction),motion_mode_paused_fraction,N2,7,0.2913062104634077,0.02287044771574164
+Time paused (fraction),motion_mode_paused_fraction,N2,8,0.2037690102098698,0.04374163241970877
+Time paused (fraction),motion_mode_paused_fraction,N2,9,0.2853504114742122,0.05662106882463917
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,1,0.34723892475478396,0.022424571828646555
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,2,0.15744686099456592,0.02116912068143649
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,3,0.1505030378956932,0.009566873353454406
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,4,0.1626371962013364,0.03233244850550966
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,6,0.27958338928485366,0.06011822908873967
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,7,0.4933491349358478,0.05474566220545159
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,8,0.2489299858908494,0.02912234390666603
+Time paused (fraction),motion_mode_paused_fraction,FAT-1,9,0.5408825424608561,0.04178651708457296
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,1,0.563358341892703,0.03377442558444629
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,2,0.35697795021990314,0.03274878368629266
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,3,0.3153450986317889,0.031061535744397413
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,4,0.28810163598399957,0.010025941721700878
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,6,0.32271433689413775,0.05553783512580248
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,7,0.5110409255111149,0.011980154111163143
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,8,0.4725511496401233,0.05290449849298004
+Time paused (fraction),motion_mode_paused_fraction,FAT-4,9,0.530717544501604,0.03391264027303526
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,1,0.10785826602363002,0.00275410004533363
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,2,0.07656525357574306,0.0010093451305807075
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,3,0.07885742436633614,0.0034803691547519453
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,4,0.058862930719581735,0.00846147422326306
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,6,0.09480973846092416,0.013396385903812055
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,7,0.09705012788567159,0.0051377888839570975
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,8,0.08404180675987814,0.006966944774361537
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,N2,9,0.09267355145161543,0.01079000389243574
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,1,0.11011960453647796,0.003755370375342842
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,2,0.09144483887640004,0.0074476548726400095
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,3,0.07489883995224493,0.003709889006723999
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,4,0.08119465315495089,0.01215075006402189
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,6,0.08095003287310977,0.009689422245308296
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,7,0.09744477662377067,0.006268363196265906
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,8,0.07968968044218877,0.011043635544230365
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-1,9,0.09737300794296329,0.005478092932074415
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,1,0.10673752273214633,0.00820894619672929
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,2,0.12868911047345513,0.003498368764438734
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,3,0.10815039661193504,0.00567422182389254
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,4,0.12215391203590496,0.0072345126941915465
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,6,0.10510422035076465,0.010347868213947174
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,7,0.11262766122154044,0.007859123435374114
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,8,0.12516276033925489,0.010006154404626254
+Pause frequency (s$^{-1}$),motion_mode_paused_frequency,FAT-4,9,0.09683478002018432,0.0038003724319512016
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,1,0.09063670648409437,0.004107066516358053
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,2,0.06682274601855016,0.00747337146623535
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,3,0.048414719791361395,0.002299731472902502
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,4,0.04841949891659956,0.0032242784848250422
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,6,0.054824444836606534,0.004453020861908833
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,7,0.0501963283793522,0.0020382628017734084
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,8,0.0335078010363251,0.004977641413513904
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,N2,9,0.04105270368612287,0.007602907037591508
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,1,0.0877695449655747,0.002826900851484706
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,2,0.0738976867884258,0.009201785618095594
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,3,0.0514751028942719,0.002620568187184359
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,4,0.061732144031564996,0.006205621552454493
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,6,0.04441209205195213,0.00456957442241238
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,7,0.05588874061507193,0.0032563529492923185
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,8,0.040746252075683435,0.009433162867318181
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-1,9,0.053414968583586166,0.004218435754680901
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,1,0.04801208598251603,0.006090790398156501
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,2,0.053445094895579866,0.005352315115826884
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,3,0.0323234457849842,0.0036681742220945053
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,4,0.0547092767372487,0.007557701455187276
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,6,0.038719299193252336,0.005918125309722846
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,7,0.04842210564915273,0.005302516308327504
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,8,0.04868851293688056,0.005594404423315484
+Reversal frequency (s$^{-1}$),motion_mode_backward_frequency,FAT-4,9,0.033219985143062035,0.001606955536441489
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,1,1.2403852542241414,0.06667727969101964
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,2,1.1263399918874104,0.031279511554445034
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,3,1.0327499906222026,0.017320045711163825
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,4,1.1977980931599934,0.08672331597027384
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,6,0.9743283987045288,0.07620006605957039
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,7,0.9273563424746195,0.044592041816893455
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,8,0.8701675335566202,0.04881715435699114
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,N2,9,0.8240222533543905,0.04204554921712202
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,1,1.2049001057942708,0.056034454711292966
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,2,1.262759764989217,0.05605994359221595
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,3,1.1914609670639038,0.012957604103801522
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,4,1.1343529224395752,0.0835013528421244
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,6,1.004246195157369,0.07502099537126289
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,7,0.7012638847033182,0.0343586102680249
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,8,0.9447349309921265,0.06266079556047727
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-1,9,0.556252678235372,0.009896567865971232
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,1,0.5338440934816996,0.05666052665039815
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,2,0.9154729644457499,0.05314446740774028
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,3,0.8986902038256327,0.051737758195453225
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,4,0.8092243472735087,0.030337765978941795
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,6,0.8428382873535156,0.01148850594555972
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,7,0.719577411810557,0.03491104671875782
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,8,0.6155082186063131,0.04102341441366921
+Head turning speed (rad s$^{-1}$),angular_velocity_head_tip_abs_50th,FAT-4,9,0.5918864806493124,0.034006757324862996
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,1,4.951182842254639,0.1179858367763638
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,2,4.840807278951009,0.04199480032210703
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,3,4.901914278666179,0.02666858762173465
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,4,5.045588652292888,0.12248033772612085
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,6,5.288411935170491,0.022696493213395258
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,7,4.772619883219401,0.02397028094341069
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,8,4.779439926147461,0.07893400250127208
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,N2,9,4.617583274841309,0.12169767330281542
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,1,5.065791924794515,0.10796110834435332
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,2,4.9814995129903155,0.06998921369494118
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,3,4.934307257334392,0.10401289992028272
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,4,4.8046549161275225,0.10116332747050495
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,6,4.7999192873636884,0.08762166215214934
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,7,4.236967404683431,0.26966342587085806
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,8,4.488022963205974,0.11824716475449983
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-1,9,3.9447027842203775,0.18066319337285996
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,1,6.996951738993327,0.06883464594663746
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,2,6.480225404103597,0.029882502478573342
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,3,5.671384970347087,0.03619733115261946
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,4,5.10401185353597,0.04860958010621709
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,6,5.084548632303874,0.10549212034784827
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,7,4.657811323801677,0.23467969230077843
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,8,4.75956376393636,0.22355947247422203
+Head bend (curvature × L),curvature_head_w_forward_abs_50th,FAT-4,9,4.641250292460124,0.1361547139377893
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,1,4.389328956604004,0.039260183693160755
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,2,4.35959529876709,0.025239601504133586
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,3,4.2059712409973145,0.0457011042275555
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,4,4.405542214711507,0.020622570679117845
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,6,4.424683570861816,0.03142543759309502
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,7,4.336306889851888,0.08025923265442735
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,8,4.210527261098226,0.04005700443599419
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,N2,9,4.255736668904622,0.05250351682289307
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,1,4.41559378306071,0.03245584704699208
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,2,3.933628877003988,0.047721171100974645
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,3,3.9731409549713135,0.06339135983485494
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,4,4.112200736999512,0.04856496046554686
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,6,4.145054181416829,0.031205251852263215
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,7,3.9256104628245034,0.16765624763850195
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,8,4.018259286880493,0.06655415092367074
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-1,9,3.859074831008911,0.15456353764866113
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,1,3.7409536043802896,0.01695861934216981
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,2,3.761353333791097,0.14001257164808872
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,3,3.8434284528096523,0.08965760956201228
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,4,3.8506542841593423,0.01180161242350698
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,6,3.985072294871012,0.06772770255879183
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,7,3.8310798009236655,0.05286071561702178
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,8,3.8398388226826987,0.09916672821722401
+Body bend (curvature × L),curvature_midbody_w_forward_abs_50th,FAT-4,9,3.9143119653066,0.06654791440357796
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,1,4.39883295694987,0.04790949198935316
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,2,4.0842509269714355,0.011790119953620377
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,3,3.8581446011861167,0.03199055632130535
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,4,3.7949389616648364,0.014961807289029138
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,6,3.976495901743571,0.05149510924338884
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,7,3.8958722750345864,0.029914246623853395
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,8,3.774411201477051,0.03510883223116189
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,N2,9,3.8495057423909507,0.02565984245837702
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,1,4.648396015167236,0.05935867582192637
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,2,3.8464835484822593,0.032407291198518984
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,3,3.809189955393473,0.09894417471339433
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,4,3.7760980129241943,0.05005639467520906
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,6,3.873874664306641,0.0315133374333322
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,7,3.477583328882853,0.17164930406731088
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,8,3.787400722503662,0.03984462905088196
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-1,9,3.46024497350057,0.17303228766337714
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,1,3.7143424352010093,0.05738627400825568
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,2,3.7550297578175864,0.06519557697363335
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,3,3.521026849746704,0.08929634215833825
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,4,3.4094248612721763,0.007044333543132413
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,6,3.490428924560547,0.041373930675704225
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,7,3.3989771207173667,0.017036390929849467
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,8,3.3245036602020264,0.04762583746803097
+Bend variability (s.d. × L),curvature_std_midbody_abs_50th,FAT-4,9,3.429979085922241,0.1079036250164501
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,1,5.151999999999995,0.06661331198291974
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,2,4.386666666666667,0.26566478460228365
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,3,4.733333333333333,0.08743251365736006
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,4,4.1866666666666665,0.31354602710146257
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,6,7.033333333333334,0.9787293349599322
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,7,7.271999999999998,0.39606060142357036
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,8,7.485333333333332,0.7883056372865647
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,N2,9,8.584666666666665,0.8108927864465872
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,1,6.795999999999991,0.5217291762335474
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,2,4.768666666666662,0.1446666666666706
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,3,4.493333333333333,0.18666666666666668
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,4,4.75,0.48999999999999994
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,6,6.66333333333333,1.0425816248354094
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,7,10.904666666666662,1.4564222525688688
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,8,6.842666666666664,0.6523039509649183
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-1,9,11.591333333333331,1.2653370214206852
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,1,14.318666666666653,1.7952297284129917
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,2,9.800666666666663,0.9313548076741636
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,3,9.435333333333324,0.757455682605328
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,4,8.56,0.22030282189144454
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,6,9.391999999999989,1.1877042280523034
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,7,12.622666666666658,0.9386297341219183
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,8,12.784666666666668,1.7273194390281266
+"Dwelling time (s, body-length grid)",path_transit_time_body_norm_95th,FAT-4,9,13.920000000000002,1.1641305768684203

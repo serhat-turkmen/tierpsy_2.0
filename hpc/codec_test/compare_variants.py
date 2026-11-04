@@ -17,6 +17,7 @@ ap.add_argument("--root", required=True); ap.add_argument("--variants", required
 ap.add_argument("--ref", required=True); ap.add_argument("--manual", required=True)
 ap.add_argument("--meta"); ap.add_argument("--out", required=True)
 ap.add_argument("--max-frame", type=int, default=None); ap.add_argument("--R", type=float, default=40.0)
+ap.add_argument("--border", type=float, default=0.0, help="drop detections within this many recorded px of the frame edge, in the reference, manual and every variant (same rule for all)")
 ap.add_argument("--dup", type=float, default=15.0); ap.add_argument("--skel-every", type=int, default=25)
 a = ap.parse_args()
 
@@ -41,11 +42,19 @@ def match_rate(src, dst, frames, R):
         if f in dst: hit += int((cKDTree(dst[f][0]).query(p)[0] <= R).sum())
     return hit / tot if tot else np.nan
 
+_l = open(a.variants).readline().split("\t"); BW, BH = int(_l[1]), int(_l[2])
+def inside(x, y):
+    """rows kept by --border (all rows when 0); rows without a position are dropped in border mode"""
+    x = np.asarray(x, float); y = np.asarray(y, float)
+    if not a.border: return np.ones(len(x), bool)
+    return np.isfinite(x) & np.isfinite(y) & (x >= a.border) & (x <= BW - a.border) & (y >= a.border) & (y <= BH - a.border)
 ref_t = load(a.ref); man_t = load(a.manual)
+ref_keep = inside(ref_t.coord_x, ref_t.coord_y); ref_t = ref_t[ref_keep].reset_index(drop=True)
+man_t = man_t[inside(man_t.coord_x, man_t.coord_y)].reset_index(drop=True)
 man_t = man_t[man_t.worm_label == 1].reset_index(drop=True)
 ref_f = by_frame(ref_t, ref_t.coord_x.values, ref_t.coord_y.values)
 man_f = by_frame(man_t, man_t.coord_x.values, man_t.coord_y.values)
-ref_ts = pd.read_hdf(a.ref, "/timeseries_data")
+ref_ts = pd.read_hdf(a.ref, "/timeseries_data")[ref_keep]
 num = [c for c in ref_ts.columns if ref_ts[c].dtype.kind == "f" and ref_ts[c].notna().mean() > 0.5]
 ref_med = ref_ts[num].median(); ref_sd = ref_ts[num].std().replace(0, np.nan)
 
@@ -66,6 +75,7 @@ for line in open(a.variants).read().splitlines():
         t = load(f)
     except Exception as e:                       # file still being written / corrupt -> re-pull later
         r["status"] = "unreadable"; rows.append(r); continue
+    keep = inside(t.coord_x.values / sx + ox, t.coord_y.values / sx + oy); t = t[keep].reset_index(drop=True)
     if len(t) == 0:
         r["status"] = "empty"; rows.append(r); continue
     x = t.coord_x.values / sx + ox; y = t.coord_y.values / sx + oy
@@ -87,7 +97,7 @@ for line in open(a.variants).read().splitlines():
         if len(p) > 1:
             d, _ = cKDTree(p).query(p, k=2); dup += int((d[:, 1] <= a.dup).sum())
     r["dup_rate"] = dup / n
-    ts = pd.read_hdf(f, "/timeseries_data")
+    ts = pd.read_hdf(f, "/timeseries_data")[keep]
     r["median_length_um"] = float(ts.length.median())
     cols = [c for c in num if c in ts.columns]
     z = ((ts[cols].median() - ref_med[cols]).abs() / ref_sd[cols]).dropna()

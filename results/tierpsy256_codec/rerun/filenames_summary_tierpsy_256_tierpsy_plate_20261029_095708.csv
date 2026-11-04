@@ -1,0 +1,11 @@
+# FEATURE SUMMARIES FILE,results/tierpsy256_codec/rerun/links/features_summary_tierpsy_256_tierpsy_plate_20261029_095708.csv
+# TIERPSY_VERSION,1.5.3a+8fb3d9d
+# SUMMARY_TYPE,tierpsy_plate
+# SELECTED FEATURES,tierpsy_256
+# MIN TRAJECTORY LENGTH,250.0,frame_numbers
+file_id,filename,is_good
+0,results/tierpsy256_codec/rerun/links/P1-35D1-02_20260628_1050_83_BM_featuresN.hdf5,True
+3,results/tierpsy256_codec/rerun/links/P3-35D3-05_20260707_1011_83_BM_featuresN.hdf5,True
+2,results/tierpsy256_codec/rerun/links/P3-35D10-06_20260707_1513_42_BR_featuresN.hdf5,True
+1,results/tierpsy256_codec/rerun/links/P1-35D30-01_20260628_0926_44_TL_featuresN.hdf5,True
+4,results/tierpsy256_codec/rerun/links/P3-35D30-02_20260707_1553_21_BL_featuresN.hdf5,True

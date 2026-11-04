@@ -1,0 +1,226 @@
+feature,fat1_minus_N2,fat4_minus_N2,zone
+n_skeletons,-0.036059679972836545,0.5260824769435994,no clear change
+length_w_backward_IQR,0.4339197826777357,-0.35873137206100325,no clear change
+minor_axis_w_forward_90th,-1.0204327514575688,0.010854085056087426,FAT-1 only (n-6/n-3 balance?)
+angular_velocity_head_base_w_forward_abs_10th,0.1415558044695994,-0.6280829356159716,no clear change
+relative_to_body_radial_velocity_head_tip_50th,-0.8236290176786227,-1.3631665571744136,"both, same direction (EPA / n-3 loss?)"
+d_length_w_backward_10th,-0.23756534484410155,0.6541779366209635,no clear change
+d_curvature_std_head_w_backward_abs_50th,0.14181879208000955,-1.6860927751347885,FAT-4 only (ARA loss?)
+d_angular_velocity_midbody_w_backward_abs_IQR,0.15560714788061647,-1.6651612420583979,FAT-4 only (ARA loss?)
+angular_velocity_head_tip_w_backward_abs_IQR,-0.23453846351555643,-1.698408918139055,FAT-4 only (ARA loss?)
+relative_to_head_base_radial_velocity_head_tip_10th,0.10791555455974221,1.4582955437122385,FAT-4 only (ARA loss?)
+d_curvature_std_head_abs_IQR,0.25956645669877915,-1.6508382558414973,FAT-4 only (ARA loss?)
+curvature_std_midbody_abs_IQR,0.533076392424666,-0.35479419205687085,no clear change
+relative_to_head_base_radial_velocity_head_tip_w_forward_90th,0.9049676301793412,-0.4164270101592412,FAT-1 only (n-6/n-3 balance?)
+d_relative_to_body_radial_velocity_tail_tip_w_backward_10th,-0.17087519795461154,1.5863070169917148,FAT-4 only (ARA loss?)
+curvature_hips_abs_90th,0.6263982273192533,-0.8979193241488889,FAT-4 only (ARA loss?)
+d_angular_velocity_midbody_w_backward_abs_50th,-0.19119402313855127,-1.8143040894523597,FAT-4 only (ARA loss?)
+d_curvature_std_tail_w_forward_abs_90th,1.0375164965624193,-1.169168971046339,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_curvature_mean_hips_w_forward_abs_IQR,0.9431286347841245,-1.2065092366813495,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_head_base_radial_velocity_head_tip_w_forward_IQR,0.805725589087479,-0.6878095082903359,FAT-1 only (n-6/n-3 balance?)
+angular_velocity_head_base_w_backward_abs_90th,0.01602968168572775,-1.6637373893258975,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_hips_50th,0.38746180325849927,1.67729369045364,FAT-4 only (ARA loss?)
+d_curvature_std_head_w_backward_abs_10th,0.05489459748164745,-1.6108615768136358,FAT-4 only (ARA loss?)
+d_curvature_std_head_w_forward_abs_50th,0.8701982658864222,-1.2509511847122685,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_head_base_radial_velocity_head_tip_w_backward_IQR,0.07874341374129518,-1.4554375104701074,FAT-4 only (ARA loss?)
+d_major_axis_w_backward_10th,-0.25355580745703116,1.5287815387536774,FAT-4 only (ARA loss?)
+d_relative_to_head_base_radial_velocity_head_tip_w_forward_IQR,0.17038460745728268,-1.6319427581525396,FAT-4 only (ARA loss?)
+curvature_std_hips_w_backward_abs_90th,1.4048679258816583,-0.36125301517546504,FAT-1 only (n-6/n-3 balance?)
+curvature_head_w_forward_abs_IQR,0.5700781306408402,0.8470992025844858,FAT-4 only (ARA loss?)
+relative_to_body_radial_velocity_tail_tip_w_backward_10th,-0.3458302718818383,1.3317954878917733,FAT-4 only (ARA loss?)
+curvature_std_neck_abs_50th,-0.4811459524405653,-0.9245525044444113,FAT-4 only (ARA loss?)
+d_relative_to_body_angular_velocity_neck_w_backward_abs_90th,0.27296581192555736,-1.6055141856712825,FAT-4 only (ARA loss?)
+speed_head_tip_w_forward_10th,-0.08978578409275302,-1.4707446467252707,FAT-4 only (ARA loss?)
+curvature_std_midbody_abs_50th,-0.5965289010689709,-1.7640100349430368,FAT-4 only (ARA loss?)
+d_curvature_std_neck_w_backward_abs_10th,-0.3500313429001853,-1.8138393500111918,FAT-4 only (ARA loss?)
+curvature_std_midbody_w_backward_abs_10th,-0.24774440097170652,-1.4621081921757262,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_head_tip_w_forward_90th,0.2916474271816175,-1.3749290762448614,FAT-4 only (ARA loss?)
+speed_hips_w_backward_90th,-0.026076140123692443,-0.3802216752052108,no clear change
+curvature_std_neck_abs_10th,-0.07942111863206112,-0.5754632101499394,no clear change
+speed_head_tip_w_forward_50th,0.6935788200102947,-1.3512540615602002,FAT-4 only (ARA loss?)
+d_relative_to_head_base_angular_velocity_head_tip_w_backward_abs_90th,0.11745070678017541,-1.560788167977298,FAT-4 only (ARA loss?)
+angular_velocity_head_tip_w_forward_abs_50th,0.8876954104496294,-1.0330146490790746,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_length_w_forward_IQR,0.5451073495971466,-0.7365135833154297,FAT-4 only (ARA loss?)
+d_length_10th,-0.1362378413517515,1.0653596682358513,FAT-4 only (ARA loss?)
+d_length_90th,0.18620457822593844,-0.9641714982693401,FAT-4 only (ARA loss?)
+relative_to_body_radial_velocity_hips_w_forward_90th,0.48182255973706156,-1.2614596658559407,FAT-4 only (ARA loss?)
+d_relative_to_body_angular_velocity_neck_w_backward_abs_10th,-0.35126192915494364,-1.8528976666075714,FAT-4 only (ARA loss?)
+d_curvature_mean_tail_w_forward_abs_10th,0.1806525458130476,-1.5719543030880758,FAT-4 only (ARA loss?)
+curvature_mean_hips_w_backward_abs_IQR,0.8754219237946684,-0.338241474276052,FAT-1 only (n-6/n-3 balance?)
+d_angular_velocity_head_tip_abs_90th,0.6406081809289113,-1.2119459984125343,FAT-4 only (ARA loss?)
+d_major_axis_w_forward_IQR,0.7205754553498608,-0.3558478648650384,FAT-1 only (n-6/n-3 balance?)
+d_angular_velocity_tail_base_w_backward_abs_50th,0.011168545666300954,-1.785408264568819,FAT-4 only (ARA loss?)
+length_IQR,0.6498298692030451,0.002832775739373572,no clear change
+speed_tail_base_w_backward_90th,-0.04093976534320512,-0.2658928275812755,no clear change
+curvature_std_neck_abs_90th,-0.5122055526848365,-0.6766084017616674,no clear change
+d_curvature_mean_head_w_backward_abs_50th,-0.37757879526379157,-1.8282105295636246,FAT-4 only (ARA loss?)
+curvature_head_w_forward_abs_50th,-0.7013665277712505,0.7055471943198219,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_mean_tail_w_backward_abs_IQR,1.1819980454442562,0.06637207182318139,FAT-1 only (n-6/n-3 balance?)
+curvature_std_midbody_w_backward_abs_IQR,0.925202475996514,-0.6457727490643181,FAT-1 only (n-6/n-3 balance?)
+curvature_tail_w_backward_abs_90th,1.1242304772286573,-0.10683890253527834,FAT-1 only (n-6/n-3 balance?)
+curvature_midbody_abs_IQR,0.2254084140153644,-0.5794719157042383,no clear change
+d_curvature_hips_abs_90th,0.3889245748845783,-1.529021973671592,FAT-4 only (ARA loss?)
+speed_head_tip_w_backward_10th,-0.07834405923361322,1.6620077315870907,FAT-4 only (ARA loss?)
+curvature_hips_w_backward_abs_IQR,1.3472342659237388,0.05005989569217824,FAT-1 only (n-6/n-3 balance?)
+d_path_curvature_tail_w_backward_abs_90th,-0.8203344183911233,-1.827944114394186,"both, same direction (EPA / n-3 loss?)"
+relative_to_neck_radial_velocity_head_tip_w_forward_50th,0.5816104660709535,-1.110125713793182,FAT-4 only (ARA loss?)
+d_relative_to_head_base_radial_velocity_head_tip_w_backward_50th,0.16495476881812687,0.8489955246575636,FAT-4 only (ARA loss?)
+d_angular_velocity_tail_base_w_backward_abs_90th,0.33674282747407325,-1.5958066399368334,FAT-4 only (ARA loss?)
+curvature_mean_tail_abs_90th,0.8905672602370615,-0.7084901734614679,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_head_base_radial_velocity_head_tip_w_forward_10th,-0.6550462950135747,0.7075550653679884,FAT-4 only (ARA loss?)
+relative_to_hips_radial_velocity_tail_tip_50th,-0.23741482729953164,-0.7716728272306618,FAT-4 only (ARA loss?)
+curvature_std_neck_w_forward_abs_50th,-0.2244027230553678,-0.2102638695829693,no clear change
+d_length_50th,0.12562492587034235,-0.2271704774889636,no clear change
+d_angular_velocity_abs_10th,-0.5108271621429779,-1.6755061138494913,FAT-4 only (ARA loss?)
+d_angular_velocity_hips_w_backward_abs_90th,0.39113797685878415,-1.553400667211788,FAT-4 only (ARA loss?)
+curvature_mean_head_abs_90th,-0.4693383732209025,0.6087073909017282,no clear change
+d_angular_velocity_head_tip_w_forward_abs_90th,1.0896385290805448,-0.8579767852220441,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_body_radial_velocity_hips_50th,-0.3911274427676239,-0.35090657173172546,no clear change
+relative_to_head_base_radial_velocity_head_tip_w_backward_10th,-0.13676472655404603,1.376321597602418,FAT-4 only (ARA loss?)
+relative_to_neck_radial_velocity_head_tip_w_backward_50th,-0.07827984725102975,0.7465324653293023,FAT-4 only (ARA loss?)
+curvature_std_neck_w_forward_abs_10th,0.3519104440813555,-0.24872898193866363,no clear change
+d_curvature_mean_neck_w_backward_abs_90th,0.08958022215741628,-1.7176558249992708,FAT-4 only (ARA loss?)
+relative_to_head_base_angular_velocity_head_tip_abs_50th,-0.016493407205130428,-1.5244273656678997,FAT-4 only (ARA loss?)
+relative_to_head_base_radial_velocity_head_tip_w_backward_90th,0.21293988156026616,-1.259161798621307,FAT-4 only (ARA loss?)
+curvature_head_abs_90th,-0.37455780610302,0.6831076537940661,no clear change
+quirkiness_50th,1.2790086951539952,0.6369288455989803,FAT-1 only (n-6/n-3 balance?)
+curvature_tail_abs_90th,0.9804986029717788,-0.52523369564899,FAT-1 only (n-6/n-3 balance?)
+d_curvature_head_w_forward_abs_10th,0.7686903002990174,-1.1661875913229869,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+angular_velocity_tail_base_w_forward_abs_IQR,0.7911564781864857,-1.3324115328974782,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_relative_to_hips_radial_velocity_tail_tip_50th,0.7358387058714496,1.6494799928984243,"both, same direction (EPA / n-3 loss?)"
+relative_to_neck_radial_velocity_head_tip_w_forward_10th,-0.9963450017350893,0.5709223641596368,FAT-1 only (n-6/n-3 balance?)
+d_angular_velocity_head_tip_abs_10th,-0.2217393539375266,-1.2644771070089706,FAT-4 only (ARA loss?)
+relative_to_body_radial_velocity_head_tip_w_backward_50th,-0.10069562281472376,1.110645815406754,FAT-4 only (ARA loss?)
+d_major_axis_w_forward_10th,-0.6469306361968826,0.5741216514286066,no clear change
+d_curvature_mean_neck_w_forward_abs_IQR,0.6565176392411607,-1.3953631951990944,FAT-4 only (ARA loss?)
+curvature_hips_abs_IQR,0.7044245998143814,-0.5803369521037962,FAT-1 only (n-6/n-3 balance?)
+speed_tail_base_w_forward_IQR,1.0990267710345474,-1.1215653334803637,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_std_neck_w_backward_abs_50th,0.11970696855136403,-1.2993387793724767,FAT-4 only (ARA loss?)
+d_path_curvature_midbody_abs_90th,1.006460114817942,0.5706438212265176,FAT-1 only (n-6/n-3 balance?)
+curvature_std_hips_w_backward_abs_IQR,1.1531182746808506,-0.5608950165858939,FAT-1 only (n-6/n-3 balance?)
+d_curvature_neck_w_backward_abs_90th,0.06820460625713189,-1.7754755317059585,FAT-4 only (ARA loss?)
+curvature_std_head_abs_IQR,-0.2726797399956047,-0.45630152363315324,no clear change
+relative_to_hips_radial_velocity_tail_tip_w_forward_IQR,0.641392773077051,-1.39731092465493,FAT-4 only (ARA loss?)
+d_curvature_midbody_w_backward_abs_10th,-0.14944067806990402,-1.1506524998962988,FAT-4 only (ARA loss?)
+curvature_mean_neck_abs_50th,-1.7228626627094568,-1.6533063010099514,"both, same direction (EPA / n-3 loss?)"
+curvature_std_midbody_abs_90th,0.027890312554039787,-1.4148116845260281,FAT-4 only (ARA loss?)
+relative_to_tail_base_radial_velocity_tail_tip_w_backward_90th,0.37349171430349537,-1.1686184104425907,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_head_tip_w_backward_10th,0.17269522759020728,1.683997881267086,FAT-4 only (ARA loss?)
+d_length_w_backward_90th,0.2781161170793776,-0.5454338563369114,no clear change
+d_curvature_head_w_backward_abs_50th,-0.3723136986728027,-1.818404851507029,FAT-4 only (ARA loss?)
+motion_mode_backward_duration_50th,-0.34300771605948843,0.5290407678621328,no clear change
+relative_to_tail_base_radial_velocity_tail_tip_50th,0.07589390010722218,0.08174757945593278,no clear change
+angular_velocity_abs_IQR,0.03960790778615403,-1.6597079367007346,FAT-4 only (ARA loss?)
+length_w_forward_IQR,0.6995101869669764,0.08709601221966368,no clear change
+angular_velocity_head_base_abs_50th,-0.5560825345447813,-1.6408333934275137,FAT-4 only (ARA loss?)
+angular_velocity_head_base_w_forward_abs_50th,0.501806891336215,-1.2510650970510666,FAT-4 only (ARA loss?)
+curvature_std_tail_w_forward_abs_90th,0.8531027560899203,-0.5716944034773539,FAT-1 only (n-6/n-3 balance?)
+speed_head_tip_10th,-0.45715391441216024,1.0210280658261315,FAT-4 only (ARA loss?)
+curvature_std_head_w_forward_abs_50th,-0.010667190292424952,-0.14588883370701705,no clear change
+d_relative_to_tail_base_radial_velocity_tail_tip_w_backward_90th,0.027427249911474525,-1.603165576095939,FAT-4 only (ARA loss?)
+motion_mode_paused_frequency,0.10562035701726787,1.1868035892017836,FAT-4 only (ARA loss?)
+relative_to_body_radial_velocity_tail_tip_50th,0.3522225294742395,0.7322508174564026,FAT-4 only (ARA loss?)
+d_minor_axis_w_backward_90th,0.03161248821813634,-1.5201652709579332,FAT-4 only (ARA loss?)
+motion_mode_backward_fraction,0.45051014402978384,-0.9538370240110927,FAT-4 only (ARA loss?)
+turn_intra_duration_50th,-0.2730032801175213,0.8651085060597732,FAT-4 only (ARA loss?)
+speed_w_forward_90th,0.8604387229533929,-1.33398067477099,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_curvature_mean_head_w_forward_abs_50th,0.9691064715249904,-1.1589660394146333,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_mean_head_w_forward_abs_50th,-0.7568596446529634,0.7072527010341779,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_std_hips_abs_10th,0.20539119316817286,-1.2394936378816173,FAT-4 only (ARA loss?)
+curvature_std_head_abs_50th,-0.16482648077023387,-0.3253489149663324,no clear change
+curvature_std_hips_abs_50th,0.2356264568945404,-1.4435092755428292,FAT-4 only (ARA loss?)
+d_curvature_mean_hips_w_backward_abs_90th,0.43294050846873494,-1.496201900244405,FAT-4 only (ARA loss?)
+d_relative_to_body_angular_velocity_tail_tip_abs_10th,-0.5370832396674594,-1.7578419654994628,FAT-4 only (ARA loss?)
+d_angular_velocity_tail_base_w_backward_abs_IQR,0.2957824450394677,-1.6149156556554236,FAT-4 only (ARA loss?)
+d_angular_velocity_head_base_w_forward_abs_90th,1.113480070153736,-1.0551695049636534,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+angular_velocity_head_tip_abs_50th,-0.15755847001434353,-1.4835052892673646,FAT-4 only (ARA loss?)
+curvature_hips_abs_10th,-0.3739182413568536,-1.7413242110917866,FAT-4 only (ARA loss?)
+d_major_axis_w_backward_50th,-0.45661510042403186,0.7835761864976653,FAT-4 only (ARA loss?)
+motion_mode_forward_frequency,-0.1362594130477399,0.36913903558488903,no clear change
+curvature_mean_tail_w_backward_abs_90th,1.1902598769430845,-0.2537533484372061,FAT-1 only (n-6/n-3 balance?)
+minor_axis_w_forward_10th,-1.2330534616768718,-0.8867392719617785,"both, same direction (EPA / n-3 loss?)"
+d_relative_to_body_angular_velocity_hips_w_forward_abs_10th,0.3369067595241878,-1.558464275826721,FAT-4 only (ARA loss?)
+curvature_midbody_abs_90th,-0.09947371997397189,-1.2007880473882993,FAT-4 only (ARA loss?)
+d_relative_to_head_base_angular_velocity_head_tip_w_backward_abs_IQR,0.11004788776227616,-1.5641770724568185,FAT-4 only (ARA loss?)
+d_relative_to_head_base_angular_velocity_head_tip_w_forward_abs_90th,1.1028529255617585,-0.8373330537374695,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_angular_velocity_midbody_w_backward_abs_90th,0.2113813581079126,-1.660631129284939,FAT-4 only (ARA loss?)
+d_relative_to_head_base_radial_velocity_head_tip_w_backward_10th,0.09334208631097644,1.6687146382967826,FAT-4 only (ARA loss?)
+d_relative_to_neck_radial_velocity_head_tip_w_forward_50th,0.3131195033549404,1.6078136204406188,FAT-4 only (ARA loss?)
+curvature_tail_w_forward_abs_10th,0.17634186761477622,-1.4316549951987594,FAT-4 only (ARA loss?)
+d_relative_to_tail_base_radial_velocity_tail_tip_w_forward_10th,-0.37251304726124984,1.475411949226236,FAT-4 only (ARA loss?)
+d_curvature_hips_w_backward_abs_10th,0.2509177971861959,-1.2693823520057683,FAT-4 only (ARA loss?)
+d_relative_to_neck_radial_velocity_head_tip_w_forward_90th,0.4571951858763562,-1.4288967039728113,FAT-4 only (ARA loss?)
+d_relative_to_tail_base_angular_velocity_tail_tip_w_forward_abs_90th,1.22088609161073,-1.0105190585472177,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_body_radial_velocity_head_tip_w_forward_50th,0.30358411050077805,-1.619972186363471,FAT-4 only (ARA loss?)
+curvature_hips_w_backward_abs_50th,0.3171692051810486,-1.373026511033241,FAT-4 only (ARA loss?)
+curvature_std_midbody_w_backward_abs_90th,0.7285425125466339,-1.1345485122835208,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_midbody_w_forward_abs_50th,-1.12754097594811,-1.8312363845972763,"both, same direction (EPA / n-3 loss?)"
+angular_velocity_head_base_abs_10th,-0.9061303238932594,-1.4976917975550674,"both, same direction (EPA / n-3 loss?)"
+relative_to_neck_angular_velocity_head_tip_w_backward_abs_10th,-0.5027652955471212,-1.7343269571261055,FAT-4 only (ARA loss?)
+d_angular_velocity_head_tip_w_forward_abs_50th,1.0607350265951647,-0.9861178439540508,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_neck_radial_velocity_head_tip_w_forward_90th,1.1402463898354873,0.1043589911194499,FAT-1 only (n-6/n-3 balance?)
+d_relative_to_body_radial_velocity_tail_tip_w_backward_50th,0.3555698469667825,1.414254627432168,FAT-4 only (ARA loss?)
+relative_to_body_radial_velocity_neck_50th,-0.6701423536209029,-1.52714351179866,FAT-4 only (ARA loss?)
+d_curvature_mean_midbody_abs_90th,0.1562245447843969,-1.6673361830906945,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_neck_w_forward_10th,-0.6077863706016943,1.3806360580296149,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_tail_tip_w_forward_10th,-0.5780275363192433,1.3745115328791657,FAT-4 only (ARA loss?)
+curvature_tail_w_forward_abs_90th,0.8342437693237614,-0.601927167436219,FAT-1 only (n-6/n-3 balance?)
+curvature_std_midbody_w_backward_abs_50th,0.020381887675954856,-1.5396509798477909,FAT-4 only (ARA loss?)
+minor_axis_10th,-1.288652607850036,-1.6695465538693073,"both, same direction (EPA / n-3 loss?)"
+relative_to_tail_base_radial_velocity_tail_tip_90th,0.09007165786682444,-1.480819489615704,FAT-4 only (ARA loss?)
+d_angular_velocity_neck_w_forward_abs_10th,0.7028783070106371,-1.3538656487625231,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_curvature_mean_neck_w_backward_abs_10th,-0.3741430181329374,-1.6252776781158402,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_neck_w_forward_90th,0.5095293330564736,-1.4311209779313319,FAT-4 only (ARA loss?)
+d_speed_head_tip_50th,0.6506458071060806,1.5822776758100172,FAT-4 only (ARA loss?)
+d_curvature_std_neck_w_backward_abs_50th,-0.22606379967569512,-1.8633719665088022,FAT-4 only (ARA loss?)
+d_major_axis_50th,-1.0022483312359076,-1.440853524835066,"both, same direction (EPA / n-3 loss?)"
+relative_to_head_base_radial_velocity_head_tip_50th,-0.20162838960073926,-1.1507269306254408,FAT-4 only (ARA loss?)
+relative_to_neck_radial_velocity_head_tip_w_forward_IQR,1.0111475295270869,-0.3817080296520488,FAT-1 only (n-6/n-3 balance?)
+d_curvature_std_hips_w_backward_abs_IQR,0.35982413449748984,-1.5488997730221006,FAT-4 only (ARA loss?)
+d_curvature_mean_head_w_forward_abs_10th,0.6864925378700972,-1.252866144164381,FAT-4 only (ARA loss?)
+d_curvature_std_head_w_forward_abs_10th,0.8048447568626521,-1.2191747552798555,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_relative_to_body_radial_velocity_neck_w_backward_50th,0.5219929919769769,1.5421571758779922,FAT-4 only (ARA loss?)
+path_curvature_body_abs_10th,0.26893498799098914,1.0212062101297366,FAT-4 only (ARA loss?)
+d_curvature_std_head_abs_90th,0.24692314694523082,-1.6501369393047305,FAT-4 only (ARA loss?)
+d_curvature_mean_hips_abs_IQR,0.12732456897751432,-1.5914865320364897,FAT-4 only (ARA loss?)
+relative_to_neck_radial_velocity_head_tip_50th,-0.2912267346310873,-1.5521627337708455,FAT-4 only (ARA loss?)
+path_curvature_midbody_w_backward_abs_10th,-0.49657411318367195,-1.450327576632645,FAT-4 only (ARA loss?)
+curvature_mean_neck_w_forward_abs_IQR,-0.8492432659691674,0.15830716924282678,FAT-1 only (n-6/n-3 balance?)
+d_relative_to_body_radial_velocity_tail_tip_w_forward_IQR,0.4664591535147377,-1.4736053616482563,FAT-4 only (ARA loss?)
+d_relative_to_body_radial_velocity_tail_tip_w_forward_90th,0.5461881343670445,-1.3764413175021677,FAT-4 only (ARA loss?)
+motion_mode_forward_fraction,-0.9956000533717075,-1.734807761599823,"both, same direction (EPA / n-3 loss?)"
+speed_10th,-0.44557466235597865,0.9520784782411196,FAT-4 only (ARA loss?)
+speed_head_tip_w_forward_IQR,1.3045815523682185,-0.8826680130736433,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_std_neck_w_backward_abs_10th,0.39272110925270787,-1.0121185841133749,FAT-4 only (ARA loss?)
+motion_mode_backward_frequency,0.39095719311290944,-0.6864908689267286,no clear change
+d_curvature_mean_hips_abs_90th,0.3886539412789739,-1.5446092079254172,FAT-4 only (ARA loss?)
+curvature_std_midbody_abs_10th,-0.7166044274939725,-1.62761037164014,"both, same direction (EPA / n-3 loss?)"
+d_length_w_backward_IQR,0.3432611951827797,-0.7030588082997837,FAT-4 only (ARA loss?)
+angular_velocity_head_base_w_backward_abs_IQR,-0.05354600335250483,-1.6660537750841165,FAT-4 only (ARA loss?)
+d_curvature_neck_w_backward_abs_10th,0.06516650246636572,-1.321768583030685,FAT-4 only (ARA loss?)
+d_curvature_std_hips_w_forward_abs_90th,0.9195518237101518,-1.2127495890235942,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+d_speed_head_tip_w_backward_50th,0.13307802140687117,0.12012601959606516,no clear change
+curvature_tail_abs_10th,0.19595294858796566,-1.3115729788634884,FAT-4 only (ARA loss?)
+d_relative_to_head_base_radial_velocity_head_tip_50th,0.2844510469943033,0.6650349703625301,no clear change
+d_curvature_hips_w_backward_abs_90th,0.3970714199272288,-1.5208935423018881,FAT-4 only (ARA loss?)
+d_path_curvature_midbody_w_backward_abs_90th,-0.813484794794102,-1.8652342449422792,"both, same direction (EPA / n-3 loss?)"
+d_speed_neck_50th,0.1955692840999494,1.3868291520425498,FAT-4 only (ARA loss?)
+angular_velocity_tail_tip_w_backward_abs_IQR,0.38675150767968586,-1.4832262440221213,FAT-4 only (ARA loss?)
+angular_velocity_tail_base_w_backward_abs_90th,0.3377839918170281,-1.5693428811456005,FAT-4 only (ARA loss?)
+d_relative_to_body_angular_velocity_hips_w_backward_abs_90th,0.26905273384913286,-1.611782903863197,FAT-4 only (ARA loss?)
+d_curvature_std_midbody_w_backward_abs_10th,-0.16190282840610065,-1.6428067500361618,FAT-4 only (ARA loss?)
+angular_velocity_tail_base_w_forward_abs_50th,0.26788640158701676,-1.6094293784168907,FAT-4 only (ARA loss?)
+d_relative_to_tail_base_radial_velocity_tail_tip_50th,0.39428030207432097,1.228484476376699,FAT-4 only (ARA loss?)
+speed_hips_w_forward_IQR,1.0961641512548228,-1.1188270657296733,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+relative_to_head_base_angular_velocity_head_tip_abs_IQR,0.51188566543601,-1.5152925557509658,FAT-4 only (ARA loss?)
+curvature_mean_hips_w_backward_abs_90th,0.9947209109354336,-0.6305813300066643,FAT-1 only (n-6/n-3 balance?)
+d_quirkiness_50th,-1.2806654424268276,-1.124777264294728,"both, same direction (EPA / n-3 loss?)"
+speed_w_forward_IQR,1.0899168474674643,-1.129162431657417,opposite directions (ARA dose? FAT-4 none < N2 < FAT-1 more)
+curvature_std_head_abs_90th,-0.1854111101280951,-0.46731870347470283,no clear change
+length_w_backward_10th,-0.6974307110137398,-1.6451981841023198,FAT-4 only (ARA loss?)
+d_minor_axis_50th,0.9357055320721438,0.6517955539237842,FAT-1 only (n-6/n-3 balance?)
+d_length_w_backward_50th,-1.1218470629638906,-0.5747238781985253,FAT-1 only (n-6/n-3 balance?)
+motion_mode_paused_fraction,0.8944201798950238,1.8698970692018826,"both, same direction (EPA / n-3 loss?)"
+d_speed_head_tip_w_forward_50th,-0.3400895540219925,1.3289297940982245,FAT-4 only (ARA loss?)
+path_transit_time_midbody_norm_95th,0.3841236317749802,1.8413992642974082,FAT-4 only (ARA loss?)
+path_transit_time_body_norm_95th,0.3881232413871117,1.8344105169592815,FAT-4 only (ARA loss?)

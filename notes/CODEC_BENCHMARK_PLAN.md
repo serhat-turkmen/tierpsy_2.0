@@ -177,3 +177,15 @@ Pull recipe used: for each completed CODEC_FEAT task (sacct), array index N -> `
 - Body speed is compared as |speed| (head/tail sign flips otherwise). Controls: `v50_rerun_original` on the 4 weakest videos (`results/codec_panel_control.csv`): <1% speed/curvature, <=1 track difference.
 - 96-well D3: production run has false skeletons along the plate wall; see `results/figures/fig5_well_border_detections.png` and `results/share/videos/overlay_96wD3_nvenc33_border.mp4`.
 - Gotchas: rsync of source videos needs `-aL`; cv2 seeking fails on these mp4s (skip with grab()); control jobs need a params json for the new variant name (copy v02's).
+
+## 15. Interior-only rescoring and NVENC cq29-31 (2026-10-25)
+- Interior-only rescoring (drop detections within 60 px of the frame border for production run, manual and every variant; post hoc sensitivity check, `score_panel.py 60`): passes of 11 -- cq28 9, CRF 23 8, CRF 28 7, cq33 6, CRF 30 6. Still no candidate at 10/11.
+- cq29/30/31 on the five 35 mm panel videos (`apply_criteria.py` applies the fixed criteria to `score_panel.py` output; reproduces the earlier table exactly). All three pass 5/5; cq33 4/5 (35 mm D10 curvature -3.75% vs 3% limit; cq31 -2.91%). Sizes over the 5 videos (original 22.3 GB): cq28 1003 MB (22x), cq29 570 (39x), cq30 283 (79x), cq31 176 (127x), cq33 71 (314x), CRF 23 814 (27x). 35 mm only, so says nothing about the 24-well/6-well misses.
+- Next: cq31 on the 6-well and 24-well panel videos; density-study check on compressed input; recorder pilot.
+
+## 16. cq32, same-video rerun, heatmap, missed coils (2026-10-27)
+- cq32 on five 35 mm videos: 5/5 pass, 117 MB for the five (191x). Tracks on 35 mm D30 BL 75 vs 69 (+8.7%). Needs `"v54": "N32"` in `apply_criteria.py` (added).
+- Rerun of original (v50) on the five 35 mm videos: median feature change 0.02%, max 1.3%. `nvenc_rerun35_jobs.txt`.
+- Heatmap: `feature_heatmap.py` -> `fig8_feature_changes.png`, `codec_feature_changes*.csv`.
+- Missed coils (35 mm D30 BL): miss rate by setting and coiled vs other worms in the results page; hypothesis untested (blur of tail/loop gap).
+- Next: cq32 on 6-well/24-well; confidence of the detector on missed frames; density-study check; recorder pilot.

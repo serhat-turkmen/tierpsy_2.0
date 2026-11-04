@@ -1,0 +1,68 @@
+day,contrast,feature,family,effect_z,q
+1,FAT-1 vs N2,curvature_std_tail_w_forward_abs_90th,curvature,1.24,0.0027510301461117
+1,FAT-1 vs N2,d_major_axis_50th,morphology,-1.61,0.0156222541958943
+1,FAT-1 vs N2,d_quirkiness_50th,morphology,-1.66,0.0177709009875791
+1,FAT-1 vs N2,curvature_std_midbody_w_backward_abs_10th,curvature,1.13,0.0027510301461117
+1,FAT-1 vs N2,curvature_std_neck_w_backward_abs_10th,curvature,1.6,0.0156222541958943
+1,FAT-4 vs N2,relative_to_head_base_angular_velocity_head_tip_abs_50th,angular velocity,-1.97,0.0001038024181654
+1,FAT-4 vs N2,speed_hips_w_backward_90th,speed,-2.29,0.0004133115744136
+1,FAT-4 vs N2,d_relative_to_hips_radial_velocity_tail_tip_50th,radial velocity,2.24,0.0004622899716602
+1,FAT-4 vs N2,speed_tail_base_w_backward_90th,speed,-2.29,0.0005607130689635
+1,FAT-4 vs N2,angular_velocity_head_base_abs_10th,angular velocity,-2.21,0.0005017382530272
+2,FAT-1 vs N2,angular_velocity_head_tip_w_forward_abs_50th,angular velocity,1.72,0.2052551306510734
+2,FAT-1 vs N2,relative_to_hips_radial_velocity_tail_tip_50th,radial velocity,-1.72,0.2103097458543903
+2,FAT-1 vs N2,d_major_axis_w_backward_50th,morphology,-1.6,0.2052551306510734
+2,FAT-1 vs N2,d_curvature_std_head_w_forward_abs_50th,curvature,1.54,0.2052551306510734
+2,FAT-1 vs N2,curvature_mean_neck_abs_50th,curvature,-1.53,0.2052551306510734
+2,FAT-4 vs N2,curvature_std_head_abs_50th,curvature,2.15,0.0012074214362315
+2,FAT-4 vs N2,curvature_head_w_forward_abs_50th,curvature,2.07,0.0009697568534192
+2,FAT-4 vs N2,curvature_mean_head_w_forward_abs_50th,curvature,2.07,0.0009697568534192
+2,FAT-4 vs N2,curvature_std_head_abs_90th,curvature,2.07,0.0023614376263931
+2,FAT-4 vs N2,curvature_std_neck_w_forward_abs_50th,curvature,1.98,0.0033179480625915
+3,FAT-1 vs N2,speed_hips_w_forward_IQR,speed,1.44,0.0013871335368269
+3,FAT-1 vs N2,speed_tail_base_w_forward_IQR,speed,1.43,0.0013871335368269
+3,FAT-1 vs N2,speed_head_tip_w_forward_IQR,speed,1.66,0.0038831564332981
+3,FAT-1 vs N2,d_angular_velocity_head_base_w_forward_abs_90th,angular velocity,1.49,0.0038831564332981
+3,FAT-1 vs N2,speed_w_forward_IQR,speed,1.44,0.0034101151130249
+3,FAT-4 vs N2,d_minor_axis_w_backward_90th,morphology,-1.84,0.0027737316046408
+3,FAT-4 vs N2,length_w_backward_10th,morphology,-2.36,0.0136942113053938
+3,FAT-4 vs N2,d_angular_velocity_tail_base_w_backward_abs_50th,angular velocity,-1.86,0.0060590404724291
+3,FAT-4 vs N2,d_relative_to_body_radial_velocity_tail_tip_w_forward_10th,radial velocity,1.68,0.0036654869474322
+3,FAT-4 vs N2,relative_to_neck_radial_velocity_head_tip_50th,radial velocity,-2.31,0.0168997580100758
+4,FAT-1 vs N2,speed_w_forward_IQR,speed,1.09,0.0487072851322925
+4,FAT-4 vs N2,curvature_std_head_abs_IQR,curvature,-2.41,0.0125968315974123
+4,FAT-4 vs N2,length_w_backward_10th,morphology,-2.32,0.0205577242413246
+4,FAT-4 vs N2,curvature_midbody_w_forward_abs_50th,curvature,-2.24,0.0205130394801773
+4,FAT-4 vs N2,d_relative_to_body_radial_velocity_tail_tip_w_forward_IQR,radial velocity,-2.23,0.0205577242413246
+4,FAT-4 vs N2,curvature_mean_tail_abs_90th,curvature,-1.94,0.0125968315974123
+6,FAT-1 vs N2,d_length_w_backward_90th,morphology,2.05,0.0465682184037289
+6,FAT-1 vs N2,curvature_hips_w_backward_abs_IQR,curvature,1.95,0.0465682184037289
+6,FAT-1 vs N2,curvature_std_hips_w_backward_abs_90th,curvature,1.69,0.0465682184037289
+6,FAT-1 vs N2,curvature_std_midbody_w_backward_abs_IQR,curvature,1.61,0.0465682184037289
+6,FAT-4 vs N2,curvature_std_neck_w_backward_abs_50th,curvature,-1.94,0.0153705783359488
+6,FAT-4 vs N2,curvature_midbody_w_forward_abs_50th,curvature,-2.14,0.0342100113538795
+6,FAT-4 vs N2,curvature_std_hips_abs_50th,curvature,-1.62,0.0153705783359488
+6,FAT-4 vs N2,curvature_std_midbody_w_backward_abs_50th,curvature,-1.69,0.0248223238906819
+6,FAT-4 vs N2,curvature_std_neck_w_backward_abs_10th,curvature,-1.83,0.0405152122281751
+7,FAT-1 vs N2,d_major_axis_50th,morphology,-1.78,0.0175258254275302
+7,FAT-4 vs N2,d_major_axis_50th,morphology,-1.67,0.0101008961005803
+8,FAT-1 vs N2,d_length_w_backward_10th,morphology,-2.0,0.0755149623876274
+8,FAT-1 vs N2,relative_to_head_base_radial_velocity_head_tip_w_forward_90th,radial velocity,1.99,0.0755149623876274
+8,FAT-1 vs N2,relative_to_head_base_radial_velocity_head_tip_w_backward_90th,radial velocity,1.98,0.0755149623876274
+8,FAT-1 vs N2,d_length_w_backward_IQR,morphology,1.97,0.0755149623876274
+8,FAT-1 vs N2,relative_to_head_base_radial_velocity_head_tip_w_forward_IQR,radial velocity,1.97,0.0755149623876274
+8,FAT-4 vs N2,curvature_std_neck_w_backward_abs_50th,curvature,-2.13,0.0280465680068088
+8,FAT-4 vs N2,length_w_backward_10th,morphology,-2.08,0.0280465680068088
+8,FAT-4 vs N2,curvature_std_neck_w_backward_abs_10th,curvature,-2.03,0.0280465680068088
+8,FAT-4 vs N2,d_curvature_std_midbody_w_backward_abs_10th,curvature,-1.91,0.0280465680068088
+8,FAT-4 vs N2,path_curvature_midbody_w_backward_abs_10th,curvature,-2.11,0.0409079207591594
+9,FAT-1 vs N2,d_angular_velocity_head_tip_abs_10th,angular velocity,-2.07,0.1588689052140831
+9,FAT-1 vs N2,relative_to_tail_base_radial_velocity_tail_tip_50th,radial velocity,2.05,0.1588689052140831
+9,FAT-1 vs N2,angular_velocity_head_tip_abs_50th,angular velocity,-1.99,0.1588689052140831
+9,FAT-1 vs N2,motion_mode_backward_duration_50th,motion mode / turn,-1.97,0.1588689052140831
+9,FAT-1 vs N2,relative_to_head_base_angular_velocity_head_tip_abs_50th,angular velocity,-1.96,0.1588689052140831
+9,FAT-4 vs N2,d_relative_to_body_angular_velocity_tail_tip_abs_10th,angular velocity,-2.23,0.0727777703532504
+9,FAT-4 vs N2,d_curvature_std_head_abs_IQR,curvature,-2.21,0.0727777703532504
+9,FAT-4 vs N2,d_curvature_std_head_abs_90th,curvature,-2.2,0.0727777703532504
+9,FAT-4 vs N2,curvature_std_neck_w_backward_abs_50th,curvature,-2.07,0.0727777703532504
+9,FAT-4 vs N2,d_curvature_std_neck_w_backward_abs_50th,curvature,-2.07,0.0727777703532504

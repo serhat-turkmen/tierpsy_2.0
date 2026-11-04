@@ -21,6 +21,7 @@ Scripts: `tierpsy-tracker-1.5/hpc/tierpsy_MAT.q` + `generate_tierpsy_list.sh`
   `/data/recordings/MAT_validation/Prep<N>/{masked,results}/` (the canonical location per
   `tierpsy-tracker-1.5/ORGANIZATION.md`). Both looked like one-off manual steps. If this
   pipeline runs again, script these two transfers before relying on them.
+  **(1.5 side still not scripted; the DT_C side below now is.)**
 
 ## Stage 2 — CNN is-worm retrack (local, NOT Cheaha)
 `tierpsy-tracker-1.5/tools/retrack_cnn_all.sh`: reads `/data/recordings/MAT_validation`
@@ -28,6 +29,18 @@ Scripts: `tierpsy-tracker-1.5/hpc/tierpsy_MAT.q` + `generate_tierpsy_list.sh`
 writes to the **separate** tree `/data/recordings/MAT_validation_cnn/` (mirrors the same
 `Prep<N>/masked/{fullFOV,wells}/...` layout, with its own `_skeletons.hdf5`/`_featuresN.hdf5`
 per arena — this is a genuine second detector output, not just a filter column).
+
+## Stage 2.5 — NEW recordings: local raw mp4 -> Cheaha -> submitted jobs (scripted 2026-09-03)
+For any **future recording session** (not the historical Prep1/2/3 batch), use
+`hpc/submit_new_recording.sh --local-src <DIR> --session <NAME>` (or the `/dtc-new-recording`
+command) instead of the one-off `send_raw_to_cheaha.sh` + manual `sbatch`. It rsyncs the raw
+mp4 to `cheaha:/scratch/turkmen/RawVideos_new/<session>/`, classifies fullFOV vs wells
+(by `fullFOV/`/`wells/` subdirs if present, else by `_well<NN>.mp4` filename), builds the
+video lists, and submits the generalized `dtc_all_fullfov.q`/`dtc_all_wells.q` detect jobs
+followed by `dtc_features.q` chained with `--dependency=afterany`. Pull results back with
+`hpc/sync_dtc_results.sh --session <NAME>` -> `/data/recordings/DT_C_new/<session>/Results_NN/`.
+This only covers the DT_C slice (Stage 3+4 below); Stage 1 (1.5 raw->masked) is separate
+and still has the unscripted gap noted above.
 
 ## Stage 3 — DT_C (tierpsy 2.0) detection, on Cheaha — **this project's pipeline**
 Scripts: `hpc/dtc_all_fullfov.q`, `hpc/dtc_all_wells.q` (pulled from Cheaha

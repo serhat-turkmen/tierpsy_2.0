@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Sources Aging Notebook</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1c;--mut:#666;--line:#ddd;--acc:#1f6f8b;--card:#f6f7f8}
+@media (prefers-color-scheme:dark){:root{--bg:#16181a;--fg:#e6e6e6;--mut:#9aa;--line:#333;--acc:#6cc1dc;--card:#1f2224}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0 0 4px}h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.mut{color:var(--mut)}table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}th{background:var(--card)}
+code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:13px}
+.box{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;margin:14px 0}
+img{max-width:100%;height:auto;border:1px solid var(--line)}
+.entry{border-left:3px solid var(--line);padding-left:14px;margin:18px 0}.entry h3{margin:0 0 4px}
+.todo{list-style:none;padding-left:0}.todo li:before{content:"☐ "}.done:before{content:"☑ "!important}
+</style></head><body>
+<h1>Food sources aging: lab notebook</h1>
+<div class="mut">Sun Lab, UAB · Serhat Turkmen · bacterial diet and parental diet vs. lifespan locomotion (N2, FUDR) · DT_C / Tierpsy 2.0</div>
+
+<div class="box"><b>Come back to this work:</b> Claude Code session
+<code>1b8578b4-5ba6-499c-8738-b95108dfa677</code><br>
+Resume: <code>cd ~/projects/tierpsy_2.0 &amp;&amp; claude --resume 1b8578b4-5ba6-499c-8738-b95108dfa677</code><br>
+<span class="mut">Notebook: <code>~/projects/tierpsy_2.0/foodsources_aging/notebook.html</code> · Obsidian: <code>Tierpsy 2.0/Food sources aging.md</code>.
+Recorder protocol: <code>~/projects/mat_recorder_dev/experiments/RIA_aging_FUDR.xlsx</code>. A separate project is planned; move this folder there then.</span></div>
+
+<h2>1. Design</h2>
+<p>20-day lifespan locomotion on FUDR, started 2026-10-31 (D01 = first adult day). Five groups, 3 plates each (triplicates), 30 worms per dish, L4 picked on day 0:</p>
+<table><tr><th>Group</th><th>Diet on plate</th><th>Parental diet</th><th>Meaning</th></tr>
+<tr><td>OP50</td><td>OP50</td><td>OP50</td><td>control</td></tr>
+<tr><td>NA22</td><td>NA22</td><td>NA22</td><td>NA22 fed</td></tr>
+<tr><td>HB101</td><td>HB101</td><td>HB101</td><td>HB101 fed</td></tr>
+<tr><td>NA22toOP50</td><td>OP50</td><td>NA22</td><td>offspring moved to OP50 at L1 (parental vs new diet)</td></tr>
+<tr><td>HB101toOP50</td><td>OP50</td><td>HB101</td><td>as above, parents on HB101</td></tr></table>
+<p>Recording: 6-camera MAT rig, 5 plates per run, 3 runs per day (<code>_r1.._r3</code>), 25 fps, exposure 9000 µs, 300 s per video. The Rotation sheet moves the groups between cameras each run and day: every group visits every camera equally (12× each over 20 days). The camera must not be used as a group proxy; read the group from the filename or <code>metadata.csv</code>.</p>
+
+<h2>2. Sample plates</h2>
+<img src="sample_plates.png" alt="One frame per group, whole plate and zoom, with scale bars">
+<p class="mut">Trial 2 (16:14) frames, except HB101 from trial 3 (16:24), at t = 60 s. Top: whole plate, 5 mm bar. Bottom: 700 px crop of the densest region, 1 mm bar. Scale = recorder's generic 11.0 µm/px, not ruler-calibrated (see open items). Script: <code>make_sample_figure.py</code>.</p>
+
+<h2>3. Log</h2>
+<div class="entry"><h3>2026-10-31 · D01, first recordings</h3>
+<p>Three trials recorded by the operator (RIA) before the protocol workbook was in use. All N2, adult day 1, FUDR.</p>
+<table><tr><th>Trial</th><th>Start</th><th>TL</th><th>TM</th><th>TR</th><th>BL</th><th>BM</th><th>Status</th></tr>
+<tr><td>1</td><td>16:00</td><td colspan="5">layout not recorded</td><td><b>video corrupted, excluded</b></td></tr>
+<tr><td>2 (r2)</td><td>16:14</td><td>NA22</td><td>OP50</td><td>HB101toOP50</td><td>HB101</td><td>NA22toOP50</td><td>named, on NAS, on Cheaha</td></tr>
+<tr><td>3 (r3)</td><td>16:24</td><td>HB101</td><td>NA22toOP50</td><td>OP50</td><td>HB101toOP50</td><td>NA22</td><td>named, on NAS, on Cheaha</td></tr></table>
+<ul>
+<li>Trials 2 and 3 have 5 plates each (10 videos). BR was recorded but empty and was deleted (<code>rename_log.json</code> in each session has the undo information).</li>
+<li>Group names were written to filenames and <code>metadata.csv</code> (<code>group</code> column) at 21:02. Plate numbers (-1/-2/-3) were not recorded for these three trials, so they count as replicate runs per group, not as named plates.</li>
+<li>Raw copied to NAS <code>/mnt/nas/MAT_recordings/20261031_161426_… and 20261031_162408_…</code> (22.5 GB each); rsync checksum comparison showed 0 differences.</li>
+<li>Local staging with hard links: <code>/data/recordings/hpc_stage_FoodSourcesAging_D01</code> (10 mp4). <code>/data</code> was at 95% full.</li>
+</ul></div>
+
+<div class="entry"><h3>2026-10-31 · DT_C submission (first pass)</h3>
+<ul>
+<li>Cheaha session <code>FoodSourcesAging_D01</code> via <code>hpc/submit_new_recording.sh</code>; raw at <code>/scratch/turkmen/RawVideos_new/FoodSourcesAging_D01</code>, results at <code>/scratch/turkmen/Results_NN_new/FoodSourcesAging_D01</code>.</li>
+<li>Params <code>params/MAT_NN_raw_nobg_sf110.json</code>: <b>background removal off, scale_factor 1.10</b>, microns_per_pixel left at generic 11.12 (features are rescaled afterwards by the µm/px ratio, as in fat-aging).</li>
+<li>Why: fat-aging showed background removal erases still or small worms, and 1.10 was the D01 choice for N2 at the same age. <b>This is a prior, not yet tested on these videos.</b></li>
+<li>Jobs: detect <code>41106187</code> (10 videos), features <code>41106197</code>. Cheaha, A100 array; started 2026-10-31.</li></ul></div>
+
+<div class="entry"><h3>2026-10-31 · scale test (0.90 / 1.00 vs main 1.10)</h3>
+<ul><li>One full video per group, background off: OP50 (trial 2 TM), NA22 (t2 TL), NA22toOP50 (t2 BM), HB101toOP50 (t2 TR), HB101 (t3 TL). The 1.10 result comes from the main run.</li>
+<li>Cheaha sessions <code>FoodSourcesAging_D01_scaletest_sf090</code> (detect <code>41106358</code>, features <code>41106359</code>) and <code>..._sf100</code> (detect <code>41106360</code>, features <code>41106361</code>).</li>
+<li>Judge as in fat-aging (<code>fat_aging/d04_scale_test.py</code>): track pieces, individuals, worms per frame, individuals tracked ≥ 50% of the video, plus a look at the viewer for missed small worms and split big worms.</li></ul></div>
+
+<div class="entry"><h3>2026-11-01 · scale test result: <b>0.90</b>, not 1.10</h3>
+<ul>
+<li>All jobs finished (exit 0). Results pulled to <code>/data/recordings/DT_C_new/FoodSourcesAging_D01*</code>. Cleaned with <code>fat_aging/clean_tracks.py</code> into <code>~/dtc_foodsources_clean</code>.</li>
+<li>Scored with the fat-aging filters <b>minus the adult length cutoff</b> (not needed here; dropping it changed one number, NA22 at 1.10: 24.9 → 25.8 worms/frame): tracks ≥ 250 frames, per-worm mean length ≤ 3000 µm, outside-plate / still junk / dead removed (<code>scale_test_filtered.py</code>, <code>scale_test_filtered.csv</code>; unfiltered version <code>scale_test.py</code>).</li>
+<li>Worms per frame (filtered) at 0.90 / 1.00 / 1.10: OP50 30.5 / 44.3 / 44.4, NA22 15.5 / 19.6 / 24.9, NA22toOP50 22.8 / 32.8 / 34.7, HB101toOP50 28.3 / 40.8 / 45.4, HB101 22.0 / 35.7 / 33.0. <b>The true worm count per plate is not known</b> (the workbook says 30 per dish, but FUDR/transfers/losses may change it), so worms per frame alone cannot say which scale is right; a hand count is needed.</li>
+<li>Individuals per video (filtered): 43-147 at 0.90 vs 109-292 at 1.10. The plate holds the same worms at every scale, so more individuals at higher scale means more fragmentation (or extra objects), whatever the true count. Exact duplicates are not the problem (&lt; 0.3% of detections within 10 px of another).</li>
+<li>By eye (<code>scale_zoom.png</code>, <code>scale_overlay.png</code>, frame at t = 60 s): 0.90 has one skeleton per worm and no visibly missed worms; 1.00 and 1.10 often show two overlapping skeletons per worm.</li>
+<li><b>Hand count (2026-11-01, Claude's reading of the t = 60 s frames, to be spot-checked by Serhat; <code>handcount/</code>, <code>hand_counts.csv</code>):</b> OP50 25-28, NA22 15-16, NA22toOP50 22-23, HB101toOP50 26-28, HB101 18-21 worms (so plates are not 30 each). Filtered worms per frame vs hand midpoint: 0.90 is +0 to +15%, 1.00 is +26 to +83%, 1.10 is +54 to +69%. <b>0.90 matches; 1.00 and 1.10 overcount by 50-80%.</b> 0.90 does not undercount anywhere, so 0.80 is not needed.</li>
+<li><b>Confirmed by Serhat (2026-11-01):</b> the hand counts are almost right, within about 10% in some plates and exact in others; some yellow (small) objects are dirt, so the low end of each range applies. <b>Decision: 0.90.</b> The fat-aging D01 value (1.10) was a prior only. Worm size on these plates matches the D02 setting (0.90). Not tested below 0.90.</li>
+<li>Remaining 5 videos rerun at 0.90 (<code>FoodSourcesAging_D01_sf090_rest</code>, detect <code>41115128</code>, features <code>41115129</code>). The 1.10 main run is superseded.</li>
+<li><b>Trial 3 TM (labeled NA22toOP50) is an empty plate</b>: no worms in the frame, 2 MB of features. Check what was on that plate.</li></ul>
+<img src="scale_zoom.png" alt="Crowded-region zoom, three scales per group"></div>
+
+<h2>Fragmentation by scale</h2>
+<img src="scale_fragmentation.png" alt="Tracks per worm, median track duration, detections in long tracks, per scale">
+<p>Cleaned data, tracks ≥ 250 frames, no adult length cutoff; worms per plate from the hand counts (low end). Median over the 5 plates at 0.90 / 1.00 / 1.10: tracks per worm <b>3.9 / 7.4 / 8.5</b>; median track duration 47 / 38 / 36 s; detections in tracks ≥ 150 s <b>49 / 36 / 27 %</b>. The longest track reaches ~297 s (the whole video) at every scale. <b>0.90 fragments least but still splits each worm into ~4 tracks</b> (OP50 and HB101 ~5.5); stitching of tracks is needed before per-worm statistics. Table: <code>scale_fragmentation.csv</code>, script <code>scale_fragmentation.py</code>.</p>
+
+<h2>Preview of results (D01, n = 1 plate per group; not a statistical result)</h2>
+<p>Scale 0.90, cleaned, tracks ≥ 250 frames, no adult cutoff; per-track median, then median over the plate's tracks (tracks, not individual worms, since worms fragment into ~4 tracks). Generic 11.12 µm/px, not ruler-calibrated. Script <code>preview_features.py</code>, table <code>preview_features.csv</code>. Trial 2 plates except HB101 (trial 3).</p>
+<table><tr><th>Group</th><th>Tracks</th><th>Length (µm)</th><th>Speed (µm/s)</th><th>Forward</th><th>Paused</th><th>Backward</th></tr>
+<tr><td>OP50</td><td>147</td><td>1065</td><td>106</td><td>0.66</td><td>0.10</td><td>0.18</td></tr>
+<tr><td>NA22</td><td>43</td><td>1095</td><td><b>54</b></td><td>0.53</td><td><b>0.26</b></td><td>0.15</td></tr>
+<tr><td>NA22toOP50</td><td>87</td><td>1088</td><td>95</td><td>0.68</td><td>0.13</td><td>0.12</td></tr>
+<tr><td>HB101toOP50</td><td>83</td><td>1094</td><td>104</td><td>0.70</td><td>0.11</td><td>0.13</td></tr>
+<tr><td>HB101</td><td>103</td><td>1099</td><td>86</td><td>0.69</td><td>0.06</td><td>0.11</td></tr></table>
+<p>NA22 stands out: about half the speed and 2-4x more time paused than the others. One plate per group, and NA22 has the fewest worms (~15); wait for the 10-video set and a plate-level model (group + camera) before reading anything into it.</p>
+
+<p><b>Other features (exploratory, n = 1 plate per group):</b> ranked by (plate − median of the other four) / within-plate SD (<code>preview_all_features.py</code>, <code>preview_all_features.csv</code>). NA22: all speed measures about 1.1-1.3 SD lower (head tip, head base, midbody) and neck curvature about 1.2 SD higher. HB101toOP50: head and neck angular velocity about +1 SD. Everything else (OP50, NA22toOP50, HB101) is under 0.9 SD. Treat as leads only.</p>
+
+<p><b>Parental diet vs new diet (exploratory, n = 1, 57 features, distance in within-plate SD):</b> NA22toOP50 is 0.21 from OP50 and 0.69 from NA22; only 7 of 57 features are closer to the NA22 parent: no sign of a parental NA22 effect. HB101toOP50 is 0.25 from OP50 and 0.30 from HB101, 28 of 57 features closer to the parent (chance), but HB101 and OP50 themselves differ by only 0.22, so the comparison cannot tell them apart. HB101toOP50 head angular velocity (1.02) is above both OP50 (0.88) and HB101 (0.73): neither parent nor control; likely noise at n = 1.</p>
+
+<h2>Spot-check: hand counts (to confirm)</h2>
+<p>Numbered candidates on the t = 60 s frame of each plate (green = worm-sized, yellow = small or faint, red = large). Counts are Claude's reading; please confirm or correct in the last column.</p>
+<table><tr><th>Group</th><th>Claude's count</th><th>Doubtful</th><th>Worms/frame 0.90</th><th>1.00</th><th>1.10</th><th>Serhat's count</th></tr>
+<tr><td>OP50</td><td>25-28</td><td>touching pairs #13/14, #17; #24 blob excluded</td><td>30.5</td><td>44.3</td><td>44.4</td><td></td></tr>
+<tr><td>NA22</td><td>15-16</td><td>#14 may be two worms</td><td>15.5</td><td>19.6</td><td>24.9</td><td></td></tr>
+<tr><td>NA22toOP50</td><td>22-23</td><td>#4 rim streak, #11 debris excluded</td><td>22.8</td><td>32.8</td><td>34.7</td><td></td></tr>
+<tr><td>HB101toOP50</td><td>26-28</td><td>pairs at #12, #18, #21; small #10, #20</td><td>28.3</td><td>40.8</td><td>45.4</td><td></td></tr>
+<tr><td>HB101</td><td>18-21</td><td>2 rim worms not circled; #8, #9, #11 doubtful</td><td>22.0</td><td>35.7</td><td>33.0</td><td></td></tr></table>
+<img src="handcount/OP50.png" alt="OP50 candidates"><img src="handcount/NA22.png" alt="NA22 candidates"><img src="handcount/NA22toOP50.png" alt="NA22toOP50 candidates"><img src="handcount/HB101toOP50.png" alt="HB101toOP50 candidates"><img src="handcount/HB101.png" alt="HB101 candidates">
+
+<h2>4. Method carried over from fat-aging</h2>
+<ul>
+<li>Scale factor depends on worm size (age): test on a clip, choose by eye and by tracking continuity (individuals tracked ≥ 50% of the video).</li>
+<li>Cleanup (<code>fat_aging/clean_tracks.py</code>): remove tracks outside the plate and still junk, count dead worms, keep fragments.</li>
+<li>Summaries: per-worm median, then per-video median. <b>No adult length cutoff in this study</b> (FUDR, adults throughout; fat-aging used 700 µm D01-D02 and 1000 µm from D03); <code>n</code> = plates, not worms; model group + camera, BH-FDR across ~226 features.</li>
+<li>Per-camera ruler calibration (µm/px) applied at the feature stage.</li>
+</ul>
+
+<h2>5. Open items</h2>
+<ul class="todo">
+<li class="done">Scale test: 0.90 chosen (see 2026-11-01)</li><li>Check the empty trial-3 TM plate (NA22toOP50)</li><li>Combine the 0.90 results (5 test videos + 5 rest), re-clean, summarise (cleanup + tracks ≥ 250 frames, no adult cutoff)</li><li class="done">Serhat spot-checked the hand counts: confirmed (yellow = partly dirt)</li>
+<li>Ruler calibration for the 6-camera rig (<code>fat_aging/calibration.csv</code> has BL/BM/BR only, from D06)</li>
+<li>Workbook: <code>Duration (s)</code> is 20 in <code>RIA_aging_FUDR.xlsx</code>, but recordings are 300 s: confirm and fix</li>
+<li>Commit the uncommitted recorder changes in <code>mat_recorder_dev</code></li>
+<li>Pull results with <code>bash hpc/sync_dtc_results.sh --session FoodSourcesAging_D01</code>, then clean and summarise</li>
+<li>Delete local raw after Cheaha results are verified (NAS copy is the archive)</li>
+</ul>
+</body></html>
