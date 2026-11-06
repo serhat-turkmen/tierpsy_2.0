@@ -189,3 +189,11 @@ Pull recipe used: for each completed CODEC_FEAT task (sacct), array index N -> `
 - Heatmap: `feature_heatmap.py` -> `fig8_feature_changes.png`, `codec_feature_changes*.csv`.
 - Missed coils (35 mm D30 BL): miss rate by setting and coiled vs other worms in the results page; hypothesis untested (blur of tail/loop gap).
 - Next: cq32 on 6-well/24-well; confidence of the detector on missed frames; density-study check; recorder pilot.
+
+## 17. cq19 reference, well plates, Tierpsy 256 (2026-11-06)
+- cq19 (`v55`) on the 35 mm and the six well-plate panel videos (`nvenc_cq19.sh`, `nvenc_cq19_wells.sh`). Panel 21.2 GB (1.7x). Passes 8/11 all, 9/11 interior; misses only track count (35 mm D10, 6-well D10). `apply_criteria.py` maps v55 -> N19.
+- 24-well rho passes at cq19 only (0.959/0.967) -> real compression effect; 96-well D3 all-detections failure is the reference; 6-well D10 tracks unstable at every setting.
+- Tierpsy 256 summaries: `summary256_codec.py` (tierpsy env; `ONLY=<setting>` runs one), `heatmap256_codec.py`; filters: tracks >= 250 frames, no length filter. Percent change = 100*(setting-orig)/|orig| per video, mean over 5.
+- Open: fragmentation metric to replace the +10% track-count rule; cq32 on the well plates; blur hypothesis for missed coils; density-study check.
+- (2026-11-06) Archive vs live 256-feature heatmaps: `heatmap256_archive_live.py [sd]`, figs 11/12. Archive (CRF 23) and live (cq33) move features by similar amounts (median 1.7% / 1.8%; 0.10 / 0.12 SD); differences only on some path-curvature and relative-velocity features. Percent change misleads for near-zero originals; SD units use the spread across the 5 originals (coarse).
+- (2026-11-06) Paired + equivalence tests on the Tierpsy 256 features (`paired_tests256.py`, `heatmap_paired256.py`, fig13): rerun 3/147 features p<0.05, compression 42-56; equivalent within 0.5 SD: cq33 108, CRF 23 121, cq19 136, rerun 147 (of 147). n=5 pairs, low power; margin = SD of the feature across the 5 originals.

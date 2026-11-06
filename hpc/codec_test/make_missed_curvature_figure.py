@@ -5,12 +5,32 @@ usage: make_missed_curvature_figure.py   -> results/figures/fig9_missed_coiled_c
 import glob, h5py, numpy as np, pandas as pd, cv2, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.style.use("/home/serhat/projects/tierpsy-tracker-1.5/tools/nature.mplstyle")
+from scipy.spatial import cKDTree
+
+
+def ee_ratio(p):
+    """end-to-end distance / body length of a skeleton (near 0 = closed loop)"""
+    d = np.diff(p, axis=0); return np.hypot(*(p[-1] - p[0])) / np.hypot(*d.T).sum()
+
+
+def unmatched(a, b, R=40):
+    """bool per row of a: no row of b within R px in the same frame"""
+    gb = {k: g[["coord_x", "coord_y"]].values for k, g in b.groupby("frame_number")}; m = np.zeros(len(a), bool)
+    for k, g in a.groupby("frame_number"):
+        m[g.index.values] = cKDTree(gb[k]).query(g[["coord_x", "coord_y"]].values)[0] >= R if k in gb else True
+    return m
+
+
 D = "/data/recordings/DT_C_codec_test"; st = "P3-35D30-02_20260707_1553_21_BL"; VID = D + "/overlay/src_BL.mp4"
-o = pd.read_pickle("/tmp/bl_o.pkl"); r = pd.read_pickle("/tmp/bl_r.pkl")
 fo = f"{D}/ref_panel/{st}/orig_featuresN.hdf5"; so = h5py.File(fo)["skeleton"][:]
 fv = glob.glob(f"{D}/panel_res/{st}/Results_NN/v54*/metadata_featuresN.hdf5")[0]
 v = pd.read_hdf(fv, "/trajectories_data"); sv = h5py.File(fv)["skeleton"][:]; v["i"] = np.arange(len(v)); v = v.dropna(subset=["coord_x", "coord_y"])
-EX = [1, 40, 20]; HALF = 110
+o = pd.read_hdf(fo, "/trajectories_data"); o["i"] = np.arange(len(o)); o = o.dropna(subset=["coord_x", "coord_y"]).reset_index(drop=True)
+o["miss"] = unmatched(o, v); o["ee"] = [ee_ratio(so[i]) for i in o.i.values]
+m = o[o.miss].sort_values(["worm_index_joined", "frame_number"]).copy()        # runs of consecutive missed frames per worm
+m["run"] = ((m.worm_index_joined != m.worm_index_joined.shift()) | (m.frame_number.diff() != 1)).cumsum()
+r = m.groupby("run").agg(w=("worm_index_joined", "first"), f0=("frame_number", "min"), n=("i", "size"), ee=("ee", "min"))
+EX = r[r.n >= 6].sort_values("ee").index[:3].tolist(); HALF = 110     # the three most closed-loop runs of at least 6 frames
 picks = []
 for k in EX:
     q = r.loc[k]; g = o[(o.worm_index_joined == q.w) & (o.frame_number >= q.f0) & (o.frame_number < q.f0 + q.n)]

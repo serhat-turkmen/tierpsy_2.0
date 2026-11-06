@@ -1,22 +1,51 @@
 <main>
 <header><h1>Raw-video compression vs. Tierpsy 2.0 tracking</h1>
 <p class="lede">Can the raw recordings be made hundreds of times smaller without changing what Tierpsy 2.0 (DeepTangle) measures? Three recordings were re-encoded in dozens of ways and run through the same pipeline, then eleven more recordings were used to check the best candidates. Every number compares one compressed video with the original video. Run 8 to 22 October 2026 on Cheaha (A100 GPUs) and the local box.</p>
-<nav><a href="#conclusion">Conclusion</a><a href="#summary">Details</a><a href="#panel">Panel of 11 videos</a><a href="#cq">cq29&ndash;31</a><a href="#design">Design</a><a href="#variants">Variants</a><a href="#metrics">Metrics</a><a href="#results">Results</a><a href="#features">Features</a><a href="#crops">Worm crops</a><a href="#collision">Colliding worms</a><a href="#other">Other experiments</a><a href="#next">Next steps</a></nav></header>
+<nav><a href="#conclusion">Conclusion</a><a href="#glance">At a glance</a><a href="#summary">Details</a><a href="#panel">Panel of 11 videos</a><a href="#cq">cq29&ndash;32</a><a href="#cq19">cq19 and wells</a><a href="#design">Design</a><a href="#variants">Variants</a><a href="#metrics">Metrics</a><a href="#results">Results</a><a href="#features">Features</a><a href="#t256">Tierpsy 256</a><a href="#crops">Worm crops</a><a href="#collision">Colliding worms</a><a href="#other">Other experiments</a><a href="#next">Next steps</a></nav></header>
 
 <section id="conclusion"><h2>Conclusion in short</h2>
-<p><b>Question.</b> Our recordings are 4.4 GB per camera per 5-minute video. <b>The goal is to compress while recording</b>, so the recorder writes small files straight away instead of raw video that is compressed later. Can the videos be made much smaller without changing what Tierpsy 2.0 (DeepTangle) measures?</p>
+<p><b>Question.</b> Our recordings are 4.4 GB per camera per 5-minute video. <b>The goal is small files without losing tracking quality.</b> Compressing live on the camera or the recorder PC is not required: the video can be compressed right after each recording, on any computer or on the cluster, and the raw file deleted once the compressed copy is checked. Can the videos be made much smaller without changing what Tierpsy 2.0 (DeepTangle) measures?</p>
 <p><b>What was done.</b> 14 videos (3 test videos and 11 more covering all four densities and four plate formats) were compressed in dozens of ways, about 165 runs, and each was run through the full pipeline and compared with the original run and with manual annotations.</p>
 <p><b>Answer.</b> Yes, by a lot, with a few caveats:</p>
 <ul>
 <li><b>Archive: x264 at CRF 23.</b> About 120 to 140 MB per 35 mm video (30 to 40 times smaller; 24 times smaller across all 11 panel videos). Best accuracy of the options that can be stored cheaply: median body speed 0.6% below the original across the panel.</li>
-<li><b>While recording, at the recorder: NVENC H.264 at cq33.</b> About 14 MB per video (about 300 times smaller; 273 times across the panel). The GPU encodes it, so it needs no CPU, which x264 cannot do live on the recorder PC. Recommended only as a second copy next to the raw video until the density-study check below is done.</li>
-<li><b>Accuracy.</b> Both settings match the original on all three test videos. On the 11-video panel neither passes every check on at least 10 videos (the bar I set beforehand): CRF 23 passes 7 and cq33 passes 6, or 8 and 6 once false detections at the frame border are excluded. Most misses are small and sit in two 24-well plates and one 6-well plate.</li>
+<li><b>Best setting if compression does not have to be live: x264 at CRF 23, run after recording.</b> It needs no GPU and about 20 minutes of CPU per 5-minute video, which does not matter offline. NVENC cq28 is a nearly tied alternative that encodes in about 4 minutes on a GPU (22 times smaller; passes one more video of the panel, 9 against 8 once border detections are excluded, while CRF 23 has more features shown equivalent to the original). Smaller options exist: NVENC cq32 is 191 times smaller and passes all five 35 mm videos, but it is not yet tested on the well plates. Recording live with NVENC cq33 (about 14 MB per video, 273 times smaller) is possible but not needed; keep the raw video until the density-study check below is done.</li>
+<li><b>Statistics.</b> On the five 35 mm videos, a paired test on 147 Tierpsy 256 features finds a consistent shift (p &lt; 0.05) in 56 features at CRF 23 and 51 at cq33, against 3 for the same video run again (about chance; cq19 gives 9). Most shifts are small: 121 of 147 features at CRF 23 and 108 at cq33 are shown statistically equivalent to the original within half a standard deviation of the feature (136 at cq19, 147 for the rerun); the exceptions are mostly head-tip velocities. With five videos the tests have little power, so this is a first check and not the density-study result.</li>
+<li><b>Accuracy.</b> Both settings match the original on all three test videos. On the 11-video panel neither passes every check on at least 10 videos (the bar I set beforehand): CRF 23 passes 7 and cq33 passes 6, or 8 and 6 once false detections at the frame border are excluded. No setting reaches 10, not even NVENC cq19 (1.6 times smaller than raw), which passes 9 once border detections are excluded, like cq28. Most misses are small and sit in two 24-well plates and one 6-well plate.</li>
 <li><b>Do not use:</b> downsampling, HEVC or AV1 (tracks fragment, features shift), or x264 above CRF 31.</li>
 <li><b>The production run is not a perfect reference.</b> On the 96-well D3 video it marks dark corners of the frame as worms; the compressed runs do not. Re-running the original gives nearly identical results (on five 35 mm videos the median feature changed by 0.02%, the largest by 1.3%), so the other differences are real compression effects.</li></ul>
+<p><b>How this relates to the Tierpsy compress steps.</b> Tierpsy 1.5 has a COMPRESS step that is part of the analysis: it reads the raw video, computes a worm mask frame by frame (adaptive threshold over averaged frames), stores only the masked foreground in an HDF5 file plus one unprocessed frame about every 200 seconds, and every later step (tracking, skeletons, features) works on that masked file. On our rig that is about 0.9 GB per 4.5 GB video (about 5 times smaller), takes 25 to 30 minutes of CPU per video, and discards the background and anything the mask misses. Tierpsy 2.0 (DeepTangle) has no compress step: it reads the raw video itself, does its own background subtraction and finds the skeletons with the network, so the masked file from 1.5 cannot be used. The compression tested here is a separate storage step: the compressed video is read directly by Tierpsy 2.0, is 22 to 300 times smaller, and keeps the whole picture.</p>
 <p><b>On the way.</b></p>
 <ul>
-<li><b>Result of the cq29&ndash;cq32 test (35 mm only):</b> all four pass every criterion on all five 35 mm videos; cq32 is 191 times smaller (about 23 MB per video) against 314 times for cq33, which passes four of five. cq32 is now the candidate to test next on the 6-well and 24-well panel videos.</li>
+<li><b>Near-lossless reference (NVENC cq19, all 11 panel videos):</b> files are only 1.6 times smaller than raw, so it is not a candidate, but it shows what is compression and what is not. The 24-well misses disappear at cq19 (rank correlation 0.96 to 0.97 against 0.86 to 0.95 at cq28 and cq33), so they are compression effects. The 96-well D3 misses are the production run's errors. One 6-well video still gets extra tracks (17 against 13) at every setting. Details in the cq19 section.</li>
+<li><b>Result of the cq29&ndash;cq32 test (35 mm only):</b> all four pass every criterion on all five 35 mm videos; cq32 is 191 times smaller (about 23 MB per video) against 314 times for cq33, which passes four of five. cq32 is now the candidate to test next on the 6-well and 24-well panel videos. The Tierpsy 256 summary features of cq28 to cq32 are in the Tierpsy 256 section.</li>
 <li><b>Next:</b> check that density-study group results (for example speed by density) come out the same from compressed input; a recorder pilot writing raw and compressed files side by side with all cameras running; then decide whether to switch the recorder to compressed output.</li></ul></section>
+
+<section id="glance"><h2>Results at a glance</h2>
+<p>Every setting was run through the full pipeline and judged against the original run with the same eight criteria, fixed before scoring: tracks, maximum concurrent worms, duplicates, recall of manual annotations, length, body speed, speed rank correlation and curvature. "Passes" means the video meets all eight.</p>
+<h3>Eleven panel videos (35 mm, 6-well, 24-well, 96-well)</h3>
+<table><tr><th>Setting</th><th>Size, 11 videos</th><th>Smaller than original</th><th>Videos passing all eight, all detections</th><th>Same, interior detections only</th></tr>
+<tr><td>NVENC cq19 (reference)</td><td>21.2 GB</td><td>1.7&times;</td><td>8</td><td>9</td></tr>
+<tr><td>NVENC cq28</td><td>1.58 GB</td><td>22&times;</td><td>8</td><td>9</td></tr>
+<tr><td>NVENC cq33</td><td>129 MB</td><td>273&times;</td><td>6</td><td>6</td></tr>
+<tr><td>x264 CRF 23</td><td>1.48 GB</td><td>24&times;</td><td>7</td><td>8</td></tr>
+<tr><td>x264 CRF 28</td><td>99 MB</td><td>357&times;</td><td>6</td><td>7</td></tr>
+<tr><td>x264 CRF 30</td><td>63 MB</td><td>558&times;</td><td>5</td><td>6</td></tr></table>
+<p class="note">The originals total 35.3 GB. The acceptance rule was 10 of 11 plus the three test videos; no setting reaches 10. Interior only drops detections within 60 pixels of the frame border in every run, because the production run marks dark frame corners as worms on the 96-well D3 video.</p>
+<h3>Five 35 mm videos (finer steps between cq28 and cq33)</h3>
+<table><tr><th>Setting</th><th>Size, 5 videos</th><th>Smaller than original</th><th>Passing all eight</th></tr>
+<tr><td>NVENC cq19</td><td>13.8 GB</td><td>1.6&times;</td><td>4 of 5</td></tr>
+<tr><td>NVENC cq28</td><td>1,003 MB</td><td>22&times;</td><td>5 of 5</td></tr>
+<tr><td>NVENC cq29</td><td>570 MB</td><td>39&times;</td><td>5 of 5</td></tr>
+<tr><td>NVENC cq30</td><td>283 MB</td><td>79&times;</td><td>5 of 5</td></tr>
+<tr><td>NVENC cq31</td><td>176 MB</td><td>127&times;</td><td>5 of 5</td></tr>
+<tr><td>NVENC cq32</td><td>117 MB</td><td>191&times;</td><td>5 of 5</td></tr>
+<tr><td>NVENC cq33</td><td>71 MB</td><td>314&times;</td><td>4 of 5</td></tr>
+<tr><td>x264 CRF 23</td><td>814 MB</td><td>27&times;</td><td>5 of 5</td></tr></table>
+<ul>
+<li><b>Any lossy setting changes the features a little, and more as files shrink.</b> The original run repeated on the same video changes the median feature by 0.02%; every difference under compression is a compression effect. Most features move by less than 2%; the head-tip angular and relative velocities move most (&minus;4% to &minus;7% for NVENC cq28 to cq33, &minus;9% to &minus;10% for x264 CRF 28 and 30).</li>
+<li><b>Misses are mostly short gaps, and coiled worms are most at risk.</b> On 35 mm D30 about 0.5% of the original run's skeletons have no partner at cq32; coiled worms are missed two to three times as often as other worms.</li>
+<li><b>Not yet tested:</b> cq32 on the well plates, group comparisons (for example speed by density) from compressed input, and a recorder pilot.</li></ul></section>
 
 <section id="summary"><h2>Details: what the results say</h2><ul>
 <li><b>Space saved is large.</b> A 4.4 GB, 5-minute video becomes about 14 MB with NVENC H.264 at cq33 (about 300 times smaller) or about 120 to 140 MB with x264 at CRF 23 (30 to 40 times smaller). Across the 11-video panel (35.3 GB of originals) cq33 needs 129 MB in total, 273 times smaller, and x264 CRF 23 needs 1.5 GB, 24 times smaller.</li>
@@ -103,6 +132,42 @@
 <li><b>Size of the effect:</b> one video; the coiled counts are small and come in runs of consecutive frames, so single-setting differences (for example cq31 against cq30) are not reliable. Only the overall trend is.</li></ul>
 </section>
 
+<section id="cq19"><h2>Near-lossless reference: NVENC cq19 on all 11 panel videos</h2>
+<p>NVENC at cq19 keeps almost all the picture detail: each file is 2.6 to 3.0 GB for the 35 mm and 6-well videos (the originals are 4.4 to 4.5 GB), 0.5 GB for the 24-well and 0.15 GB for the 96-well videos, 21.2 GB for the whole panel (1.7 times smaller than raw). It is not a candidate for recording. It is a reference point to see which differences under stronger compression are really caused by compression.</p>
+<h3>Interior detections (border false detections excluded)</h3>
+<table><tr><th>Video</th><th>NVENC cq19</th><th>NVENC cq28</th><th>NVENC cq33</th><th>x264 CRF 23</th></tr>
+<tr><td>35 mm D1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D10</td><td class="cand">tracks</td><td>pass</td><td class="cand">curvature</td><td>pass</td></tr>
+<tr><td>35 mm D3</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>6-well D10</td><td class="cand">tracks</td><td>pass</td><td class="cand">tracks</td><td class="cand">tracks</td></tr>
+<tr><td>96-well D3</td><td>pass</td><td>pass</td><td class="cand">recall</td><td>pass</td></tr>
+<tr><td>6-well D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>96-well D1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>24-well D3</td><td>pass</td><td class="cand">speed correlation</td><td class="cand">speed correlation</td><td class="cand">body speed, speed correlation</td></tr>
+<tr><td>24-well D1</td><td>pass</td><td class="cand">speed correlation</td><td class="cand">speed correlation</td><td class="cand">speed correlation</td></tr>
+<tr><td><b>Videos passing every criterion</b></td><td><b>9 of 11</b></td><td><b>9 of 11</b></td><td><b>6 of 11</b></td><td><b>8 of 11</b></td></tr></table>
+<h3>All detections</h3>
+<table><tr><th>Video</th><th>NVENC cq19</th><th>NVENC cq28</th><th>NVENC cq33</th><th>x264 CRF 23</th></tr>
+<tr><td>35 mm D1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D10</td><td class="cand">tracks</td><td>pass</td><td class="cand">curvature</td><td>pass</td></tr>
+<tr><td>35 mm D3</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>35 mm D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>6-well D10</td><td class="cand">tracks</td><td>pass</td><td class="cand">tracks</td><td class="cand">tracks</td></tr>
+<tr><td>96-well D3</td><td class="cand">tracks, body speed, curvature</td><td class="cand">tracks, body speed, curvature</td><td class="cand">tracks, recall, body speed, curvature</td><td class="cand">tracks, body speed, speed correlation, curvature</td></tr>
+<tr><td>6-well D30</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>96-well D1</td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+<tr><td>24-well D3</td><td>pass</td><td class="cand">speed correlation</td><td class="cand">tracks, speed correlation</td><td class="cand">speed correlation</td></tr>
+<tr><td>24-well D1</td><td>pass</td><td class="cand">speed correlation</td><td class="cand">speed correlation</td><td class="cand">speed correlation</td></tr>
+<tr><td><b>Videos passing every criterion</b></td><td><b>8 of 11</b></td><td><b>8 of 11</b></td><td><b>6 of 11</b></td><td><b>7 of 11</b></td></tr></table>
+<ul>
+<li><b>The 24-well failures are compression effects.</b> Both 24-well videos fail speed rank correlation at cq28, cq33 and CRF 23, and pass at cq19 (0.96 to 0.97 against 0.86 to 0.95). Body speed itself stays within 2% at every setting, so the difference is in the ranking of individual worm-frames.</li>
+<li><b>The 96-well D3 failures on all detections are the production run's errors,</b> not compression: cq19 also fails there on tracks (26 against 20), speed and curvature, and passes once frame-border detections are excluded.</li>
+<li><b>The extra tracks on 6-well D10 do not follow the compression level.</b> The original finds 13 tracks; cq19 finds 17, cq28 12, cq33 15, x264 15 to 18. Speed and curvature are fine. The same applies to 35 mm D10 at cq19 (20 tracks against 18, +11% against a +10% limit): fragmentation changes with any re-encode, and a +10% rule on counts this small is fragile.</li>
+<li><b>cq19 fails only one criterion, the track count,</b> on two videos. It matches cq28 at 9 of 11 interior and 8 of 11 on all detections.</li></ul></section>
+
 <section id="design"><h2>Design</h2>
 <p>The reference for every comparison is the original raw video already analysed and validated with Tierpsy 2.0 at <code>scale_factor</code> 0.9 (the model was trained at 12.4 µm/px and this rig records 11.12 µm/px). Each video was re-encoded, run through detection, tracking and feature extraction with identical settings except those that must change with the video, and compared with the original run and with manual worm positions from Tierpsy 1.5 (<code>worm_label == 1</code>).</p>
 <div class="scroll"><table><thead><tr><th>Video</th><th>What it is</th><th>Frame, length</th><th>Raw size</th><th>Original run</th></tr></thead><tbody>
@@ -160,6 +225,61 @@
 <li>NVENC H.264 cq33 keeps body speed within 1.4% of the original on all three videos, better than x264 at a similar size.</li>
 <li><b>Not assessable:</b> area and the three width features are empty in the DeepTangle output. <code>relative_to_body_speed_midbody</code> has a median near zero, so percent changes are meaningless (two reruns of the original differ by up to 35%).</li></ul></section>
 
+<section id="t256"><h2>Tierpsy 256 features</h2>
+<p>The Tierpsy 256 summary was computed for the original run and for NVENC cq19, cq28, cq29, cq30, cq31 and cq32 on the five 35 mm videos (tracks of at least 250 frames). Each cell is the percentage change from the original for one feature, averaged over the five videos; colour is clipped at &plusmn;10%. 226 of the 256 features have values (width and area features are empty in the DeepTangle output). The first column is the same five videos run through the pipeline a second time.</p>
+<div style="max-height:760px;overflow:auto;border:1px solid #bbb">{{FIG10}}</div>
+<ul>
+<li>Median change over the features: 0.06% for the rerun, 1.1% for cq19, 1.7% to 2.0% for cq28 to cq32.</li>
+<li>Features changed by more than 5%: 2% for the rerun, 12% for cq19, rising from 17% at cq28 to 24% at cq32.</li>
+<li><b>Read rows with care where the original is near zero.</b> Medians of signed velocities (for example <code>relative_to_body_radial_velocity_tail_tip_50th</code>) can show changes of several hundred percent that flip sign between settings; a percent change is not meaningful there.</li></ul>
+<h3>Original against the two recommended settings: archive and live</h3>
+<p>The same 226 features for the original and the two settings in the verdict: <b>archive</b> (x264 CRF 23) and <b>live</b> (NVENC cq33), five 35 mm videos. Colour is the percent change from the original (mean of the five videos, scale &minus;100% to +100%); each cell gives the percent change and, in brackets, the feature value in that setting. The first column gives the original value. On this scale most rows are almost white: most features change by less than 10%.</p>
+<div style="max-height:760px;overflow:auto;border:1px solid #bbb">{{FIG11}}</div>
+<ul>
+<li>The two settings are close overall: the median feature changes by 1.7% for archive and 1.8% for live, and 23% and 26% of the features change by more than 5% (rerun noise floor: 0.06% and 2%).</li>
+<li>On many features both settings move in the same direction by similar amounts (for example the motion-mode frequencies, &minus;5% to &minus;7%), a shared bias that would largely cancel in group comparisons; this is not yet tested.</li>
+<li>They differ on a few path-curvature and relative-velocity features: <code>d_path_curvature_tail_w_backward_abs_90th</code> changes by +30% at live and &minus;1.4% at archive, and <code>d_path_curvature_midbody_abs_90th</code> by &minus;19% and &minus;14%.</li>
+<li>Rows whose original value is near zero (for example <code>relative_to_body_radial_velocity_tail_tip_50th</code>, original 0.6) show large percent changes that are not meaningful; compare the bracketed values, or use the next figure.</li></ul>
+<h3>The same comparison in units of the feature's own spread</h3>
+<p>A percentage depends on the size of the original value, so tiny values look like large changes. Here each change is divided by the standard deviation of that feature across the five original videos (colour from &minus;1 to +1 SD; the cell gives the change in SD and, in brackets, the feature value). The SD comes from five videos of different densities, so it is a coarse yardstick.</p>
+<div style="max-height:760px;overflow:auto;border:1px solid #bbb">{{FIG12}}</div>
+<ul>
+<li>The median feature changes by 0.10 SD for archive and 0.12 SD for live (the rerun of the original: 0.003 SD). 7% of features move by more than 0.5 SD at archive and 9% at live; none do in the rerun.</li>
+<li>A few features move by about 2 SD at both settings, the head-tip relative velocities such as <code>relative_to_neck_radial_velocity_head_tip_50th</code> (+2.2 SD).</li>
+<li>Live and archive differ on some path-curvature features: <code>d_path_curvature_tail_w_backward_abs_90th</code> is +0.63 SD at live and &minus;0.06 SD at archive.</li></ul>
+<h3>Are the differences significant? Paired tests and equivalence tests</h3>
+<p>For each feature the five videos give five pairs (original and setting, same video). Two questions were asked with a paired t-test per feature: is there a consistent difference, and is the difference smaller than a stated margin (equivalence test, two one-sided t-tests, margins of 0.1, 0.25 and 0.5 SD of the feature across the five original videos)? Only the 147 features that have a value in all five videos can be tested (35 mm D1, for example, has a single track, so many features are empty). The rerun of the original is the negative control. With five pairs the tests have little power, and the SD margin is the same coarse yardstick as above.</p>
+<table><tr><th>Setting</th><th>Features with p &lt; 0.05 (paired t-test)</th><th>Still significant after false-discovery correction</th></tr>
+<tr><td>Rerun of the original</td><td>3 of 147</td><td>0</td></tr>
+<tr><td>NVENC cq19</td><td>9</td><td>0</td></tr>
+<tr><td>NVENC cq28</td><td>45</td><td>16</td></tr>
+<tr><td>NVENC cq29</td><td>52</td><td>0</td></tr>
+<tr><td>NVENC cq30</td><td>42</td><td>6</td></tr>
+<tr><td>NVENC cq31</td><td>50</td><td>9</td></tr>
+<tr><td>NVENC cq32</td><td>43</td><td>0</td></tr>
+<tr><td><b>Live: NVENC cq33</b></td><td>51</td><td>0</td></tr>
+<tr><td><b>Archive: x264 CRF 23</b></td><td>56</td><td>13</td></tr></table>
+<p>Every feature, every setting. Left: the change from the original in SDs of the feature (* = paired t-test p &lt; 0.05, not corrected for multiple tests). Right: the narrowest margin at which the change is shown equivalent to zero; grey means it is not shown equivalent even at &plusmn;0.5 SD. The first column is the same videos run through the pipeline a second time.</p>
+<div style="max-height:760px;overflow:auto;border:1px solid #bbb">{{FIG13}}</div>
+<p class="note">About 7 of 147 features would reach p &lt; 0.05 by chance. The false-discovery count is erratic (0 to 16, not ordered by compression level) because five pairs leave little power: a feature has to shift almost identically in every video to survive the correction.</p>
+<table><tr><th>Setting</th><th>Shown equivalent within &plusmn;0.1 SD</th><th>within &plusmn;0.25 SD</th><th>within &plusmn;0.5 SD</th></tr>
+<tr><td>Rerun of the original</td><td>138 of 147</td><td>145</td><td>147</td></tr>
+<tr><td>NVENC cq19</td><td>59</td><td>112</td><td>136</td></tr>
+<tr><td>NVENC cq28</td><td>26</td><td>80</td><td>118</td></tr>
+<tr><td>NVENC cq29</td><td>25</td><td>78</td><td>120</td></tr>
+<tr><td>NVENC cq30</td><td>28</td><td>83</td><td>116</td></tr>
+<tr><td>NVENC cq31</td><td>28</td><td>75</td><td>115</td></tr>
+<tr><td>NVENC cq32</td><td>28</td><td>76</td><td>110</td></tr>
+<tr><td><b>Live: NVENC cq33</b></td><td>23</td><td>73</td><td>108</td></tr>
+<tr><td><b>Archive: x264 CRF 23</b></td><td>42</td><td>90</td><td>121</td></tr></table>
+<ul>
+<li><b>Compression changes features consistently.</b> The rerun gives 3 features at p &lt; 0.05 (about the chance level); every compressed setting gives 42 to 56, cq19 gives 9. The shifts are real and steady across videos, not scatter.</li>
+<li><b>Most features stay within half a standard deviation.</b> At &plusmn;0.5 SD, 108 of 147 features are shown equivalent for live and 121 for archive; at &plusmn;0.25 SD it is 73 and 90, and at &plusmn;0.1 SD it is 23 and 42. cq19 shows 136, 112 and 59, and the rerun shows 147, 145 and 138.</li>
+<li><b>The features not shown equivalent are mostly head-tip kinematics.</b> At live, the largest are <code>relative_to_neck_radial_velocity_head_tip_50th</code> (+2.2 SD), <code>d_angular_velocity_head_tip_w_forward_abs_50th</code> (&minus;1.2 SD) and <code>relative_to_head_base_radial_velocity_head_tip_50th</code> (+1.8 SD).</li>
+<li><b>Archive is closer than live,</b> at every margin (121 against 108 at &plusmn;0.5 SD), but both are far from the noise floor of the tracker.</li>
+<li><b>Reading the tests.</b> A significant paired difference can still be small, and a non-significant one does not prove no difference (only the equivalence test does). With five videos, a feature can fail to be shown equivalent just because its differences vary between videos. The full tables are in <code>results/codec_tierpsy256_paired_tests.csv</code> and <code>codec_tierpsy256_equivalence_counts.csv</code>.</li></ul>
+</section>
+
 <section id="crops"><h2>The same worm in every compression</h2>
 <p class="note">Same frame (t = 150 s) of video A, 240 × 240 recorded-pixel crop, with the skeleton Tierpsy 2.0 found in each version (orange). Each panel gives the size and how much the skeleton length differs from the original's.</p>
 {{FIG2B}}{{FIG2C}}</section>
@@ -192,7 +312,7 @@
 <section id="next"><h2>Recommendation and next steps</h2>
 <ul>
 <li><b>Recommendation for now:</b> do not downsample; keep full resolution; no crop; <code>scale_factor</code> 0.9. Two tiers: x264 at CRF 23 for archive (passes 7 of 11 panel videos plus A, B and C; 24 times smaller on the panel), and NVENC H.264 at cq33 for compressing live at the recorder (passes 6 of 11 plus A, B and C; 273 times smaller on the panel). x264 cannot run live on the recorder PC: timed here, CRF 23 at the medium preset encodes about 6 frames per second per camera against the 150 frames per second needed for 6 cameras. Drop x264 CRF 30, which has the weakest speed correlation. Avoid CRF 32 and above for anything that depends on speed.</li>
-<li><b>Caveats:</b> 14 videos from three preps; thresholds set by me before running; no candidate reached the 10-of-11 rule; the well-plate misses are real but I have only looked at the 96-well D3 video in detail; NVENC cq29&ndash;31 tested on the five 35 mm videos only (all pass), not on the well plates; above cq33 untested; compressing at record time is irreversible, so any recorder trial should write the raw and compressed files side by side first.</li>
+<li><b>Caveats:</b> 14 videos from three preps; thresholds set by me before running; no candidate reached the 10-of-11 rule; the well-plate misses are real but I have only looked at the 96-well D3 video in detail; NVENC cq29&ndash;32 tested on the five 35 mm videos only (all pass), not on the well plates; above cq33 untested; compressing at record time is irreversible, so any recorder trial should write the raw and compressed files side by side first.</li>
 <li><b>Next:</b> decide whether the 10-of-11 rule is the right bar or whether to judge on the three crowded 35 mm and 6-well plates that matter most; look at the 24-well and 6-well misses as closely as the 96-well one; recorder pilot; and test that density-study group summaries survive compressed input.</li></ul>
 <p class="note">Not yet started: a recorder pilot (GPU load, dropped frames and CPU use with all cameras running, writing raw and compressed side by side), and a check that density-study conclusions survive compressed input.</p></section>
 

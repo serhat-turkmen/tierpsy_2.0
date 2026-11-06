@@ -6,7 +6,7 @@ Same filters as fat_aging/feature_summary_256.py except no length filter: tracks
 import glob, os, shutil
 from tierpsy.summary.collect import calculate_summaries
 D = "/data/recordings/DT_C_codec_test"; OUT = "results/tierpsy256_codec"
-SET = {"rerun": "v50", "cq19": "v55", "orig": None, "cq28": "v45", "cq29": "v51", "cq30": "v52", "cq31": "v53", "cq32": "v54"}
+SET = {"crf23": "v02", "cq33": "v46", "rerun": "v50", "cq19": "v55", "orig": None, "cq28": "v45", "cq29": "v51", "cq30": "v52", "cq31": "v53", "cq32": "v54"}
 stems = sorted(os.path.basename(p) for p in glob.glob(f"{D}/panel_res/*35D*"))
 ONLY = os.environ.get("ONLY")
 for name, v in SET.items():

@@ -14,7 +14,11 @@ SPEED = FF[FF.feature == "speed_midbody"].set_index(["video", "variant"]).pop_pc
 VID = "ABC"
 
 def img(name, alt):
-    b = base64.b64encode((R / "figures" / name).read_bytes()).decode()
+    data = (R / "figures" / name).read_bytes()
+    if name.startswith(("fig10", "fig11", "fig12", "fig13")):          # very tall heatmaps: reduce to a 64-colour palette PNG to keep the page small
+        import io; from PIL import Image
+        buf = io.BytesIO(); Image.open(io.BytesIO(data)).convert("RGB").quantize(64, dither=Image.Dither.NONE).save(buf, "PNG", optimize=True); data = buf.getvalue()
+    b = base64.b64encode(data).decode()
     return f'<div class="plate"><img alt="{html.escape(alt)}" src="data:image/png;base64,{b}"></div>'
 
 def size(mb):
@@ -177,7 +181,7 @@ for k, v in {"{{T_ALL}}": T_ALL, "{{T_CTRL}}": T_CTRL, "{{T_E}}": T_E, "{{T_CROP
              "{{FIG3}}": img("fig3_features_vs_filesize.png", "Six features against file size for three videos"),
              "{{FIG4A}}": img("fig4_collision_A.png", "Two colliding worms on the crowded plate cropped from 18 versions of the video"),
              "{{CLIPS_A}}": CLIPS_A, "{{CLIPS_C}}": CLIPS_C,
-             "{{T_N33}}": T_N33, "{{T_N33I}}": T_N33I, "{{T_X23I}}": T_X23I, "{{FIG9}}": img("fig9_missed_coiled_cq32.png", "Three coiled worms found by the original run and not by the NVENC cq32 run"), "{{FIG8}}": img("fig8_feature_changes.png", "Heatmap of the percentage change of every Tierpsy feature under each compression setting"), "{{FIG7}}": img("fig7_panel_matrix_interior.png", "Pass or fail matrix for 11 panel videos scored on interior detections only"), "{{T_X23}}": T_X23, "{{T_PCTRL}}": T_PCTRL,
+             "{{T_N33}}": T_N33, "{{T_N33I}}": T_N33I, "{{T_X23I}}": T_X23I, "{{FIG13}}": img("fig13_tierpsy256_paired_equivalence.png", "Paired test and equivalence test heatmap for the Tierpsy 256 features, original against each NVENC setting and x264 CRF 23"), "{{FIG12}}": img("fig12_tierpsy256_archive_live_sd.png", "Heatmap of the Tierpsy 256 features in units of the feature spread: original, archive x264 CRF 23 and live NVENC cq33"), "{{FIG11}}": img("fig11_tierpsy256_archive_live.png", "Heatmap of the Tierpsy 256 features: original, archive x264 CRF 23 and live NVENC cq33, with percent change and value"), "{{FIG10}}": img("fig10_tierpsy256_changes.png", "Heatmap of the percentage change of the Tierpsy 256 features for NVENC cq19 and cq28 to cq32"), "{{FIG9}}": img("fig9_missed_coiled_cq32.png", "Three coiled worms found by the original run and not by the NVENC cq32 run"), "{{FIG8}}": img("fig8_feature_changes.png", "Heatmap of the percentage change of every Tierpsy feature under each compression setting"), "{{FIG7}}": img("fig7_panel_matrix_interior.png", "Pass or fail matrix for 11 panel videos scored on interior detections only"), "{{T_X23}}": T_X23, "{{T_PCTRL}}": T_PCTRL,
              "{{FIG5}}": img("fig5_well_border_detections.png", "Detection positions in the 96-well D3 video for the production run, x264 CRF 23 and NVENC cq33"),
              "{{FIG6}}": img("fig6_panel_matrix.png", "Pass or fail matrix for 11 panel videos and 5 compression settings, and compression ratios"),
              "{{FIG4C}}": img("fig4_collision_C.png", "Two colliding worms in the sparse well cropped from 17 versions of the video")}.items():
