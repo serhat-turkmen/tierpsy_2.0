@@ -9,13 +9,13 @@ microscope, **stop and ask Serhat**: the scale factor depends on how big the wor
 - A Cheaha account and its Duo set-up. Set your user name: `export DTC_USER=yourname` (default is `turkmen`).
 - Work from the repo folder: `cd ~/projects/tierpsy_2.0`.
 - Videos must be the **raw `.mp4` files** from the rig (not masked `.hdf5`).
-- Choose a session name: `Name_Strain_Day_Date`, for example `Ayse_N2_D1_20261104`. Letters, digits, `_`, `.`, `-` only.
+- Choose a session name: `Name_Strain_Day_Date`, for example `IAN_N2_D1_20261104`. Letters, digits, `_`, `.`, `-` only.
 
 ## The six steps
 
 **1. Check the videos** (nothing is uploaded)
 ```bash
-python tools/dtc.py check /path/to/videos
+python tools/dtc.py check /path/to/videos /data/recordings/IAN/20260731_1645_80_TM.mp4
 ```
 You see each video's size, frame rate and length. Fix everything under "CHECK THESE BEFORE SUBMITTING".
 Typical problems: the same video twice (a `cropped/` copy and a full-frame copy: keep one), a video that stopped early
@@ -24,14 +24,14 @@ Typical problems: the same video twice (a `cropped/` copy and a full-frame copy:
 **2. Approve Duo, then submit**
 ```bash
 ssh yourname@cheaha.rc.uab.edu true        # approve the Duo prompt on your phone
-python tools/dtc.py submit /path/to/videos --session Ayse_N2_D1_20261104
+python tools/dtc.py submit /path/to/videos --session IAN_N2_D1_20261104
 ```
 It asks before uploading. It copies the videos to Cheaha, starts detection (one GPU job per video), and starts the
 feature job, which waits for detection to finish by itself. You don't need to stay connected.
 
 **3. Watch progress** (approve Duo again if asked)
 ```bash
-python tools/dtc.py status --session Ayse_N2_D1_20261104
+python tools/dtc.py status --session IAN_N2_D1_20261104
 ```
 It shows how many videos have finished detection and features, the job states, and the reason for any failed job.
 The last line says `complete` when everything is done. Each detection job is allowed up to 3 hours, and a job that
@@ -39,14 +39,14 @@ waits in the queue first is normal.
 
 **4. Pull the results to this computer**
 ```bash
-python tools/dtc.py pull --session Ayse_N2_D1_20261104
+python tools/dtc.py pull --session IAN_N2_D1_20261104
 ```
 Results go to `~/DT_C_results/<session>/Results_NN/` (set `DTC_LOCAL_ROOT` to change that).
 
 **5. Look at the detections** (always do this before trusting numbers)
 ```bash
-python tools/dtc.py view --session Ayse_N2_D1_20261104
-python tools/dtc.py view --session Ayse_N2_D1_20261104 --video TL_N2     # pick one by name
+python tools/dtc.py view --session IAN_N2_D1_20261104
+python tools/dtc.py view --session IAN_N2_D1_20261104 --video TL_N2     # pick one by name
 ```
 Run it on the computer's own screen. It opens the Tierpsy viewer on one video.
 

@@ -197,4 +197,12 @@ document.querySelectorAll('.ctl').forEach(function(c){
 </script>"""
 out = f'<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Codec Benchmark Results</title>\n<style>{CSS}</style>\n{body}\n{JS}'
 pathlib.Path("results/share/codec_results.html").write_text(out)
+# network copy: the same report with the one-page summary (codec_summary.html) as its closing section; needs codec_summary.html next to it
+FINAL = """<section id="final-summary"><h2>Summary: NVENC cq28 and cq33 on the 35 mm plates</h2>
+<p>One-page summary of the two NVENC settings on the five 35 mm plates: file sizes, the eight tracking checks, mean percent change of the Tierpsy features and every feature. Also as its own page: <a href="codec_summary.html">codec_summary.html</a>; each plate against its original: <a href="codec_plates.html">codec_plates.html</a>.</p>
+<iframe id="sumframe" src="codec_summary.html" title="Summary of NVENC cq28 and cq33" loading="lazy" style="width:100%;height:3400px;border:1px solid #c9c7c0;border-radius:6px;background:#fff"></iframe>
+<script>(function(){var f=document.getElementById('sumframe');f.addEventListener('load',function(){try{f.style.height=(f.contentDocument.documentElement.scrollHeight+20)+'px';}catch(e){}});})();</script></section>"""
+full = out.replace('<a href="#next">Next steps</a></nav>', '<a href="#next">Next steps</a><a href="#final-summary">Summary</a></nav>') + "\n" + FINAL
+pathlib.Path("results/share/codec_full.html").write_text(full)
+print("wrote codec_full.html", len(full) // 1024, "KB")
 print("wrote", len(out) // 1024, "KB")

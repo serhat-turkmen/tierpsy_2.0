@@ -5,7 +5,7 @@
   python tools/dtc.py submit  <video_folder> --session NAME  [--yes]
   python tools/dtc.py status  --session NAME
   python tools/dtc.py pull    --session NAME
-  python tools/dtc.py summary --session NAME  [--out DIR]
+  python tools/dtc.py summary --session NAME  [--out DIR]   (plate + per-worm, 256 + 16 features)
   python tools/dtc.py view    --session NAME  [--video TEXT]
 
 Defaults are the MAT-validation settings for day-1 adults on the MAT rig (11.12 um/px):
@@ -121,24 +121,29 @@ def features_files(sess):
 
 
 def summary(a):
+    """Tierpsy feature summaries: plate level and individual-worm level, 256 and 16 features -> out/{plate,worm}_{256,16}/"""
     sess = need_session(a); fs = features_files(sess)
     if not fs: sys.exit(f"no metadata_featuresN.hdf5 under {LOCAL_ROOT}/{sess}/Results_NN  (run `pull` first, and check `status`)")
     out = os.path.abspath(os.path.expanduser(a.out)) if a.out else os.path.join(LOCAL_ROOT, sess, "summary")
     code = f"""
 import os, glob, shutil, sys
 from tierpsy.summary.collect import calculate_summaries
-fs = {fs!r}; out = {out!r}; links = os.path.join(out, 'links'); shutil.rmtree(out, ignore_errors=True); os.makedirs(links)
-for f in fs:
-    stem = os.path.basename(os.path.dirname(f)); stem = stem[:-8] if stem.endswith('_cropped') else stem
-    os.symlink(f, os.path.join(links, stem + '_featuresN.hdf5'))
-calculate_summaries(root_dir=links, feature_type='tierpsy', summary_type='plate', is_manual_index=False, abbreviate_features=False,
-    dorsal_side_known=False, select_feat='tierpsy_256', n_parallel=2, filter_time_min='250', filter_travel_min='',
-    filter_time_units='frame_numbers', filter_distance_units='microns', filter_length_min='700', filter_length_max='3000',
-    filter_width_min='', filter_width_max='')
-for f in glob.glob(os.path.join(links, '*summary*.csv')): os.replace(f, os.path.join(out, os.path.basename(f)))
+fs = {fs!r}; out = {out!r}; shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
+for level, stype in (('plate', 'plate'), ('worm', 'trajectory')):
+    for nfeat in ('256', '16'):
+        links = os.path.join(out, f'{{level}}_{{nfeat}}'); os.makedirs(links)
+        for f in fs:
+            stem = os.path.basename(os.path.dirname(f)); stem = stem[:-8] if stem.endswith('_cropped') else stem
+            os.symlink(f, os.path.join(links, stem + '_featuresN.hdf5'))
+        calculate_summaries(root_dir=links, feature_type='tierpsy', summary_type=stype, is_manual_index=False, abbreviate_features=False,
+            dorsal_side_known=False, select_feat='tierpsy_' + nfeat, n_parallel=2, filter_time_min='250', filter_travel_min='',
+            filter_time_units='frame_numbers', filter_distance_units='microns', filter_length_min='700', filter_length_max='3000',
+            filter_width_min='', filter_width_max='')
+        for p in glob.glob(os.path.join(links, '*summary*.csv')): os.replace(p, os.path.join(out, f'{{level}}_{{nfeat}}_' + os.path.basename(p)))
+        shutil.rmtree(links, ignore_errors=True)
 print('summary files:'); [print('  ', p) for p in sorted(glob.glob(os.path.join(out, '*summary*.csv')))]
 """
-    print(f"summarising {len(fs)} videos (Tierpsy-256, plate level, tracks >= 250 frames, worm length 700-3000 um)")
+    print(f"summarising {len(fs)} videos: plate and per-worm tables, Tierpsy-256 and Tierpsy-16 (tracks >= 250 frames, worm length 700-3000 um)")
     sys.exit(subprocess.call([TIERPSY_PY, "-c", code], env=clean_env()))
 
 
