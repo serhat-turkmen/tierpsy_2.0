@@ -1,0 +1,16 @@
+{
+  "measured": "2026-12-17",
+  "method": "cut ruler on agar, 0.5 mm minor ticks, 28-30 ticks per frame; tilted rulers rotated flat",
+  "error_estimate_pct": 0.3,
+  "mean_um_per_px": 10.96,
+  "cameras": {
+    "BR": {"serial": "24803542", "um_per_px": 10.93, "px_per_0p5mm": 45.73},
+    "BM": {"serial": "24608383", "um_per_px": 10.93, "px_per_0p5mm": 45.76},
+    "BL": {"serial": "24536721", "um_per_px": 10.94, "px_per_0p5mm": 45.72},
+    "TR": {"serial": "24844046", "um_per_px": 10.96, "px_per_0p5mm": 45.63},
+    "TM": {"serial": "24608380", "um_per_px": 10.98, "px_per_0p5mm": 45.54},
+    "TL": {"serial": "24803544", "um_per_px": 11.01, "px_per_0p5mm": 45.43}
+  },
+  "pictures": "/opt/MAT/calibration/ruler_check_20261217_<CAM>/",
+  "note": "session_metadata.json from the MAT app still says 11.0 (holder_profiles.py); parameter files say 11.12"
+}

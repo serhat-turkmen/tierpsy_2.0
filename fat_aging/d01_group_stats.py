@@ -3,7 +3,7 @@
 Design: 3 strains x 3 cameras, one video each (randomised block). Per feature: OLS  value ~ strain + camera  (residual df = 4),
 contrasts FAT-1 - N2 and FAT-4 - N2 (t-test on the model coefficients) and the overall strain F-test; Benjamini-Hochberg FDR
 across the features, separately per test. n = 3 plates per strain, so power is low: q-values flag large, consistent effects only.
-Outputs: d01_group_stats.csv, figures/d01_group_heatmap.{png,pdf}."""
+Rows are in one fixed order across days (clustered once on all days; see ROWORDER). Outputs: d01_group_stats.csv, figures/d01_group_heatmap.{png,pdf}."""
 import glob, os, numpy as np, pandas as pd
 from scipy import stats
 import matplotlib as mpl; mpl.use("Agg"); import matplotlib.pyplot as plt
@@ -54,13 +54,21 @@ dom = {f: ns["DOMAIN_MAP"].get(groups.loc[f.replace("_norm", ""), "group_label"]
 short = lambda s: (s.replace("relative_to_", "rel.").replace("_abs", "").replace("motion_mode_", "mm.").replace("curvature", "curv")
                    .replace("_velocity", ".vel").replace("_norm", "n").replace("angular", "ang").replace("radial", "rad"))
 Zm = S[["z_N2", "z_FAT-1", "z_FAT-4"]]; Zd = S[["dz_FAT-1", "dz_FAT-4"]]
+# Row order: ONE order for every day, so a given row is the same feature in every day's figure (ROWORDER=day restores the old per-day clustering).
+# Clustering profile = the strain-mean z of each feature on every recorded day (N2, FAT-1, FAT-4 x days) of this feature set (TAG), within each family.
+if os.environ.get("ROWORDER", "all") == "day": Zref = Zm
+else:
+    allz = []
+    for pth in sorted(glob.glob(f"{HERE}/d0*_group_stats{SUF}.csv")):
+        dd = os.path.basename(pth)[:3]; z = pd.read_csv(pth, index_col=0)[["z_N2", "z_FAT-1", "z_FAT-4"]]; z.columns = [f"{dd}_{c}" for c in z.columns]; allz.append(z)
+    Zref = pd.concat(allz, axis=1).reindex(feat).fillna(0.0)
 order, bounds = [], []
 for d in DOMAINS:
-    fl = [f for f in feat if dom[f] == d]
+    fl = sorted(f for f in feat if dom[f] == d)   # sorted: clustering must not depend on the column order of this day's summary file
     if not fl: continue
-    if len(fl) > 2: fl = [fl[i] for i in leaves_list(linkage(pdist(Zm.loc[fl].values, "euclidean"), "average"))]
+    if len(fl) > 2: fl = [fl[i] for i in leaves_list(linkage(pdist(Zref.loc[fl].values, "euclidean"), "average"))]
     order += fl; bounds.append((d, len(order) - len(fl), len(order)))
-n = len(order)
+n = len(order); open(f"{HERE}/{day}_row_order{SUF}.txt", "w").write("\n".join(order))
 star = lambda q: "***" if q < 0.001 else "**" if q < 0.01 else "*" if q < 0.05 else ""
 plt.style.use(os.path.expanduser("~/projects/tierpsy-tracker-1.5/tools/nature.mplstyle"))
 fig = plt.figure(figsize=(6.2, 0.115 * n + 2.2)); gs = fig.add_gridspec(1, 3, width_ratios=[0.25, 3, 2], wspace=0.05)

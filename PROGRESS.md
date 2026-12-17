@@ -598,3 +598,17 @@ ProcessLocal --input_vid <DIR>/RawVideos \          # path MUST contain "RawVide
 - **Talk:** `fat_aging/build_presentation.py` (python-pptx) -> `fat_aging/presentation/FatAging_talk.pptx` (+ pdf, `figure_captions.md`).
 - Not logged at the time; this entry was written from file dates and the figure. Decisions behind K=6, Ward linkage and the feature filter are not recorded.
 - Next: Serhat wants help with the heatmaps (what exactly: to be decided); cluster stats / which features drive cluster 5.
+
+### 2026-12-17 -- Fatty-acid desaturase aging study RESTARTED (new plating; dotted food ruined the first run)
+- **Why:** the food on the plates of the first run (D01 5 Dec, D03 7 Dec) had dots on it, so the experiment was restarted with a new cohort. Treat the 5/7 Dec recordings as not usable for the aging question. Their videos are on the NAS (`/mnt/mat-nas/...D01_r1-5`, `...D03_r1-5`); the full D01/D03 Cheaha submission was never done.
+- **Timeline (t = 0 = plating):** plated Mon 14 Dec 2026 08:30; last molt about 40 h later (Wed 16 Dec about 00:30; an estimate, may differ between strains); transferred to experiment plates Wed 16 Dec 15:00 (about 54.5 h); first recordings Thu 17 Dec afternoon (about 77 h).
+- **Day label = hours after plating** (e.g. `H077`), not D-numbers: the plating time is exact, the molt time is not. Exact hours can always be computed from the timestamp in the file name (t0 above). Old fat-aging scripts parse `D01`-style labels and need a small change for `H077` before use.
+- **Design:** 7 strains (N2, fat1, fat2, fat3, fat4, fat7, fat4xfat1), 20 worms per plate. fat3: 3 plates; every other strain: 5 plates. 33 plates in 6 recording sessions (r1-r6, 6 cameras each). Each of the six other strains skips one session; fat3 takes the spare camera in r2, r3, r4; cameras r1-BL, r5-TM, r6-BM stay empty. Strains rotate over cameras (each strain on a different camera in every session). No within-session control (decided). Layout: `fat_aging/restart/layout_H077.csv` (random seed 20261217).
+- **Scale for the full runs:** not chosen yet. Scale test running on Cheaha (queued 7 Dec): N2 + fat3, D01 r1 at 0.9/1.0/1.1/1.2, D03 r1 at 0.7/0.8/0.9/1.0 (`hpc/submit_scaletest.sh`, sessions `FADaging_scaletest_*`). Note the test was on the old (dotted-food) cohort; the new worms are at about 77 h, adults of about day 1.
+- Next: record sessions r1-r6 this afternoon; check the scale-test results (pull, compare N2 vs fat3); then submit the new recordings with the chosen scale.
+
+### 2026-12-17 (addendum) — per-camera µm/px from ruler
+- Measured all six cameras with the cut ruler (0.5 mm ticks): BR 10.93, BM 10.93, BL 10.94, TR 10.96, TM 10.98, TL 11.01 µm/px (mean 10.96, ~1.4% below the 11.12 in parameter files; scale factor ≈ 0.88–0.89 vs 0.90).
+- Saved in `params/camera_um_per_px_20261217.json` and `notes/CAMERA_UM_PER_PX_20261217.md`. MAT app `holder_profiles.py` still writes 11.0 into session metadata (not changed).
+- Freed 102 GB locally (deleted `hpc_stage_FATaging_D04/D08/D09`, verified identical on `/mnt/mat-nas`); 187 GB free.
+- Next: record restart D1, check files, copy to NAS, check Cheaha scale test (jobs 41710533–41710630), choose scale per strain.
